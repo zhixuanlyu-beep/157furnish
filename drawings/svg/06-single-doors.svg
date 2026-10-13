@@ -1,18 +1,24 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="1250" viewBox="0 0 1800 1250" data-revision="R2" data-layout-sha256="668e39924f6c4857e320cb33a8b92d7e261b9c682babee755a253c7963718394">
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="1250" viewBox="0 0 1800 1250" data-revision="R2" data-layout-sha256="975d21e1f516787e2fe811cd9b71eaa2711e2d1aa6bd7f114c9cd83fb0e13cf7" data-candidate-id="single_bath_utility">
 <rect x="0.0000" y="0.0000" width="1800.0000" height="1250.0000" fill="#fcfbf6" stroke="none" stroke-width="1" />
 <text x="45.000" y="48.000" font-size="22" fill="#576858" font-family="Microsoft YaHei, sans-serif">157FURNISH  /  R2</text>
 <text x="45.000" y="100.000" font-size="34" fill="#263c34" font-family="Microsoft YaHei, sans-serif">单卫候选 / 内开门与洗漱坐便</text>
 <polyline points="45.000,119.000 1755.000,119.000" fill="none" stroke="#456653" stroke-width="2"/>
 <text x="45.000" y="1208.000" font-size="18" fill="#263c34" font-family="Microsoft YaHei, sans-serif">毫米 · X东 Y北 · 概念深化，非施工/下单图 · 仅二维图，无三维渲染</text>
-<text x="45.000" y="1232.000" font-size="14" fill="#263c34" font-family="Microsoft YaHei, sans-serif">布局 SHA256 668e39924f6c4857e320cb33a8b92d7e261b9c682babee755a253c7963718394</text>
+<text x="45.000" y="1232.000" font-size="14" fill="#263c34" font-family="Microsoft YaHei, sans-serif">布局 SHA256 975d21e1f516787e2fe811cd9b71eaa2711e2d1aa6bd7f114c9cd83fb0e13cf7</text>
 <text x="1380.000" y="172.000" font-size="22" fill="#263c34" font-family="Microsoft YaHei, sans-serif">读图与条件</text>
-<text x="1380.000" y="212.000" font-size="17" fill="#263c34" font-family="Microsoft YaHei, sans-serif">1. 湿区门名义760，扣框概念700。</text>
-<text x="1380.000" y="257.000" font-size="17" fill="#263c34" font-family="Microsoft YaHei, sans-serif">2. 湿区入口内开，锁具及应急开启待核。</text>
-<text x="1380.000" y="302.000" font-size="17" fill="#263c34" font-family="Microsoft YaHei, sans-serif">3. 橙框：使用区；蓝线：500单人路线</text>
-<text x="1380.000" y="331.000" font-size="17" fill="#263c34" font-family="Microsoft YaHei, sans-serif">。</text>
-<text x="1380.000" y="376.000" font-size="17" fill="#263c34" font-family="Microsoft YaHei, sans-serif">4. 门扇与坐便使用区共享，关门后使用。</text>
-<text x="1380.000" y="421.000" font-size="17" fill="#263c34" font-family="Microsoft YaHei, sans-serif">5. 淋浴侧入口650，实际净宽待核。</text>
-<text x="1380.000" y="466.000" font-size="17" fill="#263c34" font-family="Microsoft YaHei, sans-serif">6. 完整冲突与失败见候选核验。</text>
+<text x="1380.000" y="212.000" font-size="17" fill="#263c34" font-family="Microsoft YaHei, sans-serif">1. 湿区门名义760，扣框概念700；</text>
+<text x="1380.000" y="241.000" font-size="17" fill="#263c34" font-family="Microsoft YaHei, sans-serif">用户整体重分方案＋R2外围墙内侧推导；非</text>
+<text x="1380.000" y="270.000" font-size="17" fill="#263c34" font-family="Microsoft YaHei, sans-serif">照片像素量测；概念候选／未实测，产品及现</text>
+<text x="1380.000" y="299.000" font-size="17" fill="#263c34" font-family="Microsoft YaHei, sans-serif">场待核</text>
+<text x="1380.000" y="344.000" font-size="17" fill="#263c34" font-family="Microsoft YaHei, sans-serif">2. 家政门名义900；用户整体重分方案</text>
+<text x="1380.000" y="373.000" font-size="17" fill="#263c34" font-family="Microsoft YaHei, sans-serif">＋R2外围墙内侧推导；非照片像素量测；概</text>
+<text x="1380.000" y="402.000" font-size="17" fill="#263c34" font-family="Microsoft YaHei, sans-serif">念候选／未实测，产品及现场待核</text>
+<text x="1380.000" y="447.000" font-size="17" fill="#263c34" font-family="Microsoft YaHei, sans-serif">3. 橙框：使用区；蓝线为可达500单人</text>
+<text x="1380.000" y="476.000" font-size="17" fill="#263c34" font-family="Microsoft YaHei, sans-serif">路线，失败仍见表格。</text>
+<text x="1380.000" y="521.000" font-size="17" fill="#263c34" font-family="Microsoft YaHei, sans-serif">4. 门扇与坐便使用区共享，关门后使用。</text>
+<text x="1380.000" y="566.000" font-size="17" fill="#263c34" font-family="Microsoft YaHei, sans-serif">5. 淋浴侧入口尺寸见图表；实际净宽待核</text>
+<text x="1380.000" y="595.000" font-size="17" fill="#263c34" font-family="Microsoft YaHei, sans-serif">。</text>
+<text x="1380.000" y="640.000" font-size="17" fill="#263c34" font-family="Microsoft YaHei, sans-serif">6. 完整冲突与失败见候选核验。</text>
 <defs><clipPath id="planClip"><rect x="50" y="145" width="1280" height="970"/></clipPath></defs><g clip-path="url(#planClip)">
 <rect x="-782.7850" y="94.5639" width="867.6876" height="907.0467" fill="#f5ead9" stroke="none" stroke-width="1" />
 <rect x="100.2373" y="94.5639" width="1161.0913" height="240.2434" fill="#f5ead9" stroke="none" stroke-width="1" />
@@ -68,11 +74,11 @@
 <rect x="607.0487" y="480.4868" width="281.1359" height="153.3469" fill="none" stroke="#c17b42" stroke-width="2" />
 <rect x="862.6268" y="764.1785" width="191.6836" height="166.1258" fill="none" stroke="#c17b42" stroke-width="2" />
 <rect x="836.3022" y="830.3732" width="166.1258" height="166.1258" fill="none" stroke="#c17b42" stroke-width="2" />
-<polyline points="2562.221,738.621 2562.221,201.907 300.355,201.907 300.355,431.927 236.460,431.927 236.460,534.158" fill="none" stroke="#286fa1" stroke-width="3"/>
-<polyline points="2562.221,738.621 2562.221,201.907 990.416,201.907 990.416,828.073" fill="none" stroke="#286fa1" stroke-width="3"/>
-<polyline points="2562.221,738.621 2562.221,201.907 964.858,201.907 964.858,431.927 952.079,431.927 952.079,546.937 824.290,546.937" fill="none" stroke="#286fa1" stroke-width="3"/>
-<polyline points="2562.221,738.621 2562.221,201.907 964.858,201.907 964.858,879.189 952.079,879.189 952.079,891.968 926.521,891.968 926.521,904.746" fill="none" stroke="#286fa1" stroke-width="3"/>
-<polyline points="2562.221,738.621 2562.221,201.907 377.028,201.907 377.028,636.389 389.807,636.389 389.807,738.621" fill="none" stroke="#286fa1" stroke-width="3"/>
+<polyline points="2562.221,738.621 2562.221,207.018 2081.734,207.018 2081.734,168.426 1381.450,168.426 1381.450,186.316 1376.339,186.316 1376.339,201.907 765.507,201.907 765.507,207.018 381.373,207.018 381.373,214.686 374.473,214.686 374.473,227.465 336.647,227.465 336.647,553.327 218.570,553.327" fill="none" stroke="#286fa1" stroke-width="3"/>
+<polyline points="2562.221,738.621 2562.221,207.018 2081.734,207.018 2081.734,168.426 1381.450,168.426 1381.450,186.316 1376.339,186.316 1376.339,201.907 1174.432,201.907 1174.432,209.318 1125.872,209.318 1125.872,214.686 1102.103,214.686 1102.103,227.465 1051.755,227.465 1051.755,502.211 990.416,502.211 990.416,828.073" fill="none" stroke="#286fa1" stroke-width="3"/>
+<polyline points="2562.221,738.621 2562.221,207.018 2081.734,207.018 2081.734,168.426 1381.450,168.426 1381.450,186.316 1376.339,186.316 1376.339,201.907 1174.432,201.907 1174.432,209.318 1125.872,209.318 1125.872,214.686 1102.103,214.686 1102.103,227.465 1051.755,227.465 1051.755,502.211 990.416,502.211 990.416,557.160 811.511,557.160" fill="none" stroke="#286fa1" stroke-width="3"/>
+<polyline points="2562.221,738.621 2562.221,207.018 2081.734,207.018 2081.734,168.426 1381.450,168.426 1381.450,186.316 1376.339,186.316 1376.339,201.907 1174.432,201.907 1174.432,209.318 1125.872,209.318 1125.872,214.686 1102.103,214.686 1102.103,227.465 1051.755,227.465 1051.755,502.211 990.416,502.211 990.416,876.633 956.424,876.633 956.424,878.933 952.079,878.933 952.079,891.968 938.533,891.968 938.533,894.268" fill="none" stroke="#286fa1" stroke-width="3"/>
+<polyline points="2562.221,738.621 2562.221,207.018 2081.734,207.018 2081.734,168.426 1381.450,168.426 1381.450,186.316 1376.339,186.316 1376.339,201.907 765.507,201.907 765.507,207.018 381.373,207.018 381.373,214.686 374.473,214.686 374.473,227.465 336.647,227.465 336.647,659.391 404.375,659.391 404.375,757.789" fill="none" stroke="#286fa1" stroke-width="3"/>
 </g>
 <polyline points="1275.000,225.000 1275.000,163.000 1265.000,180.000 1275.000,163.000 1285.000,180.000" fill="none" stroke="#33463e" stroke-width="3"/>
 <text x="1265.000" y="148.000" font-size="18" fill="#263c34" font-family="Microsoft YaHei, sans-serif">北</text>

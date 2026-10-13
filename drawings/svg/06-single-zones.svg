@@ -1,21 +1,30 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="1250" viewBox="0 0 1800 1250" data-revision="R2" data-layout-sha256="668e39924f6c4857e320cb33a8b92d7e261b9c682babee755a253c7963718394">
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="1250" viewBox="0 0 1800 1250" data-revision="R2" data-layout-sha256="975d21e1f516787e2fe811cd9b71eaa2711e2d1aa6bd7f114c9cd83fb0e13cf7" data-candidate-id="single_bath_utility">
 <rect x="0.0000" y="0.0000" width="1800.0000" height="1250.0000" fill="#fcfbf6" stroke="none" stroke-width="1" />
 <text x="45.000" y="48.000" font-size="22" fill="#576858" font-family="Microsoft YaHei, sans-serif">157FURNISH  /  R2</text>
 <text x="45.000" y="100.000" font-size="34" fill="#263c34" font-family="Microsoft YaHei, sans-serif">单卫候选 / 新分区与尺寸</text>
 <polyline points="45.000,119.000 1755.000,119.000" fill="none" stroke="#456653" stroke-width="2"/>
 <text x="45.000" y="1208.000" font-size="18" fill="#263c34" font-family="Microsoft YaHei, sans-serif">毫米 · X东 Y北 · 概念深化，非施工/下单图 · 仅二维图，无三维渲染</text>
-<text x="45.000" y="1232.000" font-size="14" fill="#263c34" font-family="Microsoft YaHei, sans-serif">布局 SHA256 668e39924f6c4857e320cb33a8b92d7e261b9c682babee755a253c7963718394</text>
+<text x="45.000" y="1232.000" font-size="14" fill="#263c34" font-family="Microsoft YaHei, sans-serif">布局 SHA256 975d21e1f516787e2fe811cd9b71eaa2711e2d1aa6bd7f114c9cd83fb0e13cf7</text>
 <text x="1380.000" y="172.000" font-size="22" fill="#263c34" font-family="Microsoft YaHei, sans-serif">读图与条件</text>
-<text x="1380.000" y="212.000" font-size="17" fill="#263c34" font-family="Microsoft YaHei, sans-serif">1. 外围净包络</text>
-<text x="1380.000" y="257.000" font-size="17" fill="#263c34" font-family="Microsoft YaHei, sans-serif">2. 4423 × 2489 mm，未实</text>
-<text x="1380.000" y="286.000" font-size="17" fill="#263c34" font-family="Microsoft YaHei, sans-serif">测。</text>
-<text x="1380.000" y="331.000" font-size="17" fill="#263c34" font-family="Microsoft YaHei, sans-serif">3. 独立家政收纳：1800×2489</text>
-<text x="1380.000" y="376.000" font-size="17" fill="#263c34" font-family="Microsoft YaHei, sans-serif">4. 外置洗漱：2503×1050</text>
-<text x="1380.000" y="421.000" font-size="17" fill="#263c34" font-family="Microsoft YaHei, sans-serif">5. 可锁单卫：2503×1319</text>
-<text x="1380.000" y="466.000" font-size="17" fill="#263c34" font-family="Microsoft YaHei, sans-serif">6. 新隔墙120已扣；台盆1100×4</text>
-<text x="1380.000" y="495.000" font-size="17" fill="#263c34" font-family="Microsoft YaHei, sans-serif">50。</text>
-<text x="1380.000" y="540.000" font-size="17" fill="#263c34" font-family="Microsoft YaHei, sans-serif">7. 小水池500宽为默认概念项。</text>
-<text x="1380.000" y="585.000" font-size="17" fill="#263c34" font-family="Microsoft YaHei, sans-serif">8. 洗澡与如厕需错开。</text>
+<text x="1380.000" y="212.000" font-size="17" fill="#263c34" font-family="Microsoft YaHei, sans-serif">1. 外围净包络 4423×2489 m</text>
+<text x="1380.000" y="241.000" font-size="17" fill="#263c34" font-family="Microsoft YaHei, sans-serif">m；用户整体重分方案＋R2外围墙内侧推导</text>
+<text x="1380.000" y="270.000" font-size="17" fill="#263c34" font-family="Microsoft YaHei, sans-serif">；非照片像素量测；概念候选／未实测，产品</text>
+<text x="1380.000" y="299.000" font-size="17" fill="#263c34" font-family="Microsoft YaHei, sans-serif">及现场待核</text>
+<text x="1380.000" y="344.000" font-size="17" fill="#263c34" font-family="Microsoft YaHei, sans-serif">2. 独立家政收纳：1800×2489；</text>
+<text x="1380.000" y="373.000" font-size="17" fill="#263c34" font-family="Microsoft YaHei, sans-serif">用户整体重分方案＋R2外围墙内侧推导；非</text>
+<text x="1380.000" y="402.000" font-size="17" fill="#263c34" font-family="Microsoft YaHei, sans-serif">照片像素量测；概念候选／未实测，产品及现</text>
+<text x="1380.000" y="431.000" font-size="17" fill="#263c34" font-family="Microsoft YaHei, sans-serif">场待核</text>
+<text x="1380.000" y="476.000" font-size="17" fill="#263c34" font-family="Microsoft YaHei, sans-serif">3. 外置洗漱：2503×1050；用户</text>
+<text x="1380.000" y="505.000" font-size="17" fill="#263c34" font-family="Microsoft YaHei, sans-serif">整体重分方案＋R2外围墙内侧推导；非照片</text>
+<text x="1380.000" y="534.000" font-size="17" fill="#263c34" font-family="Microsoft YaHei, sans-serif">像素量测；概念候选／未实测，产品及现场待</text>
+<text x="1380.000" y="563.000" font-size="17" fill="#263c34" font-family="Microsoft YaHei, sans-serif">核</text>
+<text x="1380.000" y="608.000" font-size="17" fill="#263c34" font-family="Microsoft YaHei, sans-serif">4. 可锁单卫：2503×1319；用户</text>
+<text x="1380.000" y="637.000" font-size="17" fill="#263c34" font-family="Microsoft YaHei, sans-serif">整体重分方案＋R2外围墙内侧推导；非照片</text>
+<text x="1380.000" y="666.000" font-size="17" fill="#263c34" font-family="Microsoft YaHei, sans-serif">像素量测；概念候选／未实测，产品及现场待</text>
+<text x="1380.000" y="695.000" font-size="17" fill="#263c34" font-family="Microsoft YaHei, sans-serif">核</text>
+<text x="1380.000" y="740.000" font-size="17" fill="#263c34" font-family="Microsoft YaHei, sans-serif">5. 新隔墙厚度由候选墙数据生成。</text>
+<text x="1380.000" y="785.000" font-size="17" fill="#263c34" font-family="Microsoft YaHei, sans-serif">6. 小水池尺寸为默认概念项。</text>
+<text x="1380.000" y="830.000" font-size="17" fill="#263c34" font-family="Microsoft YaHei, sans-serif">7. 洗澡与如厕需错时。</text>
 <defs><clipPath id="planClip"><rect x="50" y="145" width="1280" height="970"/></clipPath></defs><g clip-path="url(#planClip)">
 <rect x="-782.7850" y="94.5639" width="867.6876" height="907.0467" fill="#f5ead9" stroke="none" stroke-width="1" />
 <rect x="100.2373" y="94.5639" width="1161.0913" height="240.2434" fill="#f5ead9" stroke="none" stroke-width="1" />

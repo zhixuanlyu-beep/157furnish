@@ -1,0 +1,5 @@
+﻿revision,layout_sha256,路线,状态,宽mm,可达,失败类型,站位可行,路径余量mm,目标余量mm,说明
+R2,975d21e1f516787e2fe811cd9b71eaa2711e2d1aa6bd7f114c9cd83fb0e13cf7,阳台烹饪,cooking,500,True,,True,90.0,200.0,本人取得操作站位；仅排除本人占位，不排除开启设备、墙或家具。第二人接近失败保留于routes。
+R2,975d21e1f516787e2fe811cd9b71eaa2711e2d1aa6bd7f114c9cd83fb0e13cf7,阳台烹饪,cooking,600,True,,True,0.0,150.0,本人取得操作站位；仅排除本人占位，不排除开启设备、墙或家具。第二人接近失败保留于routes。
+R2,975d21e1f516787e2fe811cd9b71eaa2711e2d1aa6bd7f114c9cd83fb0e13cf7,阳台烹饪,cooking,620,True,,True,0.0,140.0,本人取得操作站位；仅排除本人占位，不排除开启设备、墙或家具。第二人接近失败保留于routes。
+R2,975d21e1f516787e2fe811cd9b71eaa2711e2d1aa6bd7f114c9cd83fb0e13cf7,阳台烹饪,cooking,900,False,start_blocked,True,,0.0,本人取得操作站位；仅排除本人占位，不排除开启设备、墙或家具。第二人接近失败保留于routes。

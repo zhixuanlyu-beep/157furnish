@@ -1,6 +1,41 @@
 {
   "revision": "R2",
-  "layout_sha256": "668e39924f6c4857e320cb33a8b92d7e261b9c682babee755a253c7963718394",
+  "layout_sha256": "975d21e1f516787e2fe811cd9b71eaa2711e2d1aa6bd7f114c9cd83fb0e13cf7",
+  "source_fingerprints": {
+    "data/layout.json": "975d21e1f516787e2fe811cd9b71eaa2711e2d1aa6bd7f114c9cd83fb0e13cf7",
+    "requirements.txt": "219589d6bed8fb78245590b129219b0f9c37a14771fc3489762e17fb8d47805e",
+    "IMG20260921-135355869.jpg": "43c38e81694929f798d9dec6b4afa3bab09e7a078de0a577d3e4ff7f97bb5153",
+    "scripts/build_drawings.py": "35487c143f37f8525a54008785521451f0da2bff37ca61305c703c1b352e3e56",
+    "scripts/build_model.py": "d4009879d6c4110596cca1d97be7f260cfe26a8a6952289afb79dcfccb69fbcc",
+    "scripts/common.py": "2b2ce3d970e73212c6beb56f6166e5bce2f706928373537ee2fba4c7b4933975",
+    "scripts/path_geometry.py": "de8b83f8eb8ed848ad7f04881fa54a3bee8f0152af55196c84ee2d34e7091927",
+    "scripts/publish_docs.py": "3de790840c37bf7810173662780b5f2df1eb689f219ae1f1395d4cb22691ca6a",
+    "scripts/rebuild.py": "0e6f103340dd506c5fc1402f2f7660b20254c1a6b5c87e75d1488d60033d6d30",
+    "scripts/single_bath.py": "dc36d69d2fadc8f1647dff98e61a5388debcbda0b1fd43a89ff438aba8fad0e0",
+    "scripts/single_bath_search.py": "25c2de360957a1792b43f08d85b3d4a61dd35cb144e3a7af6a769a86778e8b79",
+    "scripts/single_bath_workflow.py": "352762925a3712f1ede7f95decb22873e5acaeba9631f5096ed480b08a1d5858",
+    "scripts/test_common.py": "b40e085a99fb38958a2ee4ca098ee4afe650ed495348ee34e4ee6614ede04c45",
+    "scripts/test_path_geometry.py": "89b7bfaf8f90eb870557ebb20b35a3fcba8b62ac713cc180144866f32546b691",
+    "scripts/test_regressions.py": "f39ffe26d3df5b64e06dfdbd5d4e4e2b1ed0de148d077ace897819adbd43b036",
+    "scripts/test_routes.py": "a78ea675cd6cb2bb5c58c76f2debbc5a2daa3e10d901ba4819e79046acd84ab5",
+    "scripts/test_single_bath.py": "7b4edb9a556776a26ca249cfee468af831625ed8e256ab9c86f5d7028bf09a45",
+    "scripts/validate_delivery.py": "9e106a30cb343a8a0fc85948bd26ed1c15c9c844afd8a1c7d38d19e138519ba7",
+    "scripts/verify_clean_rebuild.py": "2ee73582daafa6647facc02ea80b2a78cadd1730f34aa2a127df804a54d28abc",
+    "scripts/verify_model.py": "fcc6d3599ccf0f6b125c3d9d8965d6845be58478bc9b1ff537905f3075a027e8",
+    "scripts/verify_usage.py": "c5a3aeddd0beeecf55ff2baa41f027ee0c8fea71941cd1d572125d1098777ec1"
+  },
+  "environment": {
+    "python": "3.13.13",
+    "implementation": "CPython",
+    "platform": "Windows-10-10.0.18363-SP0",
+    "packages": {
+      "Pillow": "not installed in this interpreter",
+      "numpy": "2.3.4"
+    },
+    "optimized": 0,
+    "blender": "5.2.1 LTS"
+  },
+  "environment_sha256": "d9b11ee88a2cd46708c79ace00b6724b68ec4700f6a5214e53548145d4e9c8ee",
   "units": "metres",
   "furniture": {
     "bedB": {

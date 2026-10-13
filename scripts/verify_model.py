@@ -39,9 +39,9 @@ def inspect():
 bpy.ops.wm.open_mainfile(filepath=str(ROOT/('model/'+MODEL_STEM+'.blend')))
 for c in bpy.data.collections:c.hide_viewport=False
 bpy.context.scene.frame_set(1);bpy.context.view_layer.update()
-assert bpy.context.scene['layout_sha256']==SHA
-assert bpy.context.scene['fuel_variant']==FUEL
-assert json.loads(bpy.context.scene['model_dependencies'])==model_dependencies()
+if bpy.context.scene.get('layout_sha256')!=SHA:raise StaleArtifactError('拒绝过期Blender布局')
+if bpy.context.scene.get('fuel_variant')!=FUEL:raise StaleArtifactError('Blender燃料身份不匹配')
+if json.loads(bpy.context.scene['model_dependencies'])!=model_dependencies():raise StaleArtifactError('拒绝过期Blender生成或核验依赖')
 errors,bounds=inspect();mesh_errors=[]
 for o in bpy.data.objects:
  if o.type!='MESH' or 'expected_center_mm' not in o:continue

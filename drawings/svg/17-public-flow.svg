@@ -1,12 +1,12 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="1250" viewBox="0 0 1800 1250" data-revision="R2" data-layout-sha256="668e39924f6c4857e320cb33a8b92d7e261b9c682babee755a253c7963718394">
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="1250" viewBox="0 0 1800 1250" data-revision="R2" data-layout-sha256="975d21e1f516787e2fe811cd9b71eaa2711e2d1aa6bd7f114c9cd83fb0e13cf7">
 <rect x="0.0000" y="0.0000" width="1800.0000" height="1250.0000" fill="#fcfbf6" stroke="none" stroke-width="1" />
 <text x="45.000" y="48.000" font-size="22" fill="#576858" font-family="Microsoft YaHei, sans-serif">157FURNISH  /  R2</text>
 <text x="45.000" y="100.000" font-size="34" fill="#263c34" font-family="Microsoft YaHei, sans-serif">公共区关系 / 取物—洗切—烹饪—上桌</text>
 <polyline points="45.000,119.000 1755.000,119.000" fill="none" stroke="#456653" stroke-width="2"/>
 <text x="45.000" y="1208.000" font-size="18" fill="#263c34" font-family="Microsoft YaHei, sans-serif">毫米 · X东 Y北 · 概念深化，非施工/下单图 · 仅二维图，无三维渲染</text>
-<text x="45.000" y="1232.000" font-size="14" fill="#263c34" font-family="Microsoft YaHei, sans-serif">布局 SHA256 668e39924f6c4857e320cb33a8b92d7e261b9c682babee755a253c7963718394</text>
+<text x="45.000" y="1232.000" font-size="14" fill="#263c34" font-family="Microsoft YaHei, sans-serif">布局 SHA256 975d21e1f516787e2fe811cd9b71eaa2711e2d1aa6bd7f114c9cd83fb0e13cf7</text>
 <text x="1380.000" y="172.000" font-size="22" fill="#263c34" font-family="Microsoft YaHei, sans-serif">读图与条件</text>
-<text x="1380.000" y="212.000" font-size="17" fill="#263c34" font-family="Microsoft YaHei, sans-serif">1. 沙发至幕布平面间距约2150。</text>
+<text x="1380.000" y="212.000" font-size="17" fill="#263c34" font-family="Microsoft YaHei, sans-serif">1. 沙发至幕布平面间距见尺寸来源表。</text>
 <text x="1380.000" y="257.000" font-size="17" fill="#263c34" font-family="Microsoft YaHei, sans-serif">2. 眼点/投射比/幕宽须按设备试验。</text>
 <text x="1380.000" y="302.000" font-size="17" fill="#263c34" font-family="Microsoft YaHei, sans-serif">3. 卷幕收起释放横向通行，放下另查。</text>
 <text x="1380.000" y="347.000" font-size="17" fill="#263c34" font-family="Microsoft YaHei, sans-serif">4. 阳台入口路线在北侧，不能占用灶前。</text>
@@ -114,10 +114,10 @@
 <polyline points="846.813,1065.852 846.813,1048.626" fill="none" stroke="#466b74" stroke-width="2"/>
 <polyline points="842.637,1055.412 846.813,1048.626 850.989,1055.412" fill="none" stroke="#466b74" stroke-width="2"/>
 <text x="821.236" y="1077.852" font-size="12" fill="#263c34" font-family="Microsoft YaHei, sans-serif">基站候选</text>
-<polyline points="896.401,995.385 896.401,556.923" fill="none" stroke="#286fa1" stroke-width="3"/>
-<polyline points="896.401,995.385 896.401,776.154 463.159,776.154 463.159,880.549" fill="none" stroke="#286fa1" stroke-width="3"/>
-<polyline points="896.401,995.385 896.401,515.165 891.181,515.165 891.181,363.791 896.401,363.791 896.401,222.857 557.115,222.857" fill="none" stroke="#286fa1" stroke-width="3"/>
-<polyline points="896.401,995.385 896.401,515.165 891.181,515.165 891.181,363.791 896.401,363.791 896.401,233.297" fill="none" stroke="#286fa1" stroke-width="3"/>
+<polyline points="896.401,995.385 896.401,758.407 885.962,758.407 885.962,536.044" fill="none" stroke="#286fa1" stroke-width="3"/>
+<polyline points="896.401,995.385 896.401,778.242 700.137,778.242 700.137,762.478 464.203,762.478 464.203,826.159 463.159,826.159 463.159,828.352 450.632,828.352 450.632,896.209 442.280,896.209" fill="none" stroke="#286fa1" stroke-width="3"/>
+<polyline points="896.401,995.385 896.401,778.242 700.137,778.242 700.137,762.478 679.258,762.478 679.258,706.209 640.632,706.209 640.632,420.165 630.192,420.165 630.192,403.357 627.060,403.357 627.060,392.918 534.148,392.918 534.148,338.736 525.797,338.736 525.797,236.324 535.192,236.324 535.192,215.549 549.286,215.549" fill="none" stroke="#286fa1" stroke-width="3"/>
+<polyline points="896.401,995.385 896.401,778.242 700.137,778.242 700.137,762.478 679.258,762.478 679.258,706.209 640.632,706.209 640.632,420.165 630.192,420.165 630.192,403.357 627.060,403.357 627.060,392.918 534.148,392.918 534.148,338.736 525.797,338.736 525.797,236.324 704.313,236.324 704.313,231.104 717.885,231.104 717.885,220.665 875.522,220.665" fill="none" stroke="#286fa1" stroke-width="3"/>
 </g>
 <polyline points="1275.000,225.000 1275.000,163.000 1265.000,180.000 1275.000,163.000 1285.000,180.000" fill="none" stroke="#33463e" stroke-width="3"/>
 <text x="1265.000" y="148.000" font-size="18" fill="#263c34" font-family="Microsoft YaHei, sans-serif">北</text>

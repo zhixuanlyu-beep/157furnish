@@ -2,9 +2,9 @@
 import argparse,subprocess,sys,json,hashlib,os
 from pathlib import Path
 R=Path(__file__).resolve().parents[1]
+from common import stable_artifact_hashes
 def hashes():
- paths=[p for f in ['drawings','tables','docs'] for p in (R/f).rglob('*') if p.is_file()]+[R/'model/projection_snapshot.json',R/'data/layout.json']
- return {str(p.relative_to(R)):hashlib.sha256(p.read_bytes()).hexdigest() for p in paths}
+ return stable_artifact_hashes(R)
 def main():
  p=argparse.ArgumentParser();p.add_argument('--blender',default='blender');p.add_argument('--repeat',action='store_true');a=p.parse_args();first=None
  for folder in ['drawings/svg','drawings/png','tables','model','reports','docs']:(R/folder).mkdir(parents=True,exist_ok=True)
@@ -21,7 +21,7 @@ def main():
   if first is None:first=current
   else:
    diff=[n for n in set(first)|set(current) if first.get(n)!=current.get(n)];from common import dump,bound
-   dump('reports/repeatability.json',bound({'passed':not diff,'compared_files':len(current),'differences':diff,'model_method':'geometry snapshot plus independently reopened blend/GLB; no binary repeatability claim'}))
+   dump('reports/repeatability.json',bound({'passed':not diff,'compared_files':len(current),'differences':sorted(diff),'compared_fuels':['gas','electric'],'stable_reports_compared':True,'model_method':'both-fuel geometry snapshots plus independently reopened blend/GLB semantic reports; no binary repeatability claim'}))
    if diff:raise RuntimeError('Repeat differs '+str(diff))
   validation=subprocess.run([sys.executable,'scripts/validate_delivery.py'],cwd=R,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,env=env)
   (R/'reports/validate_delivery.log').write_bytes(validation.stdout)

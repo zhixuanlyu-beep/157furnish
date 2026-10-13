@@ -9,8 +9,9 @@ def table(name,head,rows):
  with (ROOT/'tables'/name).open('w',encoding='utf-8-sig',newline='') as f:
   w=csv.writer(f);w.writerow(['revision','layout_sha256']+head);w.writerows([[REV,SHA]+list(row) for row in rows])
 class Sheet:
- def __init__(self,title,notes=()):
-  self.title=title;self.svg=[f'<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="1250" viewBox="0 0 1800 1250" data-revision="{REV}" data-layout-sha256="{SHA}">'];self.im=Image.new('RGB',(W,H),'#fcfbf6');self.dr=ImageDraw.Draw(self.im);self.rect([0,0,W,H],'#fcfbf6');self.text(45,26,'157FURNISH  /  '+REV,22,'#576858');self.text(45,66,title,34);self.line([(45,119),(1755,119)],'#456653',2)
+ def __init__(self,title,notes=(),candidate_id=None):
+  candidate_attr=f' data-candidate-id="{html.escape(str(candidate_id))}"' if candidate_id else ''
+  self.title=title;self.svg=[f'<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="1250" viewBox="0 0 1800 1250" data-revision="{REV}" data-layout-sha256="{SHA}"{candidate_attr}>'];self.im=Image.new('RGB',(W,H),'#fcfbf6');self.dr=ImageDraw.Draw(self.im);self.rect([0,0,W,H],'#fcfbf6');self.text(45,26,'157FURNISH  /  '+REV,22,'#576858');self.text(45,66,title,34);self.line([(45,119),(1755,119)],'#456653',2)
   self.text(45,1190,'毫米 · X东 Y北 · 概念深化，非施工/下单图 · 仅二维图，无三维渲染',18);self.text(45,1218,'布局 SHA256 '+SHA,14)
   self.notes(notes)
  def rect(self,b,fill='none',stroke=None,width=1,attrs=''):
@@ -134,12 +135,111 @@ def solar():
  table('卧室日照点射线.csv',['季节近似','北京时间整点','枕点','太阳高度_deg','结果','首先遇到边界'],rows)
  dump('reports/solar.json',bound({'method':'四季代表赤纬、经度修正的整点枕点射线；未计均时差，非精确日期星历','rows':rows,'limitations':['不计算日照达标、照度或过热','仅检查概念墙洞；未纳入家具遮光及玻璃窗框','外遮挡、帘、窗高和地理位置待核']}))
  return rows
+
+def read_report(path):
+ report=json.loads((ROOT/path).read_text(encoding='utf-8'))
+ try:assert_report_current(report)
+ except StaleArtifactError as e:raise RuntimeError('拒绝过期报告 '+path+': '+str(e)) from e
+ return report
+
+def read_index():
+ return json.loads((ROOT/'reports/drawing_index.json').read_text(encoding='utf-8'))
+
+ROLE_LABELS={'occupant':'本人','second_person':'第二人','carrier':'携篮'}
+def role_name(value):
+ return ROLE_LABELS.get(value,value)
+
+def route_summary_rows(summaries):
+ return [[key,str(v.get('applied')),v.get('applicable_record_count'),'；'.join(v.get('failures',[])),v.get('records_retained')] for key,v in (summaries or {}).items()]
+
+def operator_route_rows(routes):
+ return [[r.get('name',''),r.get('state',''),r.get('width_mm'),r.get('reachable'),r.get('failure_kind') or '',r.get('standing_feasible'),r.get('margins',{}).get('path_clearance_mm'),r.get('margins',{}).get('target_reserve_mm'),r.get('note','')] for r in (routes or [])]
+
+def workflow_rows(workflows):
+ rows=[]
+ for w in workflows or []:
+  failed=[s for s in w.get('steps',[]) if not s.get('passed')]
+  rows.append([w.get('label',''),w.get('door',''),w.get('room',''),w.get('width_mm'),w.get('role',''),w.get('passed'),w.get('status',''),'；'.join(s.get('step','')+'：'+str(s.get('reason',s.get('hits',''))) for s in failed),str(w.get('hold_positions_considered','')),'；'.join(w.get('time_shared',[])),w.get('method','')])
+ return rows
+
+def candidate_dimension_rows():
+ """Every resolved candidate dimension keeps its source/status, including inherited objects."""
+ rows=[]
+ default_source='R2布局源继承或尺寸链推导；未新增实测'
+ default_status='未实测或概念参数；产品/现场待核'
+ for c in D['candidates']:
+  data=candidate_data(c);candidate=c['id'];inherited=set(c['changes'].get('remove_edges',[]))
+  if candidate=='recommended':
+   for v in D['dimensions']:
+    rows.append([candidate,'基准尺寸',v['id'],str(v['value']),v.get('source','尺寸链来源未记录'),v.get('status','尺寸状态未记录')+'；'+v.get('note','')])
+  for e in data['edges']:
+   if e['id'] in inherited:continue
+   length=round(math.dist(e['a'],e['b']))
+   rows.append([candidate,'墙',e['id'],str(e['thickness'])+'厚×'+str(length)+'长',e.get('source',c.get('source',default_source)),e.get('status',c.get('status',default_status))])
+   for o in e.get('openings',[]):
+    value=str(o['width'])+'宽×'+str(o['height'])+'高，sill '+str(o['sill'])
+    rows.append([candidate,'洞口',o['id'],value,o.get('source',e.get('source',c.get('source',default_source))),o.get('status',e.get('status',c.get('status',default_status)))])
+  for n,item in data['furniture'].items():
+   b=item['box']
+   value='X'+str(b[0])+' Y'+str(b[1])+' '+str(b[2])+'×'+str(b[3])+'，Z'+str(item['z'])+'/高'+str(item['height'])
+   rows.append([candidate,'家具',n+' '+item.get('label',''),value,item.get('source',c.get('source',default_source)),item.get('status',c.get('status',default_status))])
+  for n,item in data['operations'].items():
+   b=item['box']
+   value='X'+str(b[0])+' Y'+str(b[1])+' '+str(b[2])+'×'+str(b[3])
+   rows.append([candidate,'操作包络',n+' '+item.get('kind',''),value,item.get('source',c.get('source',default_source)),item.get('status',c.get('status',default_status))])
+   for part,b in item.get('parts',{}).items():rows.append([candidate,'操作分量',n+'.'+part,'X'+str(b[0])+' Y'+str(b[1])+' '+str(b[2])+'×'+str(b[3]),item.get('source',c.get('source',default_source)),item.get('status',c.get('status',default_status))])
+  for n,item in data['routes'].items():
+   b=item['target_box']
+   value='起点 '+','.join(map(str,item['start']))+'；目标 X'+str(b[0])+' Y'+str(b[1])+' '+str(b[2])+'×'+str(b[3])
+   rows.append([candidate,'路线目标',n,value,item.get('source',c.get('source',default_source)),item.get('status',c.get('status',default_status))])
+  for n,room in data['rooms'].items():
+   for b in room['boxes']:
+    value='X'+str(b[0])+' Y'+str(b[1])+' '+str(b[2])+'×'+str(b[3])
+    rows.append([candidate,'空间',n+' '+room.get('label',''),value,room.get('source',c.get('source',default_source)),room.get('status',c.get('status',default_status))])
+ return rows
+
+def single_bath_drawings(Sheet,table):
+ for c in D['candidates']:
+  if not c.get('study'):continue
+  candidate=c['id'];data=candidate_data(c);study=c['study'];result=read_report('reports/usage_'+candidate+'.json');review=result['study_review']
+  wet=openings(data)['wet_entry'];utility=openings(data)['utility_entry'];laundry=data['operations']['laundry_use']['parts']
+  q=Sheet('单卫候选 / 整体拆改研究',[c.get('source','来源未记录'),c.get('status','状态未记录'),'红色：'+ '、'.join(study['demolition_edges'])+' 拟拆。','绿色：新隔墙；蓝框：拟封旧门。','北侧新家政入口及洗漱入口待结构核实。','外围、梁柱和立管不默认改动。','原储物纳入湿区条件失败则受阻。'],candidate_id=candidate);q.plan(data=data,crop=study['crop'])
+  for id in study['demolition_edges']:
+   e=next(e for e in D['edges'] if e['id']==id);q.line([q.pt(*e['a']),q.pt(*e['b'])],'#ca5944',7)
+  for id in study['new_edges']:
+   for v in walls(data).values():
+    if v['edge']==id and v['z']==0:q.rect(q.rb(v['box']),'none','#36765a',4)
+  for id in study['sealed_openings']:q.rect(q.rb(openings()[id]['box']),'none','#286fa1',4)
+  q.save('06-single-demolition.svg' if candidate=='single_bath_utility' else '06-'+candidate+'-demolition.svg')
+  dims=['外围净包络 '+'×'.join(map(str,study['envelope'][2:]))+' mm；'+study.get('source','来源未记录')+'；'+study.get('status','状态未记录')]
+  dims += [v['label']+'：'+'×'.join(map(str,v['boxes'][0][2:]))+'；'+v.get('source',c.get('source','来源未记录'))+'；'+v.get('status',c.get('status','状态未记录')) for n,v in data['rooms'].items() if n in ['utility','wash','wet']]
+  q=Sheet('单卫候选 / 新分区与尺寸',dims+['新隔墙厚度由候选墙数据生成。','小水池尺寸为默认概念项。','洗澡与如厕需错时。'],candidate_id=candidate);q.plan(data=data,crop=study['crop'])
+  for n in ['utility','wash','wet']:
+   v=data['rooms'][n];b=v['boxes'][0];q.rect(q.rb(b),'none','#36765a',3);q.text(*q.pt(b[0]+b[2]*.55 if n=='wash' else b[0]+50,b[1]+b[3]*.55 if n=='wash' else b[1]+b[3]-80),v['label'],18)
+  q.save('06-single-zones.svg' if candidate=='single_bath_utility' else '06-'+candidate+'-zones.svg')
+  q=Sheet('单卫候选 / 内开门与洗漱坐便',['湿区门名义'+str(wet['width'])+'，扣框概念'+str(wet['width']-60)+'；'+wet.get('source','来源未记录')+'；'+wet.get('status','状态未记录'),'家政门名义'+str(utility['width'])+'；'+utility.get('source','来源未记录')+'；'+utility.get('status','状态未记录'),'橙框：使用区；蓝线为可达500单人路线，失败仍见表格。','门扇与坐便使用区共享，关门后使用。','淋浴侧入口尺寸见图表；实际净宽待核。','完整冲突与失败见候选核验。'],candidate_id=candidate);q.plan(data=data,crop=study['crop'],ops=True,opened=True,route=[r for r in result['routes'] if r['width_mm']==500 and r['state']=='normal4' and r['name'] in c['changes']['routes'] and r['reachable']]);q.save('06-single-doors.svg' if candidate=='single_bath_utility' else '06-'+candidate+'-doors.svg')
+  q=Sheet('单卫候选 / 洗烘开启与装卸',['红框：开启件概念服务空间。','绿框：操作者包络。','叠放锚固、排风噪声和检修待核。','设备门轨迹须替换为厂家数据。','柜门及携篮冲突分别记录。'],candidate_id=candidate);q.plan(data=data,crop=study['crop'],opened=True)
+  for part,b in laundry.items():q.rect(q.rb(b),'none','#ca5944' if part=='moving' else '#36765a',3)
+  q.save('06-single-laundry.svg' if candidate=='single_bath_utility' else '06-'+candidate+'-laundry.svg')
+  fuel_notes=[]
+  for fuel,v in D['fuel_variants'].items():
+   summary=site_gate_summary(v['site_gates']);fuel_notes.append(v['label']+'：'+summary['status']+'，待核'+'、'.join(summary['pending'])+'；不成立'+'、'.join(summary['blocked_by']))
+  q=Sheet('单卫候选 / 洗烘迁出后的阳台',['西端已撤洗烘，原设备接口不沿用。','晾晒保留独立状态；东端烹饪仍附条件。','燃气迁移许可／电灶配电分别核实。','两案都须合法排烟；不默认外墙直排。','重新计算烹饪及携篮路线，保留失败。']+fuel_notes,candidate_id=candidate);q.plan(data=data,crop=D['balcony']['net_box'],opened=True);q.save('06-single-balcony.svg' if candidate=='single_bath_utility' else '06-'+candidate+'-balcony.svg')
+  table('单卫候选路线.csv' if candidate=='single_bath_utility' else '单卫候选路线_'+candidate+'.csv',['路线','状态','适用','角色','宽mm','可达','失败类型','站位可行','路径余量mm','目标余量mm','余量方法','原因','目标附近障碍'],[[r['name'],r['state'],r['state'] in r.get('applicable_states',[r['state']]),role_name(r.get('role','occupant')),r['width_mm'],r['reachable'],r.get('failure_kind') or '',r.get('standing_feasible'),r.get('margins',{}).get('path_clearance_mm'),r.get('margins',{}).get('target_reserve_mm'),r.get('margins',{}).get('reserve_method',''),r['status'],'、'.join(r.get('near_target_obstacles',[]))] for r in result['routes']])
+  table('单卫候选宽度汇总.csv' if candidate=='single_bath_utility' else '单卫候选宽度汇总_'+candidate+'.csv',['宽度','适用记录全通过','适用记录数','失败记录','保留记录数'],route_summary_rows(result.get('route_summaries')))
+  table('单卫本人取得路线.csv' if candidate=='single_bath_utility' else '单卫本人取得路线_'+candidate+'.csv',['路线','状态','宽mm','可达','失败类型','站位可行','路径余量mm','目标余量mm','说明'],operator_route_rows(result.get('operator_access_routes')))
+  workflow=(review.get('workflow') or review.get('workflow_review') or {})
+  table('单卫操作流程.csv' if candidate=='single_bath_utility' else '单卫操作流程_'+candidate+'.csv',['流程','门','空间','宽mm','角色','通过','结论','失败步骤','考虑让位站位数','错时','方法'],workflow_rows(workflow.get('workflows') if isinstance(workflow,dict) else workflow))
+  table('单卫淋浴内部路线.csv' if candidate=='single_bath_utility' else '单卫淋浴内部路线_'+candidate+'.csv',['宽mm','可达','说明','检查范围','起点','目标区','来源','尺寸状态'],[[v['width_mm'],v['reachable'],v['status'],v['scope'],str(v['start']),str(v['target_box']),v['source'],v['dimension_status']] for v in review['shower_interior_routes']])
 def main():
- snap=json.loads((ROOT/'model/projection_snapshot.json').read_text(encoding='utf-8'));assert_projection_current(snap)
- for fuel in D['fuel_variants']:assert_projection_current(json.loads((ROOT/('model/projection_snapshot_'+fuel+'.json')).read_text(encoding='utf-8')))
- for n,v in D['furniture'].items():assert max(abs(a-b) for a,b in zip(v['box'],snap['furniture'][n]['box']))<.1,(n,'model differs')
- U=json.loads((ROOT/'reports/usage.json').read_text(encoding='utf-8'));assert U['layout_sha256']==SHA
- q=Sheet('01 原始尺寸基线 / 尺寸链与假设分离',D['source_notes'][:5]+['黑墙为R1原始概念边界，非实测。','总宽15077，总深10074。']);original=copy.deepcopy(D);original['edges']=D['original']['edges'];original['rooms']=D['original']['rooms'];q.plan(data=original,baseline=True)
+ try:
+  snap=json.loads((ROOT/'model/projection_snapshot.json').read_text(encoding='utf-8'));assert_projection_current(snap)
+  for fuel in D['fuel_variants']:assert_projection_current(read_report('model/projection_snapshot_'+fuel+'.json'))
+  for n,v in D['furniture'].items():
+   if max(abs(a-b) for a,b in zip(v['box'],snap['furniture'][n]['box']))>=.1:raise RuntimeError('模型与布局不一致 '+n)
+ except StaleArtifactError as e:raise RuntimeError('拒绝过期模型投影: '+str(e)) from e
+ U=read_report('reports/usage.json')
+ chain={v['id']:v for v in D['dimensions']};q=Sheet('01 原始尺寸基线 / 尺寸链与假设分离',D['source_notes'][:5]+['黑墙为R1原始概念边界，非实测。','总宽'+str(sum(chain['chain_x_north']['value']))+'，总深'+str(sum(chain['chain_y_west']['value']))+'；'+chain['chain_x_north']['source']+'。']);original=copy.deepcopy(D);original['edges']=D['original']['edges'];original['rooms']=D['original']['rooms'];q.plan(data=original,baseline=True)
  for vals,axis in [(D['dimensions'][0]['value'],'x'),(D['dimensions'][2]['value'],'y')]:
   at=0
   for v in vals:
@@ -147,29 +247,34 @@ def main():
    else:a=q.pt(-180,at);b=q.pt(-180,at+v);q.line([a,b]);q.text(a[0]-40,(a[1]+b[1])/2,str(v),14)
    at+=v
  q.save('01-baseline.svg')
- q=Sheet('02 R2推荐研究 / 三房两卫与客餐厨一体', ['B主卧、A儿童、C客房。','原厨房拟开放；无水岛＋餐桌。','阳台两端烹饪／洗烘分别进出。','燃气、电灶均附条件；不锁定燃料。','总图编号对应家具表及逐室图。','所有门关闭；开启与错时另图。']);q.plan();q.save('02-plan.svg')
+ q=Sheet('02 R2推荐研究 / 三房两卫与客餐厨一体', ['B主卧、A儿童、C客房。','原厨房拟开放；无水岛＋餐桌。','阳台两端烹饪／洗烘分别进出。','燃气、电灶均附条件；不锁定燃料。','总图编号对应家具表及逐室图。','所有门关闭；开启与错时另图。'],candidate_id='recommended');q.plan();q.save('02-plan.svg')
  for state,title in [('normal4','四人正常就座'),('normal6','六人增加端椅'),('chairs_pulled','餐椅拉出450状态'),('laundry_open','洗烘开启/装卸状态')]:
   data=copy.deepcopy(D)
   if state=='chairs_pulled':
    for n,v in D['operations'].items():
     if n.startswith('dining_pull'):data['furniture'][v['owner']]['box']=v['box']
-  q=Sheet('使用情景 / '+title,['蓝线为620mm方篮可达路线。','棕框为使用包络；不代表同时可用。','餐桌1600×850；六人端位需试坐。','所有通行门按完全开启。','洗烘红框开启件／绿框操作者。','失败记录保留，不画虚假通过线。']);q.plan(data=data,ops=state=='chairs_pulled',six=state=='normal6',opened=True,route=[r for r in U['routes'] if r['state']==state and r['width_mm']==620 and r['name']=='洗烘'])
+  q=Sheet('使用情景 / '+title,['蓝线为620mm方篮可达路线。','棕框为使用包络；不代表同时可用。','餐桌尺寸见表具尺寸表；六人端位需试坐。','所有通行门按完全开启。','洗烘红框开启件／绿框操作者。','失败记录保留，不画虚假通过线。']);q.plan(data=data,ops=state=='chairs_pulled',six=state=='normal6',opened=True,route=[r for r in U['routes'] if r['state']==state and r['width_mm']==620 and r['name']=='洗烘' and r['reachable']])
   if state=='laundry_open':
    for part,b in D['operations']['laundry_use']['parts'].items():q.rect(q.rb(b),'none','#ca5944' if part=='moving' else '#36765a',3)
   q.save('03-'+state+'.svg')
  q=Sheet('04 门柜开启与使用包络',['房门为实际90°位置及弧线。','衣柜使用移门，600站人；床头三抽独立设置。','柜体棕框为操作包络，非实体。','普通柜门为概念90度铰链；五金待核。','详见操作状态表及逐度门扇检查。']);q.plan(ops=True,opened=True);q.save('04-operations.svg')
- q=Sheet('05 500 / 600 / 620 / 900 路线研究',['蓝线示500单人路线。','网格50，轴对齐方形包络；端点吸附误差≤25。','含门框、全开门及把手。','900主要通路目标未全面满足，不能标为通过。','路线包含入户、睡眠、备餐、就餐、洗烘和到窗。']);q.plan(opened=True,route=[r for r in U['routes'] if r['state']=='normal4' and r['width_mm']==500]);q.save('05-routes.svg')
+ q=Sheet('05 500 / 600 / 620 / 900 路线研究',['蓝线为可达500单人路线；失败保留在表格。','判定用精确起点、合法目标中心域和障碍临界坐标的正交路线。','整段移动按连续方形包络检查；50网格仅辅助图示。','含门框、全开门及把手。','900主要通路目标未全面满足，不能标为通过。','路线包含入户、睡眠、备餐、就餐、洗烘和到窗。']);q.plan(opened=True,route=[r for r in U['routes'] if r['state']=='normal4' and r['width_mm']==500 and r['reachable']]);q.save('05-routes.svg')
  for c in D['candidates']:
   data=candidate_data(c)
   if c['id'] in ['B_rotated','C_rotated']:data['furniture']['bedB' if c['id']=='B_rotated' else 'bedC']['head']='west'
   if c['id']=='A_growth':data['furniture']['bedA']['mattress']=[1500,2000]
-  q=Sheet('候选 / '+c['label'],c['conditions']+['候选独立表达，不替代推荐模型。','排序：实体、必要通路、操作、收纳、拆改。']);q.plan(data=data,alter=c['id']=='open_kitchen')
+  q=Sheet('候选 / '+c['label'],c['conditions']+['候选独立表达，不替代推荐模型。','排序：实体、必要通路、操作、收纳、拆改。'],candidate_id=c['id']);q.plan(data=data,alter=c['id']=='open_kitchen')
   if 'sink_box' in c:q.rect(q.rb(c['sink_box']),'#b8d9df','#466b74',2);px,py=q.pt(*c['sink_box'][:2]);q.text(px,py,'辅助槽条件位',13)
   q.save('06-candidate-'+c['id']+'.svg')
  q=Sheet('07 拟拆改 / 厨房西隔墙与南入口墙',['红线为拟拆两段隔墙及旧门。','结构性质未核，不能按图拆墙。','阳台分界墙、梁柱、外墙和烟道保留。','优先沿用阳台现有洞口。','条件受阻见单列回退图。']);q.plan(alter=True);q.save('07-alterations.svg')
  for fuel,v in D['fuel_variants'].items():
-  q=Sheet('阳台燃料并列 / '+v['label'],['净深1143，源于墙内侧；未实测。','东灶朝西；西洗烘朝东。','洗衣路线不穿过灶前。']+v['requirements']+['两案均须排烟，禁止默认直排外立面。']);q.plan(crop=[8650,8200,6500,1950],ops=True,opened=True);q.save('14-balcony-'+fuel+'.svg')
- q=Sheet('端部窗区条件 / 平面关系',['原窗台100；灶台850。','西端洗烘叠放高1950。','设备背后需固定不燃衬板。','开启扇、支承、防水保温待专项设计。','北侧可开窗与检修不能被封堵。','高度关系见下一张；不表示已批准改窗。']);q.plan(crop=[8650,8450,6500,1700],opened=True);q.save('15-window-conditions.svg')
+  balcony=D['balcony'];balcony_note='阳台净深'+str(balcony['net_box'][3])+'mm，'+balcony['source']+'；'+balcony['status']+'。'
+  q=Sheet('阳台燃料并列 / '+v['label'],[balcony_note,'东灶朝西；西洗烘朝东。','洗衣路线不穿过灶前。']+v['requirements']+['两案均须排烟，禁止默认直排外立面。']);q.plan(crop=[8650,8200,6500,1950],ops=True,opened=True);q.save('14-balcony-'+fuel+'.svg')
+ east_window=openings()['balcony_e_window'];hob=D['furniture']['hob'];laundry=D['furniture']['laundry']
+ window_note='端窗窗台'+str(east_window['sill'])+'mm，'+east_window['source']+'；'+east_window['status']+'。'
+ hob_note='灶台高'+str(hob['height'])+'mm，'+hob.get('source','来源未记录')+'；'+hob.get('status','状态未记录')+'。'
+ laundry_note='西端洗烘叠放高'+str(laundry['height'])+'mm，'+laundry.get('source','来源未记录')+'；'+laundry.get('status','状态未记录')+'。'
+ q=Sheet('端部窗区条件 / 平面关系',[window_note,hob_note,laundry_note,'设备背后需固定不燃衬板。','开启扇、支承、防水保温待专项设计。','北侧可开窗与检修不能被封堵。','高度关系见下一张；不表示已批准改窗。']);q.plan(crop=[8650,8450,6500,1700],opened=True);q.save('15-window-conditions.svg')
  q=Sheet('端部窗区条件 / 高度关系示意',['蓝框为原概念低窗区。','棕框为设备外包络，不是封窗范围。','不燃背衬与设备固定须专业节点。','不得把设备支承在未核窗框上。','北侧可开启扇、通风及检修另核。'])
  for i,n in enumerate(['laundry','hob']):
   v=D['furniture'][n];bx=150+i*600;by=1030;s=.27;window=openings()['balcony_w_window' if n=='laundry' else 'balcony_e_window'];q.rect([bx,by-(window['sill']+window['height'])*s,420,window['height']*s],'#e0ecee','#466b74',2);q.rect([bx+60,by-v['height']*s,240,v['height']*s],'#dfc39f','#576858',2);q.text(bx,220,v['label'],20);q.text(bx,265,'设备高'+str(v['height'])+'／原窗台'+str(window['sill']),18);q.text(bx,by+20,'高度示意；窗宽／节点待实测',16)
@@ -178,7 +283,7 @@ def main():
   q=Sheet('分状态 / '+title,['橙色为该状态增加的占用。','所有状态分别检查；不承诺并用。','对应500/600/620/900失败见路线表。']);q.plan(opened=True)
   for n,b in D['states'][state].items():q.rect(q.rb(b),'none','#ca5944',3)
   q.save('16-state-'+state+'.svg')
- q=Sheet('公共区关系 / 取物—洗切—烹饪—上桌',['沙发至幕布平面间距约2150。','眼点/投射比/幕宽须按设备试验。','卷幕收起释放横向通行，放下另查。','阳台入口路线在北侧，不能占用灶前。','遮光帘与对流通风需兼容。']);q.plan(crop=[8750,800,6250,9100],opened=True,route=[r for r in U['routes'] if r['state']=='normal4' and r['width_mm']==500 and r['name'] in ['备餐','阳台烹饪','就餐','洗烘']]);q.save('17-public-flow.svg')
+ q=Sheet('公共区关系 / 取物—洗切—烹饪—上桌',['沙发至幕布平面间距见尺寸来源表。','眼点/投射比/幕宽须按设备试验。','卷幕收起释放横向通行，放下另查。','阳台入口路线在北侧，不能占用灶前。','遮光帘与对流通风需兼容。']);q.plan(crop=[8750,800,6250,9100],opened=True,route=[r for r in U['routes'] if r['state']=='normal4' and r['width_mm']==500 and r['name'] in ['备餐','阳台烹饪','就餐','洗烘'] and r['reachable']]);q.save('17-public-flow.svg')
  for n,r in D['rooms'].items():
   bs=r['boxes'];x=min(b[0] for b in bs)-250;y=min(b[1] for b in bs)-250;xx=max(b[0]+b[2] for b in bs)+250;yy=max(b[1]+b[3] for b in bs)+250
   fs=[(k,v) for k,v in D['furniture'].items() if v['room']==n]
@@ -206,30 +311,34 @@ def main():
   for z in shelves:q.line([(secx+30*s,by-z*s),(secx+(depth-18)*s,by-z*s)],'#967245',2)
   for z in drawers:q.rect([secx+35*s,by-(z+150)*s,(depth-65)*s,150*s],'none','#967245',2)
   q.text(secx,by+15,'深'+str(depth),18);q.text(bx,200,'正立面：宽'+str(span)+' × 高'+str(height),23);q.text(secx,235,'深度剖面',21);q.save('09-cabinet-'+n+'.svg')
- q=Sheet('10 设备安装、取物及检修包络',['棕框按设备门600+站人450。','冰箱、洗烘、洗碗机尺寸均占位，未锁定型号。','高柜蒸烤/微波须独立核散热、层高与插座。','阳台叠放720×800×1950需防倾倒连接。','装卸须收起晾晒并腾空路线。']);q.plan(ops=True,opened=True);q.save('10-equipment.svg')
+ equipment_laundry=D['furniture']['laundry'];laundry_size='×'.join(map(str,equipment_laundry['box'][2:]))
+ laundry_source=equipment_laundry.get('source','来源未记录');laundry_status=equipment_laundry.get('status','状态未记录')
+ q=Sheet('10 设备安装、取物及检修包络',['棕框按设备门600+站人450（R2概念操作参数）。','冰箱、洗烘、洗碗机尺寸均占位，未锁定型号。','高柜蒸烤/微波须独立核散热、层高与插座。','阳台叠放'+laundry_size+'×'+str(equipment_laundry['height'])+'；'+laundry_source+'；'+laundry_status+'；需防倾倒连接。','装卸须收起晾晒并腾空路线。']);q.plan(ops=True,opened=True);q.save('10-equipment.svg')
  q=Sheet('11 水电概念点位',['红点S编号对应右侧清单及CSV。','主槽留东侧；阳台两燃料接口待核。','地插、防溅、防冻与回路由专业深化。']);q.plan(services=True,labels=False)
  for i,v in enumerate(D['services']):q.text(1380,450+i*29,'S%02d  '%(i+1)+v['id'],16)
  q.save('11-services.svg')
- q=Sheet('12 空调新风预留研究',['蓝点为送风位置概念，不表示管线已穿梁。','主卧60、儿童30、客房30、公共区90 m³/h为选型讨论输入。','不是规范计算或设备额定风量。','卫生间独立排风；厨房排烟不接新风。','回风、噪声、冷凝水、吊顶净高及室外机现场核。']);q.plan(hvac=True);q.save('12-hvac.svg')
+ hvac_notes=['、'.join(D['rooms'][v['room']]['label']+str(v['fresh_m3h'])+' m³/h' for v in D['hvac'])+'为选型讨论输入；来源为布局hvac概念点位，非规范计算或设备额定风量。']
+ q=Sheet('12 空调新风预留研究',['蓝点为送风位置概念，不表示管线已穿梁。']+hvac_notes+['不是规范计算或设备额定风量。','卫生间独立排风；厨房排烟不接新风。','回风、噪声、冷凝水、吊顶净高及室外机现场核。']);q.plan(hvac=True);q.save('12-hvac.svg')
  rows=solar()
  for n in ['bedA','bedB','bedC']:
-  room=D['furniture'][n]['room'];b=D['rooms'][room]['boxes'][0];notes=['继承北京40°N/116.5°E，图示北。','四季赤纬近似，整点枕点射线。','外遮挡、玻璃透过及窗帘未知。','仅作遮光窗帘与床头方向讨论，不作日照合规。']+[season+'：穿窗时点 '+','.join(str(r[1]) for r in rows if r[0]==season and r[2]==n and r[4]=='玻璃可达') for season in ['春分','夏至','秋分','冬至']]
+  room=D['furniture'][n]['room'];b=D['rooms'][room]['boxes'][0];climate_note='继承'+D['assumptions']['climate']+'。';north_note='北向：'+D['assumptions']['north']+'。';notes=[climate_note,north_note,'四季赤纬近似，整点枕点射线。','外遮挡、玻璃透过及窗帘未知。','仅作遮光窗帘与床头方向讨论，不作日照合规。']+[season+'：穿窗时点 '+','.join(str(r[1]) for r in rows if r[0]==season and r[2]==n and r[4]=='玻璃可达') for season in ['春分','夏至','秋分','冬至']]
   q=Sheet('13 卧室日照点射线 / '+D['rooms'][room]['label'],notes);q.plan(crop=[b[0]-300,b[1]-300,b[2]+600,b[3]+600]);q.save('13-solar-'+room+'.svg')
- table('家具尺寸.csv',['ID','名称','房间','X','Y','宽','深','Z','高','来源'],[[n,v['label'],v['room'],*v['box'],v['z'],v['height'],v['status']] for n,v in D['furniture'].items()])
+ table('家具尺寸.csv',['ID','名称','房间','X','Y','宽','深','Z','高','来源','状态'],[[n,v['label'],v['room'],*v['box'],v['z'],v['height'],v.get('source','R2布局源继承或尺寸链推导；未新增实测'),v['status']] for n,v in D['furniture'].items()])
  table('床架外伸.csv',['床','床架宽','床架深','床垫宽','床垫深','每侧外伸','头尾各外伸','说明'],[[n,*v['box'][2:],*v['mattress'],(v['box'][2]-v['mattress'][0])/2,(v['box'][3]-v['mattress'][1])/2,'实体与路线按床架外包络核验'] for n,v in D['furniture'].items() if v['kind']=='bed'])
  caps=[a for n,v in D['furniture'].items() for a in capacity(n,v)]
  table('收纳容量.csv',list(caps[0]),[list(a.values()) for a in caps])
- table('尺寸来源.csv',['ID','值','性质','说明'],[[v['id'],str(v['value']),v['status'],v['note']] for v in D['dimensions']]+[[n,str(v['box'])+' 高'+str(v['height']),'概念设计',v['status']] for n,v in D['furniture'].items()]+[[n,str(v['box'])+' 高'+str(v['height']),'概念门窗',v['status']] for n,v in openings().items()])
+ table('尺寸来源.csv',['方案','类型','对象','尺寸/坐标','来源','状态'],candidate_dimension_rows())
  table('逐室功能.csv',['空间','功能','原图面积_仅抄录'],[[v['label'],'；'.join(v['functions']),v['source_area_m2']] for v in D['rooms'].values()])
  table('水电点位.csv',['索引','点号','X','Y','Z','专业','关联家具','条件'],[['S%02d'%(i+1),v['id'],v['x'],v['y'],v['z'],v['kind'],v.get('attached_to',''),v['note']] for i,v in enumerate(D['services'])])
- table('路线核验.csv',['路线','状态','宽mm','可达','说明'],[[r['name'],r['state'],r['width_mm'],r['reachable'],r['status']] for r in U['routes']])
+ table('路线核验.csv',['路线','状态','适用','角色','宽mm','可达','失败类型','站位可行','路径余量mm','目标余量mm','余量方法','说明','目标区'],[[r['name'],r['state'],r['state'] in r.get('applicable_states',[r['state']]),role_name(r.get('role','occupant')),r['width_mm'],r['reachable'],r.get('failure_kind') or '',r.get('standing_feasible'),r.get('margins',{}).get('path_clearance_mm'),r.get('margins',{}).get('target_reserve_mm'),r.get('margins',{}).get('reserve_method',''),r['status'],str(r['target_box'])] for r in U['routes']])
+ table('路线宽度汇总.csv',['宽度','适用记录全通过','适用记录数','失败记录','保留记录数'],route_summary_rows(U.get('route_summaries')))
+ table('本人取得路线.csv',['路线','状态','宽mm','可达','失败类型','站位可行','路径余量mm','目标余量mm','说明'],operator_route_rows(U.get('operator_access_routes')))
  table('设备预留.csv',['设备','空间','X','Y','宽','深','高','操作框','条件'],[[v['label'],v['room'],*v['box'],v['height'],str(D['operations'].get(n+'_use',{}).get('box')),'型号未选；另核接口、散热、脚部、开门、检修、运输'] for n,v in D['furniture'].items() if v['kind']=='appliance' or n in ['tower','hob','sink']])
- table('操作状态.csv',['操作','所有者','范围','实体命中','说明'],[[n,v['owner'],str(v['box']),','.join(U['operation_fixed_hits'][n]),v['kind']] for n,v in D['operations'].items()])
- table('门窗洞口.csv',['ID','类型','参考框','名义宽','扣框净宽假设','高度','来源'],[[n,v['kind'],str(v['box']),v['width'],v['width']-60,v['height'],v['status']] for n,v in openings().items()])
+ table('操作状态.csv',['操作','所有者','范围','实体命中','说明','来源','状态'],[[n,v['owner'],str(v['box']),','.join(U['operation_fixed_hits'][n]),v['kind'],v.get('source','R2布局源继承或尺寸链推导；未新增实测'),v.get('status','未实测或概念参数；产品/现场待核')] for n,v in D['operations'].items()])
+ table('门窗洞口.csv',['ID','类型','参考框','名义宽','扣框净宽假设','高度','来源','状态'],[[n,v['kind'],str(v['box']),v['width'],v['width']-60,v['height'],v.get('source','R2布局源继承或尺寸链推导；未新增实测'),v['status']] for n,v in openings().items()])
  table('空调新风.csv',['空间','位置','新风讨论值m3h','条件'],[[v['room'],str(v['point']),v['fresh_m3h'],v['condition']] for v in D['hvac']])
  cmp=json.loads((ROOT/'reports/comparison.json').read_text(encoding='utf-8'))['candidates'];table('方案取舍.csv',['候选','固定命中','单人路线通过数','路线总数','挂杆净长mm','拆改排序','条件'],[[c['label'],str(c['fixed_hits']),c['single_routes_passed'],c['route_count'],c['storage_rail_mm'],c['cost_rank'],'；'.join(c['conditions'])] for c in cmp])
- from single_bath import drawings
- drawings(Sheet,table)
+ single_bath_drawings(Sheet,table)
  dump('reports/drawing_index.json',INDEX)
  # Retire only generated sheets absent from the current index; R1 remains in Git history.
  for folder,ext in [('svg','.svg'),('png','.png')]:
@@ -237,9 +346,12 @@ def main():
   for p in (ROOT/'drawings'/folder).glob('*'+ext):
    if p.stem not in keep:p.unlink()
  dump('reports/png_state.json',bound({'engine':'Pillow / Microsoft YaHei','font':FONT,'size':[W,H],'assets':{n:{'svg_sha256':hashfile(ROOT/'drawings/svg'/n),'png_sha256':hashfile(ROOT/'drawings/png'/n.replace('.svg','.png'))} for n,_ in INDEX}}))
- figures=''.join(f'<figure id="{n[:-4]}"><figcaption>{html.escape(t)} · <a href="../drawings/svg/{n}">编辑SVG</a> · <a href="../drawings/png/{n[:-4]}.png">PNG</a></figcaption><img loading="lazy" src="../drawings/png/{n[:-4]}.png" alt="{html.escape(t)}"></figure>' for n,t in INDEX)
+ single_names={name for name,_ in INDEX if name.startswith('06-single-') or any(name.startswith('06-'+c['id']+'-') for c in D['candidates'] if c.get('study'))}
+ grouped=sorted(INDEX,key=lambda x:(x[0] not in single_names,x[0]))
+ figures=''.join(f'<figure id="{n[:-4]}"><figcaption>{html.escape(t)} · <a href="../drawings/svg/{n}">编辑SVG</a> · <a href="../drawings/png/{n[:-4]}.png">PNG</a></figcaption><img loading="lazy" src="../drawings/png/{n[:-4]}.png" alt="{html.escape(t)}"></figure>' for n,t in grouped)
  links=''.join(f'<li><a href="../tables/{p.name}">{p.name}</a></li>' for p in sorted((ROOT/'tables').glob('*.csv')))
- navigation=''.join(f'<li><a href="#{n[:-4]}">{html.escape(t)}</a></li>' for n,t in INDEX)
- page='''<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>157furnish R2 离线方案册</title><style>body{background:#f5f2e8;color:#273e34;font:17px/1.7 "Microsoft YaHei",sans-serif;margin:0}main{max-width:1400px;margin:auto;padding:30px}header{background:#294a3a;color:#fff;padding:35px}a{color:#366e51}figure{background:white;margin:25px 0;padding:16px}img{width:100%;height:auto}aside{background:#eadfc9;padding:24px;margin:20px 0}details{padding:16px;background:#fff}li{margin:5px} @media print{details{display:none}figure{break-inside:avoid}main{padding:0}} </style><main><header><h1>157furnish · R2</h1><p>三房两卫 · 可关闭厨房 · 无水岛台 · 两处淋浴</p><p>本地可编辑图模交付；没有生成三维效果图。</p></header><aside>全部尺寸为原图标注、推导或显式概念参数。固定实体及500单人基线通过不等于全部使用通过：携篮、900目标、设备开启及多人操作存在限制。请先读核验摘要和现场条件。</aside><p><a href="verification.md">核验摘要</a> · <a href="constraints.md">现场条件</a> · <a href="design.md">设计取舍</a> · <a href="handoff.md">接手重建</a> · <a href="../model/157furnish_R2_gas.blend">Blender</a> · <a href="../model/157furnish_R2_gas.glb">GLB</a> · <a href="../IMG20260921-135355869.jpg">原始户型图</a></p><details><summary>图纸目录</summary><ul>'''+navigation+'</ul></details>'+figures+'<h2>表格</h2><ul>'+links+'</ul><p>R2 / SHA256 '+SHA+'</p></main></html>'
+ navigation=''.join(f'<li><a href="#{n[:-4]}">{html.escape(t)}</a></li>' for n,t in grouped)
+ baseline='通过概念检查' if U['routine_baseline_passed'] else '存在未通过项'
+ page='''<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>157furnish R2 离线方案册</title><style>body{background:#f5f2e8;color:#273e34;font:17px/1.7 "Microsoft YaHei",sans-serif;margin:0}main{max-width:1400px;margin:auto;padding:30px}header{background:#294a3a;color:#fff;padding:35px}a{color:#366e51}figure{background:white;margin:25px 0;padding:16px}img{width:100%;height:auto}aside{background:#eadfc9;padding:24px;margin:20px 0}details{padding:16px;background:#fff}li{margin:5px} @media print{details{display:none}figure{break-inside:avoid}main{padding:0}} </style><main><header><h1>157furnish · R2</h1><p>三房两卫 · 客餐厨一体 · 阳台两燃料并列条件案</p><p>本地可编辑图模交付；没有生成三维效果图。</p></header><aside>全部尺寸为原图标注、推导或显式概念参数。当前日常500基线：'''+baseline+'''；全部状态及宽度另行核验，数据一致性通过不等于使用通过。请先读核验摘要和现场条件。</aside><p><a href="verification.md">核验摘要</a> · <a href="constraints.md">现场条件</a> · <a href="design.md">设计取舍</a> · <a href="handoff.md">接手重建</a> · <a href="../model/157furnish_R2_gas.blend">Blender</a> · <a href="../model/157furnish_R2_gas.glb">GLB</a> · <a href="../IMG20260921-135355869.jpg">原始户型图</a></p><details><summary>图纸目录</summary><ul>'''+navigation+'</ul></details>'+figures+'<h2>表格</h2><ul>'+links+'</ul><p>R2 / SHA256 '+SHA+'</p></main></html>'
  (ROOT/'docs/方案册.html').write_text(page,encoding='utf-8');print('DRAWINGS',len(INDEX))
 if __name__=='__main__':main()

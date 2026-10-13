@@ -14,7 +14,8 @@
         2896
       ],
       "status": "图上标注",
-      "note": "外包尺寸链；分段不等于房间净尺寸"
+      "note": "外包尺寸链；分段不等于房间净尺寸",
+      "source": "原图标注/尺寸链与交接概念假设；详见说明"
     },
     {
       "id": "chain_x_south",
@@ -27,7 +28,8 @@
         6267
       ],
       "status": "图上标注",
-      "note": "两条横链均闭合15077"
+      "note": "两条横链均闭合15077",
+      "source": "原图标注/尺寸链与交接概念假设；详见说明"
     },
     {
       "id": "chain_y_west",
@@ -39,7 +41,8 @@
         1403
       ],
       "status": "图上标注",
-      "note": "自南向北"
+      "note": "自南向北",
+      "source": "原图标注/尺寸链与交接概念假设；详见说明"
     },
     {
       "id": "chain_y_east",
@@ -50,7 +53,8 @@
         1403
       ],
       "status": "图上标注",
-      "note": "自南向北"
+      "note": "自南向北",
+      "source": "原图标注/尺寸链与交接概念假设；详见说明"
     },
     {
       "id": "overall",
@@ -59,7 +63,8 @@
         10074
       ],
       "status": "尺寸链推导",
-      "note": "仅外包；非矩形套内面积"
+      "note": "仅外包；非矩形套内面积",
+      "source": "原图标注/尺寸链与交接概念假设；详见说明"
     },
     {
       "id": "levels_y",
@@ -73,37 +78,43 @@
         10074
       ],
       "status": "混合",
-      "note": "3370为卫浴/过道分界假设，其余由链推导"
+      "note": "3370为卫浴/过道分界假设，其余由链推导",
+      "source": "原图标注/尺寸链与交接概念假设；详见说明"
     },
     {
       "id": "wall_external",
       "value": 200,
       "status": "概念假设",
-      "note": "向室内扣除；结构未知"
+      "note": "向室内扣除；结构未知",
+      "source": "原图标注/尺寸链与交接概念假设；详见说明"
     },
     {
       "id": "wall_partition",
       "value": 120,
       "status": "概念假设",
-      "note": "参考线上居中"
+      "note": "参考线上居中",
+      "source": "原图标注/尺寸链与交接概念假设；详见说明"
     },
     {
       "id": "ceiling",
       "value": 2700,
       "status": "概念假设",
-      "note": "梁、降板及吊顶未知"
+      "note": "梁、降板及吊顶未知",
+      "source": "原图标注/尺寸链与交接概念假设；详见说明"
     },
     {
       "id": "door_height",
       "value": 2100,
       "status": "概念假设",
-      "note": "洞口净高待核"
+      "note": "洞口净高待核",
+      "source": "原图标注/尺寸链与交接概念假设；详见说明"
     },
     {
       "id": "window_sill",
       "value": 900,
       "status": "概念假设",
-      "note": "阳台玻璃100；窗高1500/2400"
+      "note": "阳台玻璃100；窗高1500/2400",
+      "source": "原图标注/尺寸链与交接概念假设；详见说明"
     },
     {
       "id": "balcony_net",
@@ -112,7 +123,8 @@
         1143
       ],
       "status": "概念墙内侧推导",
-      "note": "南分界墙中心8671+60；北外墙中心9974-100；东西墙内侧8910/14877"
+      "note": "南分界墙中心8671+60；北外墙中心9974-100；东西墙内侧8910/14877",
+      "source": "原图标注/尺寸链与交接概念假设；详见说明"
     },
     {
       "id": "installation_allowances",
@@ -122,7 +134,8 @@
         "handle": 50
       },
       "status": "概念假设",
-      "note": "家具定位已留外墙20或以上；未实测"
+      "note": "家具定位已留外墙20或以上；未实测",
+      "source": "原图标注/尺寸链与交接概念假设；详见说明"
     }
   ],
   "rooms": {
@@ -143,7 +156,9 @@
         "书玩低柜",
         "活动与成长替换"
       ],
-      "source_area_m2": 17.8
+      "source_area_m2": 17.8,
+      "source": "R2尺寸链和概念墙内侧推导；原图面积仅抄录",
+      "status": "未实测／概念边界"
     },
     "B": {
       "label": "主卧B",
@@ -167,7 +182,9 @@
         "床头灯及充电",
         "独立进入卫生间B"
       ],
-      "source_area_m2": 15.1
+      "source_area_m2": 15.1,
+      "source": "R2尺寸链和概念墙内侧推导；原图面积仅抄录",
+      "status": "未实测／概念边界"
     },
     "C": {
       "label": "客房C",
@@ -185,7 +202,9 @@
         "行李",
         "到窗清洁"
       ],
-      "source_area_m2": 11.7
+      "source_area_m2": 11.7,
+      "source": "R2尺寸链和概念墙内侧推导；原图面积仅抄录",
+      "status": "未实测／概念边界"
     },
     "hall": {
       "label": "过道",
@@ -201,7 +220,9 @@
         "连接三卧两卫",
         "不加柜压缩动线"
       ],
-      "source_area_m2": 1.9
+      "source_area_m2": 1.9,
+      "source": "R2尺寸链和概念墙内侧推导；原图面积仅抄录",
+      "status": "未实测／概念边界"
     },
     "bathB": {
       "label": "卫生间B",
@@ -218,7 +239,9 @@
         "洗面",
         "独立淋浴"
       ],
-      "source_area_m2": 4.7
+      "source_area_m2": 4.7,
+      "source": "R2尺寸链和概念墙内侧推导；原图面积仅抄录",
+      "status": "未实测／概念边界"
     },
     "bathA": {
       "label": "卫生间A",
@@ -236,7 +259,9 @@
         "洗面",
         "独立淋浴"
       ],
-      "source_area_m2": 5.6
+      "source_area_m2": 5.6,
+      "source": "R2尺寸链和概念墙内侧推导；原图面积仅抄录",
+      "status": "未实测／概念边界"
     },
     "store": {
       "label": "储物间",
@@ -253,7 +278,9 @@
         "入口300深浅储物",
         "不可达深处不计容量"
       ],
-      "source_area_m2": null
+      "source_area_m2": null,
+      "source": "R2尺寸链和概念墙内侧推导；原图面积仅抄录",
+      "status": "未实测／概念边界"
     },
     "living": {
       "label": "客餐厅",
@@ -277,7 +304,9 @@
         "独立常规高度餐桌兼学习",
         "玄关鞋衣／换鞋"
       ],
-      "source_area_m2": 40.5
+      "source_area_m2": 40.5,
+      "source": "R2尺寸链和概念墙内侧推导；原图面积仅抄录",
+      "status": "未实测／概念边界"
     },
     "kitchen": {
       "label": "厨房",
@@ -296,7 +325,9 @@
         "冰箱／蒸烤微波",
         "灶移北阳台／条件待核"
       ],
-      "source_area_m2": 12.3
+      "source_area_m2": 12.3,
+      "source": "R2尺寸链和概念墙内侧推导；原图面积仅抄录",
+      "status": "未实测／概念边界"
     },
     "balcony": {
       "label": "北阳台",
@@ -315,7 +346,9 @@
         "两个独立室内入口",
         "可关闭玻璃分隔"
       ],
-      "source_area_m2": 8.8
+      "source_area_m2": 8.8,
+      "source": "R2尺寸链和概念墙内侧推导；原图面积仅抄录",
+      "status": "未实测／概念边界"
     }
   },
   "edges": [
@@ -341,10 +374,12 @@
           "sign": 1,
           "sill": 900,
           "height": 1500,
-          "status": "原图拓扑／洞口宽高与轨道均概念待实测"
+          "status": "原图拓扑／洞口宽高与轨道均概念待实测",
+          "source": "原图拓扑＋R2概念洞口；未实测"
         }
       ],
-      "status": "尺寸链参考线+概念墙厚/洞口"
+      "status": "尺寸链参考线+概念墙厚/洞口",
+      "source": "原图尺寸链及拓扑＋R2概念墙厚；未实测"
     },
     {
       "id": "B_step_e",
@@ -359,7 +394,8 @@
       "thickness": 200,
       "external": true,
       "openings": [],
-      "status": "尺寸链参考线+概念墙厚/洞口"
+      "status": "尺寸链参考线+概念墙厚/洞口",
+      "source": "原图尺寸链及拓扑＋R2概念墙厚；未实测"
     },
     {
       "id": "south_main",
@@ -383,10 +419,12 @@
           "sign": -1,
           "sill": 0,
           "height": 2100,
-          "status": "原图拓扑／洞口宽高与轨道均概念待实测"
+          "status": "原图拓扑／洞口宽高与轨道均概念待实测",
+          "source": "原图拓扑＋R2概念洞口；未实测"
         }
       ],
-      "status": "尺寸链参考线+概念墙厚/洞口"
+      "status": "尺寸链参考线+概念墙厚/洞口",
+      "source": "原图尺寸链及拓扑＋R2概念墙厚；未实测"
     },
     {
       "id": "east",
@@ -410,7 +448,8 @@
           "sign": 1,
           "sill": 900,
           "height": 1500,
-          "status": "原图拓扑／洞口宽高与轨道均概念待实测"
+          "status": "原图拓扑／洞口宽高与轨道均概念待实测",
+          "source": "原图拓扑＋R2概念洞口；未实测"
         },
         {
           "id": "balcony_e_window",
@@ -421,10 +460,12 @@
           "sign": 1,
           "sill": 100,
           "height": 2400,
-          "status": "原图拓扑／洞口宽高与轨道均概念待实测"
+          "status": "原图拓扑／洞口宽高与轨道均概念待实测",
+          "source": "原图拓扑＋R2概念洞口；未实测"
         }
       ],
-      "status": "尺寸链参考线+概念墙厚/洞口"
+      "status": "尺寸链参考线+概念墙厚/洞口",
+      "source": "原图尺寸链及拓扑＋R2概念墙厚；未实测"
     },
     {
       "id": "north_balcony",
@@ -448,10 +489,12 @@
           "sign": 1,
           "sill": 100,
           "height": 2400,
-          "status": "原图拓扑／洞口宽高与轨道均概念待实测"
+          "status": "原图拓扑／洞口宽高与轨道均概念待实测",
+          "source": "原图拓扑＋R2概念洞口；未实测"
         }
       ],
-      "status": "尺寸链参考线+概念墙厚/洞口"
+      "status": "尺寸链参考线+概念墙厚/洞口",
+      "source": "原图尺寸链及拓扑＋R2概念墙厚；未实测"
     },
     {
       "id": "balcony_w",
@@ -475,10 +518,12 @@
           "sign": 1,
           "sill": 100,
           "height": 2400,
-          "status": "原图拓扑／洞口宽高与轨道均概念待实测"
+          "status": "原图拓扑／洞口宽高与轨道均概念待实测",
+          "source": "原图拓扑＋R2概念洞口；未实测"
         }
       ],
-      "status": "尺寸链参考线+概念墙厚/洞口"
+      "status": "尺寸链参考线+概念墙厚/洞口",
+      "source": "原图尺寸链及拓扑＋R2概念墙厚；未实测"
     },
     {
       "id": "north_C",
@@ -502,10 +547,12 @@
           "sign": 1,
           "sill": 900,
           "height": 1500,
-          "status": "原图拓扑／洞口宽高与轨道均概念待实测"
+          "status": "原图拓扑／洞口宽高与轨道均概念待实测",
+          "source": "原图拓扑＋R2概念洞口；未实测"
         }
       ],
-      "status": "尺寸链参考线+概念墙厚/洞口"
+      "status": "尺寸链参考线+概念墙厚/洞口",
+      "source": "原图尺寸链及拓扑＋R2概念墙厚；未实测"
     },
     {
       "id": "step_C",
@@ -520,7 +567,8 @@
       "thickness": 200,
       "external": true,
       "openings": [],
-      "status": "尺寸链参考线+概念墙厚/洞口"
+      "status": "尺寸链参考线+概念墙厚/洞口",
+      "source": "原图尺寸链及拓扑＋R2概念墙厚；未实测"
     },
     {
       "id": "north_A",
@@ -535,7 +583,8 @@
       "thickness": 200,
       "external": true,
       "openings": [],
-      "status": "尺寸链参考线+概念墙厚/洞口"
+      "status": "尺寸链参考线+概念墙厚/洞口",
+      "source": "原图尺寸链及拓扑＋R2概念墙厚；未实测"
     },
     {
       "id": "west_AB",
@@ -559,10 +608,12 @@
           "sign": 1,
           "sill": 900,
           "height": 1500,
-          "status": "原图拓扑／洞口宽高与轨道均概念待实测"
+          "status": "原图拓扑／洞口宽高与轨道均概念待实测",
+          "source": "原图拓扑＋R2概念洞口；未实测"
         }
       ],
-      "status": "尺寸链参考线+概念墙厚/洞口"
+      "status": "尺寸链参考线+概念墙厚/洞口",
+      "source": "原图尺寸链及拓扑＋R2概念墙厚；未实测"
     },
     {
       "id": "B_step_n",
@@ -586,10 +637,12 @@
           "sign": 1,
           "sill": 900,
           "height": 1500,
-          "status": "原图拓扑／洞口宽高与轨道均概念待实测"
+          "status": "原图拓扑／洞口宽高与轨道均概念待实测",
+          "source": "原图拓扑＋R2概念洞口；未实测"
         }
       ],
-      "status": "尺寸链参考线+概念墙厚/洞口"
+      "status": "尺寸链参考线+概念墙厚/洞口",
+      "source": "原图尺寸链及拓扑＋R2概念墙厚；未实测"
     },
     {
       "id": "B_step_w",
@@ -613,10 +666,12 @@
           "sign": 1,
           "sill": 900,
           "height": 1500,
-          "status": "原图拓扑／洞口宽高与轨道均概念待实测"
+          "status": "原图拓扑／洞口宽高与轨道均概念待实测",
+          "source": "原图拓扑＋R2概念洞口；未实测"
         }
       ],
-      "status": "尺寸链参考线+概念墙厚/洞口"
+      "status": "尺寸链参考线+概念墙厚/洞口",
+      "source": "原图尺寸链及拓扑＋R2概念墙厚；未实测"
     },
     {
       "id": "A_south",
@@ -640,10 +695,12 @@
           "sign": -1,
           "sill": 0,
           "height": 2100,
-          "status": "原图拓扑／洞口宽高与轨道均概念待实测"
+          "status": "原图拓扑／洞口宽高与轨道均概念待实测",
+          "source": "原图拓扑＋R2概念洞口；未实测"
         }
       ],
-      "status": "尺寸链参考线+概念墙厚/洞口"
+      "status": "尺寸链参考线+概念墙厚/洞口",
+      "source": "原图尺寸链及拓扑＋R2概念墙厚；未实测"
     },
     {
       "id": "AB_east",
@@ -669,7 +726,8 @@
           "height": 2100,
           "status": "原图拓扑／洞口宽高与轨道均概念待实测",
           "slide_dir": -1,
-          "slide_offset": -115
+          "slide_offset": -115,
+          "source": "原图拓扑＋R2概念洞口；未实测"
         },
         {
           "id": "B_entry",
@@ -680,10 +738,12 @@
           "sign": -1,
           "sill": 0,
           "height": 2100,
-          "status": "原图拓扑／洞口宽高与轨道均概念待实测"
+          "status": "原图拓扑／洞口宽高与轨道均概念待实测",
+          "source": "原图拓扑＋R2概念洞口；未实测"
         }
       ],
-      "status": "尺寸链参考线+概念墙厚/洞口"
+      "status": "尺寸链参考线+概念墙厚/洞口",
+      "source": "原图尺寸链及拓扑＋R2概念墙厚；未实测"
     },
     {
       "id": "A_C",
@@ -707,10 +767,12 @@
           "sign": 1,
           "sill": 0,
           "height": 2100,
-          "status": "原图拓扑／洞口宽高与轨道均概念待实测"
+          "status": "原图拓扑／洞口宽高与轨道均概念待实测",
+          "source": "原图拓扑＋R2概念洞口；未实测"
         }
       ],
-      "status": "尺寸链参考线+概念墙厚/洞口"
+      "status": "尺寸链参考线+概念墙厚/洞口",
+      "source": "原图尺寸链及拓扑＋R2概念墙厚；未实测"
     },
     {
       "id": "C_south",
@@ -734,10 +796,12 @@
           "sign": 1,
           "sill": 0,
           "height": 2100,
-          "status": "原图拓扑／洞口宽高与轨道均概念待实测"
+          "status": "原图拓扑／洞口宽高与轨道均概念待实测",
+          "source": "原图拓扑＋R2概念洞口；未实测"
         }
       ],
-      "status": "尺寸链参考线+概念墙厚/洞口"
+      "status": "尺寸链参考线+概念墙厚/洞口",
+      "source": "原图尺寸链及拓扑＋R2概念墙厚；未实测"
     },
     {
       "id": "C_east",
@@ -752,7 +816,8 @@
       "thickness": 120,
       "external": false,
       "openings": [],
-      "status": "尺寸链参考线+概念墙厚/洞口"
+      "status": "尺寸链参考线+概念墙厚/洞口",
+      "source": "原图尺寸链及拓扑＋R2概念墙厚；未实测"
     },
     {
       "id": "bath_north",
@@ -776,10 +841,12 @@
           "sign": 1,
           "sill": 0,
           "height": 2100,
-          "status": "原图拓扑／洞口宽高与轨道均概念待实测"
+          "status": "原图拓扑／洞口宽高与轨道均概念待实测",
+          "source": "原图拓扑＋R2概念洞口；未实测"
         }
       ],
-      "status": "尺寸链参考线+概念墙厚/洞口"
+      "status": "尺寸链参考线+概念墙厚/洞口",
+      "source": "原图尺寸链及拓扑＋R2概念墙厚；未实测"
     },
     {
       "id": "bath_AB",
@@ -794,7 +861,8 @@
       "thickness": 120,
       "external": false,
       "openings": [],
-      "status": "尺寸链参考线+概念墙厚/洞口"
+      "status": "尺寸链参考线+概念墙厚/洞口",
+      "source": "原图尺寸链及拓扑＋R2概念墙厚；未实测"
     },
     {
       "id": "store_w",
@@ -809,7 +877,8 @@
       "thickness": 120,
       "external": false,
       "openings": [],
-      "status": "尺寸链参考线+概念墙厚/洞口"
+      "status": "尺寸链参考线+概念墙厚/洞口",
+      "source": "原图尺寸链及拓扑＋R2概念墙厚；未实测"
     },
     {
       "id": "store_e",
@@ -835,10 +904,12 @@
           "height": 2100,
           "status": "原图拓扑／洞口宽高与轨道均概念待实测",
           "slide_dir": -1,
-          "slide_offset": 80
+          "slide_offset": 80,
+          "source": "原图拓扑＋R2概念洞口；未实测"
         }
       ],
-      "status": "尺寸链参考线+概念墙厚/洞口"
+      "status": "尺寸链参考线+概念墙厚/洞口",
+      "source": "原图尺寸链及拓扑＋R2概念墙厚；未实测"
     },
     {
       "id": "balcony_s",
@@ -866,7 +937,8 @@
           "slide_panel_width": 1120,
           "slide_shift": 1150,
           "slide_offset": -115,
-          "fixed_panel": true
+          "fixed_panel": true,
+          "source": "原图拓扑＋R2概念洞口；未实测"
         },
         {
           "id": "kitchen_balcony",
@@ -879,10 +951,12 @@
           "height": 2100,
           "status": "原图拓扑／洞口宽高与轨道均概念待实测",
           "slide_shift": -900,
-          "slide_offset": -115
+          "slide_offset": -115,
+          "source": "原图拓扑＋R2概念洞口；未实测"
         }
       ],
-      "status": "尺寸链参考线+概念墙厚/洞口"
+      "status": "尺寸链参考线+概念墙厚/洞口",
+      "source": "原图尺寸链及拓扑＋R2概念墙厚；未实测"
     },
     {
       "id": "balcony_divider",
@@ -908,9 +982,11 @@
           "sign": -1,
           "sill": 0,
           "height": 2100,
-          "status": "概念玻璃门；轨迹已核，密封五金待核"
+          "status": "概念玻璃门；轨迹已核，密封五金待核",
+          "source": "原图拓扑＋R2概念洞口；未实测"
         }
-      ]
+      ],
+      "source": "原图尺寸链及拓扑＋R2概念墙厚；未实测"
     }
   ],
   "furniture": {
@@ -2310,7 +2386,19 @@
         800
       ],
       "target_kind": "可站立包络必须全部落入目标区域",
-      "status": "概念目标区域／50mm网格"
+      "status": "概念目标区域／精确正交路线；未实测",
+      "source": "R2功能站位与完整人体包络概念参数；非实测",
+      "role": "occupant",
+      "applicable_states": [
+        "normal4",
+        "normal6",
+        "chairs_pulled",
+        "laundry_open",
+        "temporary_drying",
+        "cooking",
+        "luggage_open",
+        "screen_lowered"
+      ]
     },
     "儿童睡眠": {
       "start": [
@@ -2328,7 +2416,19 @@
         900
       ],
       "target_kind": "可站立包络必须全部落入目标区域",
-      "status": "概念目标区域／50mm网格"
+      "status": "概念目标区域／精确正交路线；未实测",
+      "source": "R2功能站位与完整人体包络概念参数；非实测",
+      "role": "occupant",
+      "applicable_states": [
+        "normal4",
+        "normal6",
+        "chairs_pulled",
+        "laundry_open",
+        "temporary_drying",
+        "cooking",
+        "luggage_open",
+        "screen_lowered"
+      ]
     },
     "主卧睡眠": {
       "start": [
@@ -2346,7 +2446,19 @@
         900
       ],
       "target_kind": "可站立包络必须全部落入目标区域",
-      "status": "概念目标区域／50mm网格"
+      "status": "概念目标区域／精确正交路线；未实测",
+      "source": "R2功能站位与完整人体包络概念参数；非实测",
+      "role": "occupant",
+      "applicable_states": [
+        "normal4",
+        "normal6",
+        "chairs_pulled",
+        "laundry_open",
+        "temporary_drying",
+        "cooking",
+        "luggage_open",
+        "screen_lowered"
+      ]
     },
     "客房睡眠": {
       "start": [
@@ -2364,7 +2476,19 @@
         1300
       ],
       "target_kind": "可站立包络必须全部落入目标区域",
-      "status": "概念目标区域／50mm网格"
+      "status": "概念目标区域／精确正交路线；未实测",
+      "source": "R2功能站位与完整人体包络概念参数；非实测",
+      "role": "occupant",
+      "applicable_states": [
+        "normal4",
+        "normal6",
+        "chairs_pulled",
+        "laundry_open",
+        "temporary_drying",
+        "cooking",
+        "luggage_open",
+        "screen_lowered"
+      ]
     },
     "主卫": {
       "start": [
@@ -2382,7 +2506,19 @@
         650
       ],
       "target_kind": "可站立包络必须全部落入目标区域",
-      "status": "概念目标区域／50mm网格"
+      "status": "概念目标区域／精确正交路线；未实测",
+      "source": "R2功能站位与完整人体包络概念参数；非实测",
+      "role": "occupant",
+      "applicable_states": [
+        "normal4",
+        "normal6",
+        "chairs_pulled",
+        "laundry_open",
+        "temporary_drying",
+        "cooking",
+        "luggage_open",
+        "screen_lowered"
+      ]
     },
     "公卫": {
       "start": [
@@ -2400,7 +2536,19 @@
         650
       ],
       "target_kind": "可站立包络必须全部落入目标区域",
-      "status": "概念目标区域／50mm网格"
+      "status": "概念目标区域／精确正交路线；未实测",
+      "source": "R2功能站位与完整人体包络概念参数；非实测",
+      "role": "occupant",
+      "applicable_states": [
+        "normal4",
+        "normal6",
+        "chairs_pulled",
+        "laundry_open",
+        "temporary_drying",
+        "cooking",
+        "luggage_open",
+        "screen_lowered"
+      ]
     },
     "备餐": {
       "start": [
@@ -2418,7 +2566,19 @@
         900
       ],
       "target_kind": "可站立包络必须全部落入目标区域",
-      "status": "概念目标区域／50mm网格"
+      "status": "概念目标区域／精确正交路线；未实测",
+      "source": "R2功能站位与完整人体包络概念参数；非实测",
+      "role": "occupant",
+      "applicable_states": [
+        "normal4",
+        "normal6",
+        "chairs_pulled",
+        "laundry_open",
+        "temporary_drying",
+        "cooking",
+        "luggage_open",
+        "screen_lowered"
+      ]
     },
     "就餐": {
       "start": [
@@ -2436,7 +2596,19 @@
         850
       ],
       "target_kind": "可站立包络必须全部落入目标区域",
-      "status": "概念目标区域／50mm网格"
+      "status": "概念目标区域／精确正交路线；未实测",
+      "source": "R2功能站位与完整人体包络概念参数；非实测",
+      "role": "occupant",
+      "applicable_states": [
+        "normal4",
+        "normal6",
+        "chairs_pulled",
+        "laundry_open",
+        "temporary_drying",
+        "cooking",
+        "luggage_open",
+        "screen_lowered"
+      ]
     },
     "洗烘": {
       "start": [
@@ -2454,7 +2626,19 @@
         800
       ],
       "target_kind": "可站立包络必须全部落入目标区域",
-      "status": "概念目标区域／50mm网格"
+      "status": "概念目标区域／精确正交路线；未实测",
+      "source": "R2功能站位与完整人体包络概念参数；非实测",
+      "role": "carrier",
+      "applicable_states": [
+        "normal4",
+        "normal6",
+        "chairs_pulled",
+        "laundry_open",
+        "temporary_drying",
+        "cooking",
+        "luggage_open",
+        "screen_lowered"
+      ]
     },
     "儿童到窗": {
       "start": [
@@ -2472,7 +2656,19 @@
         550
       ],
       "target_kind": "可站立包络必须全部落入目标区域",
-      "status": "概念目标区域／50mm网格"
+      "status": "概念目标区域／精确正交路线；未实测",
+      "source": "R2功能站位与完整人体包络概念参数；非实测",
+      "role": "occupant",
+      "applicable_states": [
+        "normal4",
+        "normal6",
+        "chairs_pulled",
+        "laundry_open",
+        "temporary_drying",
+        "cooking",
+        "luggage_open",
+        "screen_lowered"
+      ]
     },
     "客房到窗": {
       "start": [
@@ -2490,7 +2686,19 @@
         570
       ],
       "target_kind": "可站立包络必须全部落入目标区域",
-      "status": "概念目标区域／50mm网格"
+      "status": "概念目标区域／精确正交路线；未实测",
+      "source": "R2功能站位与完整人体包络概念参数；非实测",
+      "role": "occupant",
+      "applicable_states": [
+        "normal4",
+        "normal6",
+        "chairs_pulled",
+        "laundry_open",
+        "temporary_drying",
+        "cooking",
+        "luggage_open",
+        "screen_lowered"
+      ]
     },
     "主卧到窗": {
       "start": [
@@ -2508,7 +2716,19 @@
         600
       ],
       "target_kind": "可站立包络必须全部落入目标区域",
-      "status": "概念目标区域／50mm网格"
+      "status": "概念目标区域／精确正交路线；未实测",
+      "source": "R2功能站位与完整人体包络概念参数；非实测",
+      "role": "occupant",
+      "applicable_states": [
+        "normal4",
+        "normal6",
+        "chairs_pulled",
+        "laundry_open",
+        "temporary_drying",
+        "cooking",
+        "luggage_open",
+        "screen_lowered"
+      ]
     },
     "备餐至岛台": {
       "start": [
@@ -2526,7 +2746,19 @@
         1200
       ],
       "target_kind": "可站立包络必须全部落入目标区域",
-      "status": "概念目标区域／50mm网格"
+      "status": "概念目标区域／精确正交路线；未实测",
+      "source": "R2功能站位与完整人体包络概念参数；非实测",
+      "role": "occupant",
+      "applicable_states": [
+        "normal4",
+        "normal6",
+        "chairs_pulled",
+        "laundry_open",
+        "temporary_drying",
+        "cooking",
+        "luggage_open",
+        "screen_lowered"
+      ]
     },
     "岛台至餐桌": {
       "start": [
@@ -2544,7 +2776,19 @@
         850
       ],
       "target_kind": "可站立包络必须全部落入目标区域",
-      "status": "概念目标区域／50mm网格"
+      "status": "概念目标区域／精确正交路线；未实测",
+      "source": "R2功能站位与完整人体包络概念参数；非实测",
+      "role": "occupant",
+      "applicable_states": [
+        "normal4",
+        "normal6",
+        "chairs_pulled",
+        "laundry_open",
+        "temporary_drying",
+        "cooking",
+        "luggage_open",
+        "screen_lowered"
+      ]
     },
     "阳台烹饪": {
       "start": [
@@ -2561,7 +2805,27 @@
         927,
         900
       ],
-      "target_kind": "可站立目标区域"
+      "target_kind": "可站立目标区域",
+      "source": "R2功能站位与完整人体包络概念参数；非实测",
+      "status": "概念目标区域／精确正交路线；未实测",
+      "role": "occupant",
+      "applicable_states": [
+        "normal4",
+        "normal6",
+        "chairs_pulled",
+        "laundry_open",
+        "temporary_drying",
+        "cooking",
+        "luggage_open",
+        "screen_lowered"
+      ],
+      "role_by_state": {
+        "cooking": "second_person"
+      },
+      "actor_obstacle_by_state": {
+        "cooking": "cook"
+      },
+      "role_note": "本人先到达操作区；cooking占用态保留第二人接近记录，另查本人操作取得路线。"
     },
     "储物取物": {
       "start": [
@@ -2578,7 +2842,20 @@
         850,
         700
       ],
-      "target_kind": "入口外取物；650宽模块须核伸手距离"
+      "target_kind": "入口外取物；650宽模块须核伸手距离",
+      "source": "R2功能站位与完整人体包络概念参数；非实测",
+      "status": "概念目标区域／精确正交路线；未实测",
+      "role": "occupant",
+      "applicable_states": [
+        "normal4",
+        "normal6",
+        "chairs_pulled",
+        "laundry_open",
+        "temporary_drying",
+        "cooking",
+        "luggage_open",
+        "screen_lowered"
+      ]
     }
   },
   "services": [
@@ -2829,7 +3106,189 @@
             "kind": "墙边备餐操作／与南餐椅错时",
             "travel_mm": 450
           }
-        }
+        },
+        "services": [
+          {
+            "id": "主槽给排水",
+            "x": 14525.0,
+            "y": 5040.0,
+            "z": 500,
+            "kind": "water",
+            "note": "保留原东墙湿区；标高管径待核",
+            "status": "概念点位",
+            "attached_to": "sink"
+          },
+          {
+            "id": "阳台排烟／燃料接口条件",
+            "x": 14552.0,
+            "y": 9320.0,
+            "z": 2100,
+            "kind": "conditional",
+            "note": "两燃料均须确认烟道接入；燃气迁移许可／电灶专线分案；禁止默认直排外立面",
+            "status": "概念点位",
+            "attached_to": "hob"
+          },
+          {
+            "id": "洗碗机电源",
+            "x": 14525.0,
+            "y": 5790.0,
+            "z": 500,
+            "kind": "electric",
+            "note": "邻柜可检修，独立回路按厂家",
+            "status": "概念点位",
+            "attached_to": "dishwasher"
+          },
+          {
+            "id": "净水电源",
+            "x": 14525.0,
+            "y": 5040.0,
+            "z": 500,
+            "kind": "electric",
+            "note": "槽柜内隔水",
+            "status": "概念点位",
+            "attached_to": "sink"
+          },
+          {
+            "id": "高柜电源",
+            "x": 14525.0,
+            "y": 8015.0,
+            "z": 1600,
+            "kind": "electric",
+            "note": "蒸烤微波分回路，散热待厂家",
+            "status": "概念点位",
+            "attached_to": "tower"
+          },
+          {
+            "id": "咖啡插座",
+            "x": 12450.0,
+            "y": 1125.0,
+            "z": 1100,
+            "kind": "electric",
+            "note": "带接地避开水",
+            "status": "概念点位",
+            "attached_to": "coffee"
+          },
+          {
+            "id": "洗烘给排水",
+            "x": 9290.0,
+            "y": 9370.0,
+            "z": 500,
+            "kind": "water",
+            "note": "阳台防冻、防水、污水立管待核",
+            "status": "概念点位",
+            "attached_to": "laundry"
+          },
+          {
+            "id": "洗烘电源",
+            "x": 9290.0,
+            "y": 9370.0,
+            "z": 1300,
+            "kind": "electric",
+            "note": "洗烘独立回路按负荷",
+            "status": "概念点位",
+            "attached_to": "laundry"
+          },
+          {
+            "id": "床头B",
+            "x": 3660,
+            "y": 4000,
+            "z": 650,
+            "kind": "electric",
+            "note": "双控+USB，另一侧无线开关",
+            "status": "概念点位",
+            "attached_to": "bedB"
+          },
+          {
+            "id": "床头A",
+            "x": 2450,
+            "y": 7460,
+            "z": 650,
+            "kind": "electric",
+            "note": "防护插座，灯位避直照",
+            "status": "概念点位",
+            "attached_to": "bedA"
+          },
+          {
+            "id": "书桌A",
+            "x": 3380.0,
+            "y": 7310.0,
+            "z": 1100,
+            "kind": "electric",
+            "note": "独立任务照明",
+            "status": "概念点位",
+            "attached_to": "deskA"
+          },
+          {
+            "id": "床头C",
+            "x": 7950,
+            "y": 8100,
+            "z": 650,
+            "kind": "electric",
+            "note": "灯与充电",
+            "status": "概念点位",
+            "attached_to": "bedC"
+          },
+          {
+            "id": "餐桌学习电源",
+            "x": 10900.0,
+            "y": 2625.0,
+            "z": 1050,
+            "kind": "electric",
+            "note": "邻近咖啡柜供电，线缆不得跨主要通路",
+            "status": "概念点位",
+            "attached_to": "table"
+          },
+          {
+            "id": "投影电源",
+            "x": 9455.0,
+            "y": 6770.0,
+            "z": 2500,
+            "kind": "electric",
+            "note": "吊装投射距离按机型",
+            "status": "概念点位",
+            "attached_to": "sofa"
+          },
+          {
+            "id": "主卫给排水",
+            "x": 5158.0,
+            "y": 1350.0,
+            "z": 300,
+            "kind": "water",
+            "note": "保留湿区，地漏/坑距不可视作已知",
+            "status": "概念点位",
+            "attached_to": "showerB"
+          },
+          {
+            "id": "公卫给排水",
+            "x": 7112.0,
+            "y": 1350.0,
+            "z": 300,
+            "kind": "water",
+            "note": "两淋浴坡度防水待核",
+            "status": "概念点位",
+            "attached_to": "showerA"
+          },
+          {
+            "id": "床头B左",
+            "x": 1200.0,
+            "y": 3900.0,
+            "z": 850,
+            "kind": "electric",
+            "note": "左侧床头灯与充电，点位结合护墙板深化",
+            "status": "概念点位",
+            "attached_to": "bedsideB"
+          },
+          {
+            "id": "冰箱电源",
+            "x": 14475.0,
+            "y": 7190.0,
+            "z": 300,
+            "kind": "electric",
+            "note": "邻侧可检修插座，散热及电线长度按厂家",
+            "status": "概念点位",
+            "attached_to": "fridge"
+          }
+        ]
       },
       "conditions": [
         "同一拆改及燃料条件",
@@ -2921,6 +3380,19 @@
               5500,
               550,
               900
+            ],
+            "source": "R2功能站位与完整人体包络概念参数；非实测",
+            "status": "概念目标区域／精确正交路线；未实测",
+            "role": "occupant",
+            "applicable_states": [
+              "normal4",
+              "normal6",
+              "chairs_pulled",
+              "laundry_open",
+              "temporary_drying",
+              "cooking",
+              "luggage_open",
+              "screen_lowered"
             ]
           }
         }
@@ -3007,9 +3479,207 @@
               6740,
               900,
               850
+            ],
+            "source": "R2功能站位与完整人体包络概念参数；非实测",
+            "status": "概念目标区域／精确正交路线；未实测",
+            "role": "occupant",
+            "applicable_states": [
+              "normal4",
+              "normal6",
+              "chairs_pulled",
+              "laundry_open",
+              "temporary_drying",
+              "cooking",
+              "luggage_open",
+              "screen_lowered"
             ]
           }
-        }
+        },
+        "services": [
+          {
+            "id": "主槽给排水",
+            "x": 14525.0,
+            "y": 5040.0,
+            "z": 500,
+            "kind": "water",
+            "note": "保留原东墙湿区；标高管径待核",
+            "status": "概念点位",
+            "attached_to": "sink"
+          },
+          {
+            "id": "阳台排烟／燃料接口条件",
+            "x": 14525.0,
+            "y": 7165.0,
+            "z": 2100,
+            "kind": "conditional",
+            "note": "候选接口示意，不沿用已移动设备的旧坐标；现场管线/容量/排烟须核",
+            "status": "概念位置／现场与厂家待核",
+            "attached_to": "hob",
+            "source": "随比较候选设备包络重新定位的概念接口；非已知管线"
+          },
+          {
+            "id": "洗碗机电源",
+            "x": 14525.0,
+            "y": 5790.0,
+            "z": 500,
+            "kind": "electric",
+            "note": "邻柜可检修，独立回路按厂家",
+            "status": "概念点位",
+            "attached_to": "dishwasher"
+          },
+          {
+            "id": "净水电源",
+            "x": 14525.0,
+            "y": 5040.0,
+            "z": 500,
+            "kind": "electric",
+            "note": "槽柜内隔水",
+            "status": "概念点位",
+            "attached_to": "sink"
+          },
+          {
+            "id": "高柜电源",
+            "x": 12645.0,
+            "y": 8165.0,
+            "z": 1600,
+            "kind": "electric",
+            "note": "候选接口示意，不沿用已移动设备的旧坐标；现场管线/容量/排烟须核",
+            "status": "概念位置／现场与厂家待核",
+            "attached_to": "tower",
+            "source": "随比较候选设备包络重新定位的概念接口；非已知管线"
+          },
+          {
+            "id": "咖啡插座",
+            "x": 12450.0,
+            "y": 1125.0,
+            "z": 1100,
+            "kind": "electric",
+            "note": "带接地避开水",
+            "status": "概念点位",
+            "attached_to": "coffee"
+          },
+          {
+            "id": "洗烘给排水",
+            "x": 9290.0,
+            "y": 9370.0,
+            "z": 500,
+            "kind": "water",
+            "note": "阳台防冻、防水、污水立管待核",
+            "status": "概念点位",
+            "attached_to": "laundry"
+          },
+          {
+            "id": "洗烘电源",
+            "x": 9290.0,
+            "y": 9370.0,
+            "z": 1300,
+            "kind": "electric",
+            "note": "洗烘独立回路按负荷",
+            "status": "概念点位",
+            "attached_to": "laundry"
+          },
+          {
+            "id": "床头B",
+            "x": 3660,
+            "y": 4000,
+            "z": 650,
+            "kind": "electric",
+            "note": "双控+USB，另一侧无线开关",
+            "status": "概念点位",
+            "attached_to": "bedB"
+          },
+          {
+            "id": "床头A",
+            "x": 2450,
+            "y": 7460,
+            "z": 650,
+            "kind": "electric",
+            "note": "防护插座，灯位避直照",
+            "status": "概念点位",
+            "attached_to": "bedA"
+          },
+          {
+            "id": "书桌A",
+            "x": 3380.0,
+            "y": 7310.0,
+            "z": 1100,
+            "kind": "electric",
+            "note": "独立任务照明",
+            "status": "概念点位",
+            "attached_to": "deskA"
+          },
+          {
+            "id": "床头C",
+            "x": 7950,
+            "y": 8100,
+            "z": 650,
+            "kind": "electric",
+            "note": "灯与充电",
+            "status": "概念点位",
+            "attached_to": "bedC"
+          },
+          {
+            "id": "餐桌学习电源",
+            "x": 10900.0,
+            "y": 2625.0,
+            "z": 1050,
+            "kind": "electric",
+            "note": "邻近咖啡柜供电，线缆不得跨主要通路",
+            "status": "概念点位",
+            "attached_to": "table"
+          },
+          {
+            "id": "投影电源",
+            "x": 9455.0,
+            "y": 6770.0,
+            "z": 2500,
+            "kind": "electric",
+            "note": "吊装投射距离按机型",
+            "status": "概念点位",
+            "attached_to": "sofa"
+          },
+          {
+            "id": "主卫给排水",
+            "x": 5158.0,
+            "y": 1350.0,
+            "z": 300,
+            "kind": "water",
+            "note": "保留湿区，地漏/坑距不可视作已知",
+            "status": "概念点位",
+            "attached_to": "showerB"
+          },
+          {
+            "id": "公卫给排水",
+            "x": 7112.0,
+            "y": 1350.0,
+            "z": 300,
+            "kind": "water",
+            "note": "两淋浴坡度防水待核",
+            "status": "概念点位",
+            "attached_to": "showerA"
+          },
+          {
+            "id": "床头B左",
+            "x": 1200.0,
+            "y": 3900.0,
+            "z": 850,
+            "kind": "electric",
+            "note": "左侧床头灯与充电，点位结合护墙板深化",
+            "status": "概念点位",
+            "attached_to": "bedsideB"
+          },
+          {
+            "id": "冰箱电源",
+            "x": 12695.0,
+            "y": 7050.0,
+            "z": 300,
+            "kind": "electric",
+            "note": "候选接口示意，不沿用已移动设备的旧坐标；现场管线/容量/排烟须核",
+            "status": "概念位置／现场与厂家待核",
+            "attached_to": "fridge",
+            "source": "随比较候选设备包络重新定位的概念接口；非已知管线"
+          }
+        ]
       },
       "conditions": [
         "阳台条件不成立则受阻，回退单列不覆盖主研究",
@@ -3054,25 +3724,37 @@
             "id": "structure",
             "requirement": "两卫中隔墙及储物墙可拆、新家政入口可开，套卫及储物旧洞可封",
             "status": "待核",
-            "if_failed": "方案受阻"
+            "if_failed": "方案受阻",
+            "required": true,
+            "evidence": [],
+            "source": "用户候选必要条件；未获得实测或专业确认"
           },
           {
             "id": "drain",
             "requirement": "排污立管、坑距及污水接管允许当前坐便定位",
             "status": "待核",
-            "if_failed": "方案受阻"
+            "if_failed": "方案受阻",
+            "required": true,
+            "evidence": [],
+            "source": "用户候选必要条件；未获得实测或专业确认"
           },
           {
             "id": "waterproof",
             "requirement": "原储物纳入湿区的防水、楼板和楼下空间条件成立",
             "status": "待核",
-            "if_failed": "方案受阻"
+            "if_failed": "方案受阻",
+            "required": true,
+            "evidence": [],
+            "source": "用户候选必要条件；未获得实测或专业确认"
           },
           {
             "id": "laundry",
             "requirement": "洗烘给排水、排风、独立电源、噪声、叠放锚固和检修成立",
             "status": "待核",
-            "if_failed": "方案受阻"
+            "if_failed": "方案受阻",
+            "required": true,
+            "evidence": [],
+            "source": "用户候选必要条件；未获得实测或专业确认"
           }
         ],
         "shower_entry": [
@@ -3186,13 +3868,17 @@
               "1800双人床",
               "衣柜床品",
               "套卫门封闭，改经北过道到单卫"
-            ]
+            ],
+            "source": "用户整体重分方案＋R2外围墙内侧推导；非照片像素量测",
+            "status": "概念候选／未实测，产品及现场待核"
           },
           "hall": {
             "functions": [
               "连接三卧、家政及外置洗漱",
               "不加柜压缩动线"
-            ]
+            ],
+            "source": "用户整体重分方案＋R2外围墙内侧推导；非照片像素量测",
+            "status": "概念候选／未实测，产品及现场待核"
           },
           "balcony": {
             "functions": [
@@ -3200,7 +3886,9 @@
               "洗烘迁出，西端留空",
               "晾晒仍分状态",
               "两燃料不锁定"
-            ]
+            ],
+            "source": "用户整体重分方案＋R2外围墙内侧推导；非照片像素量测",
+            "status": "概念候选／未实测，产品及现场待核"
           }
         },
         "furniture": {
@@ -3510,7 +4198,18 @@
               650
             ],
             "source": "用户整体重分方案＋R2外围墙内侧推导；非照片像素量测",
-            "status": "概念候选／未实测，产品及现场待核"
+            "status": "概念目标区域／精确正交路线；未实测",
+            "role": "carrier",
+            "applicable_states": [
+              "normal4",
+              "normal6",
+              "chairs_pulled",
+              "laundry_open",
+              "temporary_drying",
+              "cooking",
+              "luggage_open",
+              "screen_lowered"
+            ]
           },
           "单卫坐便": {
             "start": [
@@ -3528,7 +4227,18 @@
               650
             ],
             "source": "用户整体重分方案＋R2外围墙内侧推导；非照片像素量测",
-            "status": "概念候选／未实测，产品及现场待核"
+            "status": "概念目标区域／精确正交路线；未实测",
+            "role": "occupant",
+            "applicable_states": [
+              "normal4",
+              "normal6",
+              "chairs_pulled",
+              "laundry_open",
+              "temporary_drying",
+              "cooking",
+              "luggage_open",
+              "screen_lowered"
+            ]
           },
           "外置洗漱": {
             "start": [
@@ -3546,7 +4256,18 @@
               600
             ],
             "source": "用户整体重分方案＋R2外围墙内侧推导；非照片像素量测",
-            "status": "概念候选／未实测，产品及现场待核"
+            "status": "概念目标区域／精确正交路线；未实测",
+            "role": "occupant",
+            "applicable_states": [
+              "normal4",
+              "normal6",
+              "chairs_pulled",
+              "laundry_open",
+              "temporary_drying",
+              "cooking",
+              "luggage_open",
+              "screen_lowered"
+            ]
           },
           "淋浴入口": {
             "start": [
@@ -3564,7 +4285,18 @@
               650
             ],
             "source": "用户整体重分方案＋R2外围墙内侧推导；非照片像素量测",
-            "status": "概念候选／未实测，产品及现场待核"
+            "status": "概念目标区域／精确正交路线；未实测",
+            "role": "occupant",
+            "applicable_states": [
+              "normal4",
+              "normal6",
+              "chairs_pulled",
+              "laundry_open",
+              "temporary_drying",
+              "cooking",
+              "luggage_open",
+              "screen_lowered"
+            ]
           },
           "家政取物": {
             "start": [
@@ -3582,7 +4314,18 @@
               650
             ],
             "source": "用户整体重分方案＋R2外围墙内侧推导；非照片像素量测",
-            "status": "概念候选／未实测，产品及现场待核"
+            "status": "概念目标区域／精确正交路线；未实测",
+            "role": "occupant",
+            "applicable_states": [
+              "normal4",
+              "normal6",
+              "chairs_pulled",
+              "laundry_open",
+              "temporary_drying",
+              "cooking",
+              "luggage_open",
+              "screen_lowered"
+            ]
           }
         },
         "edges": [
@@ -3711,6 +4454,1024 @@
                 "height": 2100,
                 "source": "用户整体重分方案＋R2外围墙内侧推导；非照片像素量测",
                 "status": "概念候选／未实测，产品及现场待核",
+                "lockable": true
+              }
+            ],
+            "source": "用户整体重分方案＋R2外围墙内侧推导；非照片像素量测",
+            "status": "概念候选／未实测，产品及现场待核"
+          }
+        ],
+        "services": [
+          {
+            "id": "主槽给排水",
+            "x": 14525.0,
+            "y": 5040.0,
+            "z": 500,
+            "kind": "water",
+            "note": "保留原东墙湿区；标高管径待核",
+            "status": "概念点位",
+            "attached_to": "sink"
+          },
+          {
+            "id": "阳台排烟／燃料接口条件",
+            "x": 14552.0,
+            "y": 9320.0,
+            "z": 2100,
+            "kind": "conditional",
+            "note": "两燃料均须确认烟道接入；燃气迁移许可／电灶专线分案；禁止默认直排外立面",
+            "status": "概念点位",
+            "attached_to": "hob"
+          },
+          {
+            "id": "洗碗机电源",
+            "x": 14525.0,
+            "y": 5790.0,
+            "z": 500,
+            "kind": "electric",
+            "note": "邻柜可检修，独立回路按厂家",
+            "status": "概念点位",
+            "attached_to": "dishwasher"
+          },
+          {
+            "id": "净水电源",
+            "x": 14525.0,
+            "y": 5040.0,
+            "z": 500,
+            "kind": "electric",
+            "note": "槽柜内隔水",
+            "status": "概念点位",
+            "attached_to": "sink"
+          },
+          {
+            "id": "高柜电源",
+            "x": 14525.0,
+            "y": 8015.0,
+            "z": 1600,
+            "kind": "electric",
+            "note": "蒸烤微波分回路，散热待厂家",
+            "status": "概念点位",
+            "attached_to": "tower"
+          },
+          {
+            "id": "咖啡插座",
+            "x": 12450.0,
+            "y": 1125.0,
+            "z": 1100,
+            "kind": "electric",
+            "note": "带接地避开水",
+            "status": "概念点位",
+            "attached_to": "coffee"
+          },
+          {
+            "id": "岛台地插候选",
+            "x": 12675.0,
+            "y": 5650.0,
+            "z": 150,
+            "kind": "electric",
+            "note": "避通行，楼板开槽未核",
+            "status": "概念点位",
+            "attached_to": "island"
+          },
+          {
+            "id": "洗烘给排水",
+            "x": 4730,
+            "y": 1250,
+            "z": 500,
+            "kind": "water",
+            "note": "家政间接口概念；污水接管、排风、电源及检修待核",
+            "status": "概念候选／未实测，产品及现场待核",
+            "attached_to": "laundry",
+            "source": "用户整体重分方案＋R2外围墙内侧推导；非照片像素量测"
+          },
+          {
+            "id": "洗烘电源",
+            "x": 4730,
+            "y": 1250,
+            "z": 1300,
+            "kind": "electric",
+            "note": "家政间接口概念；污水接管、排风、电源及检修待核",
+            "status": "概念候选／未实测，产品及现场待核",
+            "attached_to": "laundry",
+            "source": "用户整体重分方案＋R2外围墙内侧推导；非照片像素量测"
+          },
+          {
+            "id": "床头B",
+            "x": 3660,
+            "y": 4000,
+            "z": 650,
+            "kind": "electric",
+            "note": "双控+USB，另一侧无线开关",
+            "status": "概念点位",
+            "attached_to": "bedB"
+          },
+          {
+            "id": "床头A",
+            "x": 2450,
+            "y": 7460,
+            "z": 650,
+            "kind": "electric",
+            "note": "防护插座，灯位避直照",
+            "status": "概念点位",
+            "attached_to": "bedA"
+          },
+          {
+            "id": "书桌A",
+            "x": 3380.0,
+            "y": 7310.0,
+            "z": 1100,
+            "kind": "electric",
+            "note": "独立任务照明",
+            "status": "概念点位",
+            "attached_to": "deskA"
+          },
+          {
+            "id": "床头C",
+            "x": 7950,
+            "y": 8100,
+            "z": 650,
+            "kind": "electric",
+            "note": "灯与充电",
+            "status": "概念点位",
+            "attached_to": "bedC"
+          },
+          {
+            "id": "餐桌学习电源",
+            "x": 10900.0,
+            "y": 2625.0,
+            "z": 1050,
+            "kind": "electric",
+            "note": "邻近咖啡柜供电，线缆不得跨主要通路",
+            "status": "概念点位",
+            "attached_to": "table"
+          },
+          {
+            "id": "投影电源",
+            "x": 9455.0,
+            "y": 6770.0,
+            "z": 2500,
+            "kind": "electric",
+            "note": "吊装投射距离按机型",
+            "status": "概念点位",
+            "attached_to": "sofa"
+          },
+          {
+            "id": "床头B左",
+            "x": 1200.0,
+            "y": 3900.0,
+            "z": 850,
+            "kind": "electric",
+            "note": "左侧床头灯与充电，点位结合护墙板深化",
+            "status": "概念点位",
+            "attached_to": "bedsideB"
+          },
+          {
+            "id": "冰箱电源",
+            "x": 14475.0,
+            "y": 7190.0,
+            "z": 300,
+            "kind": "electric",
+            "note": "邻侧可检修插座，散热及电线长度按厂家",
+            "status": "概念点位",
+            "attached_to": "fridge"
+          },
+          {
+            "id": "家政小水池接口",
+            "attached_to": "utility_sink",
+            "x": 5370.0,
+            "y": 1150.0,
+            "z": 300,
+            "kind": "water",
+            "note": "仅关联设备中心示意，不代表已知立管或可施工接口",
+            "source": "用户整体重分方案＋R2外围墙内侧推导；非照片像素量测",
+            "status": "概念候选／未实测，产品及现场待核"
+          },
+          {
+            "id": "外置台盆接口",
+            "attached_to": "wash_basin",
+            "x": 6800.0,
+            "y": 3085.0,
+            "z": 300,
+            "kind": "water",
+            "note": "仅关联设备中心示意，不代表已知立管或可施工接口",
+            "source": "用户整体重分方案＋R2外围墙内侧推导；非照片像素量测",
+            "status": "概念候选／未实测，产品及现场待核"
+          },
+          {
+            "id": "坐便排污候选位",
+            "attached_to": "single_wc",
+            "x": 8360.0,
+            "y": 1425.0,
+            "z": 300,
+            "kind": "water",
+            "note": "仅关联设备中心示意，不代表已知立管或可施工接口",
+            "source": "用户整体重分方案＋R2外围墙内侧推导；非照片像素量测",
+            "status": "概念候选／未实测，产品及现场待核"
+          },
+          {
+            "id": "淋浴地漏候选位",
+            "attached_to": "single_shower",
+            "x": 6697.0,
+            "y": 1371.0,
+            "z": 300,
+            "kind": "water",
+            "note": "仅关联设备中心示意，不代表已知立管或可施工接口",
+            "source": "用户整体重分方案＋R2外围墙内侧推导；非照片像素量测",
+            "status": "概念候选／未实测，产品及现场待核"
+          }
+        ]
+      }
+    },
+    {
+      "id": "single_bath_utility_v2",
+      "label": "单卫v2候选：湿区入口西移20毫米",
+      "cost_rank": 5,
+      "conditions": [
+        "旧两卫隔墙及储物分隔拟拆；外围梁柱立管不默认改动",
+        "家政北入口、套卫封门及原储物侧门封闭须核墙体性质",
+        "原储物纳入湿区：防水、楼板及楼下条件不成立则方案受阻",
+        "排污立管决定坐便定位；洗烘给排水、排风、噪声、检修待核",
+        "洗澡与如厕需错开；家政小水池为尚未选择的默认项"
+      ],
+      "source": "用户整体重分方案＋R2外围墙内侧推导；非照片像素量测；±150毫米、10毫米步进局部搜索",
+      "status": "概念候选／未实测，产品及现场待核",
+      "study": {
+        "envelope": [
+          4327,
+          821,
+          4423,
+          2489
+        ],
+        "crop": [
+          4090,
+          600,
+          4930,
+          3350
+        ],
+        "usage_limits": [
+          "洗澡与如厕需错开",
+          "湿区门关闭后才能使用完整坐便前区",
+          "家政柜门与装卸分状态，实际开启轨迹按产品复核"
+        ],
+        "site_gates": [
+          {
+            "id": "structure",
+            "requirement": "两卫中隔墙及储物墙可拆、新家政入口可开，套卫及储物旧洞可封",
+            "status": "待核",
+            "if_failed": "方案受阻",
+            "required": true,
+            "evidence": [],
+            "source": "用户候选必要条件；未获得实测或专业确认"
+          },
+          {
+            "id": "drain",
+            "requirement": "排污立管、坑距及污水接管允许当前坐便定位",
+            "status": "待核",
+            "if_failed": "方案受阻",
+            "required": true,
+            "evidence": [],
+            "source": "用户候选必要条件；未获得实测或专业确认"
+          },
+          {
+            "id": "waterproof",
+            "requirement": "原储物纳入湿区的防水、楼板和楼下空间条件成立",
+            "status": "待核",
+            "if_failed": "方案受阻",
+            "required": true,
+            "evidence": [],
+            "source": "用户候选必要条件；未获得实测或专业确认"
+          },
+          {
+            "id": "laundry",
+            "requirement": "洗烘给排水、排风、独立电源、噪声、叠放锚固和检修成立",
+            "status": "待核",
+            "if_failed": "方案受阻",
+            "required": true,
+            "evidence": [],
+            "source": "用户候选必要条件；未获得实测或专业确认"
+          }
+        ],
+        "shower_entry": [
+          7147,
+          841,
+          650,
+          650
+        ],
+        "source": "用户整体重分方案＋R2外围墙内侧推导；非照片像素量测",
+        "status": "概念候选／未实测，产品及现场待核",
+        "demolition_edges": [
+          "bath_AB",
+          "store_w"
+        ],
+        "sealed_openings": [
+          "bathB_entry",
+          "store_entry",
+          "bathA_entry"
+        ],
+        "new_edges": [
+          "utility_partition",
+          "wet_partition"
+        ],
+        "base_candidate_id": "single_bath_utility",
+        "local_adjustment": {
+          "offsets": {
+            "utility_partition_x": 0,
+            "wet_partition_y": 0,
+            "utility_entry_x": 0,
+            "wet_entry_x": -20
+          },
+          "baseline_score": {
+            "mandatory_500_static_passed": true,
+            "passed_620_count": 2,
+            "min_margin_620_mm": 1.0,
+            "move_abs_mm": 0
+          },
+          "best_score": {
+            "mandatory_500_static_passed": true,
+            "passed_620_count": 4,
+            "min_margin_620_mm": 0.0,
+            "move_abs_mm": 20
+          },
+          "search_limits_mm": 150,
+          "step_mm": 10,
+          "source": "精确静态路线局部搜索并通过500毫米概念流程核验",
+          "status": "概念改善候选，未实测；不晋升推荐"
+        }
+      },
+      "changes": {
+        "remove_edges": [
+          "bath_AB",
+          "store_w"
+        ],
+        "remove_rooms": [
+          "bathA",
+          "bathB",
+          "store"
+        ],
+        "remove_furniture": [
+          "showerA",
+          "showerB",
+          "wcA",
+          "wcB",
+          "basinA",
+          "basinB",
+          "glassA",
+          "glassB",
+          "storage"
+        ],
+        "remove_routes": [
+          "主卫",
+          "公卫",
+          "储物取物"
+        ],
+        "rooms": {
+          "utility": {
+            "label": "独立家政收纳",
+            "boxes": [
+              [
+                4327,
+                821,
+                1800.0,
+                2489
+              ]
+            ],
+            "functions": [
+              "洗烘",
+              "紧凑小水池默认项",
+              "台下及上柜收纳"
+            ],
+            "source_area_m2": null,
+            "source": "用户整体重分方案＋R2外围墙内侧推导；非照片像素量测",
+            "status": "概念候选／未实测，产品及现场待核"
+          },
+          "wash": {
+            "label": "外置洗漱",
+            "boxes": [
+              [
+                6247.0,
+                2260.0,
+                2503.0,
+                1050.0
+              ]
+            ],
+            "functions": [
+              "台盆",
+              "镜柜",
+              "本区内站位"
+            ],
+            "source_area_m2": null,
+            "source": "用户整体重分方案＋R2外围墙内侧推导；非照片像素量测",
+            "status": "概念候选／未实测，产品及现场待核"
+          },
+          "wet": {
+            "label": "可锁单卫",
+            "boxes": [
+              [
+                6247.0,
+                821,
+                2503.0,
+                1319.0
+              ]
+            ],
+            "functions": [
+              "坐便",
+              "淋浴",
+              "洗澡如厕错时"
+            ],
+            "source_area_m2": null,
+            "source": "用户整体重分方案＋R2外围墙内侧推导；非照片像素量测",
+            "status": "概念候选／未实测，产品及现场待核"
+          },
+          "B": {
+            "functions": [
+              "1800双人床",
+              "衣柜床品",
+              "套卫门封闭，改经北过道到单卫"
+            ],
+            "source": "用户整体重分方案＋R2外围墙内侧推导；非照片像素量测",
+            "status": "概念候选／未实测，产品及现场待核"
+          },
+          "hall": {
+            "functions": [
+              "连接三卧、家政及外置洗漱",
+              "不加柜压缩动线"
+            ],
+            "source": "用户整体重分方案＋R2外围墙内侧推导；非照片像素量测",
+            "status": "概念候选／未实测，产品及现场待核"
+          },
+          "balcony": {
+            "functions": [
+              "东端烹饪附条件",
+              "洗烘迁出，西端留空",
+              "晾晒仍分状态",
+              "两燃料不锁定"
+            ],
+            "source": "用户整体重分方案＋R2外围墙内侧推导；非照片像素量测",
+            "status": "概念候选／未实测，产品及现场待核"
+          }
+        },
+        "furniture": {
+          "laundry": {
+            "label": "叠放洗烘预留",
+            "box": [
+              4370,
+              850,
+              720,
+              800
+            ],
+            "kind": "appliance",
+            "room": "utility",
+            "front": "north",
+            "height": 1950,
+            "z": 0,
+            "source": "用户整体重分方案＋R2外围墙内侧推导；非照片像素量测",
+            "status": "概念候选／未实测，产品及现场待核"
+          },
+          "utility_sink": {
+            "label": "紧凑清洗台（默认）",
+            "box": [
+              5120,
+              850,
+              500,
+              600
+            ],
+            "kind": "cabinet",
+            "room": "utility",
+            "front": "north",
+            "height": 850,
+            "z": 0,
+            "source": "用户整体重分方案＋R2外围墙内侧推导；非照片像素量测",
+            "status": "概念候选／未实测，产品及现场待核",
+            "modules": [
+              500
+            ],
+            "contents": [
+              "水槽及清洁用品"
+            ]
+          },
+          "utility_base": {
+            "label": "封闭家政柜",
+            "box": [
+              5650,
+              850,
+              450,
+              600
+            ],
+            "kind": "cabinet",
+            "room": "utility",
+            "front": "north",
+            "height": 850,
+            "z": 0,
+            "source": "用户整体重分方案＋R2外围墙内侧推导；非照片像素量测",
+            "status": "概念候选／未实测，产品及现场待核",
+            "modules": [
+              450
+            ],
+            "contents": [
+              "清洁工具"
+            ]
+          },
+          "utility_upper": {
+            "label": "家政上柜",
+            "box": [
+              5120,
+              850,
+              980,
+              350
+            ],
+            "kind": "cabinet",
+            "room": "utility",
+            "front": "north",
+            "height": 650,
+            "z": 1550,
+            "source": "用户整体重分方案＋R2外围墙内侧推导；非照片像素量测",
+            "status": "概念候选／未实测，产品及现场待核",
+            "modules": [
+              490,
+              490
+            ],
+            "contents": [
+              "清洁耗材",
+              "备用用品"
+            ]
+          },
+          "wash_basin": {
+            "label": "1100外置台盆",
+            "box": [
+              6250,
+              2860,
+              1100,
+              450
+            ],
+            "kind": "basin",
+            "room": "wash",
+            "front": "south",
+            "height": 850,
+            "z": 0,
+            "source": "用户整体重分方案＋R2外围墙内侧推导；非照片像素量测",
+            "status": "概念候选／未实测，产品及现场待核"
+          },
+          "wash_mirror": {
+            "label": "镜柜",
+            "box": [
+              6250,
+              3160,
+              1100,
+              150
+            ],
+            "kind": "cabinet",
+            "room": "wash",
+            "front": "south",
+            "height": 700,
+            "z": 1200,
+            "source": "用户整体重分方案＋R2外围墙内侧推导；非照片像素量测",
+            "status": "概念候选／未实测，产品及现场待核",
+            "modules": [
+              550,
+              550
+            ],
+            "contents": [
+              "洗漱用品",
+              "备用用品"
+            ]
+          },
+          "single_wc": {
+            "label": "坐便朝西",
+            "box": [
+              8000,
+              1100,
+              720,
+              650
+            ],
+            "kind": "wc",
+            "room": "wet",
+            "front": "west",
+            "height": 780,
+            "z": 0,
+            "source": "用户整体重分方案＋R2外围墙内侧推导；非照片像素量测",
+            "status": "概念候选／未实测，产品及现场待核"
+          },
+          "single_shower": {
+            "label": "900×1100淋浴",
+            "box": [
+              6247,
+              821,
+              900,
+              1100
+            ],
+            "kind": "shower",
+            "room": "wet",
+            "front": "east",
+            "height": 50,
+            "z": 0,
+            "source": "用户整体重分方案＋R2外围墙内侧推导；非照片像素量测",
+            "status": "概念候选／未实测，产品及现场待核"
+          },
+          "shower_north_glass": {
+            "label": "淋浴固定玻璃",
+            "box": [
+              6247,
+              1921,
+              900,
+              10
+            ],
+            "kind": "glass",
+            "room": "wet",
+            "front": "north",
+            "height": 2000,
+            "z": 0,
+            "source": "用户整体重分方案＋R2外围墙内侧推导；非照片像素量测",
+            "status": "概念候选／未实测，产品及现场待核"
+          },
+          "shower_east_glass": {
+            "label": "淋浴侧固定玻璃",
+            "box": [
+              7147,
+              1491,
+              10,
+              430
+            ],
+            "kind": "glass",
+            "room": "wet",
+            "front": "north",
+            "height": 2000,
+            "z": 0,
+            "source": "用户整体重分方案＋R2外围墙内侧推导；非照片像素量测",
+            "status": "概念候选／未实测，产品及现场待核"
+          }
+        },
+        "operations": {
+          "laundry_use": {
+            "owner": "laundry",
+            "box": [
+              4370,
+              1650,
+              720,
+              1250
+            ],
+            "kind": "开启件600＋人员650概念包络",
+            "component": "combined",
+            "travel_mm": 0,
+            "source": "用户整体重分方案＋R2外围墙内侧推导；非照片像素量测",
+            "status": "概念候选／未实测，产品及现场待核",
+            "parts": {
+              "moving": [
+                4370,
+                1650,
+                720,
+                600
+              ],
+              "operator": [
+                4370,
+                2250,
+                720,
+                650
+              ]
+            }
+          },
+          "utility_sink_use": {
+            "owner": "utility_sink",
+            "box": [
+              5120,
+              1450,
+              500,
+              600
+            ],
+            "kind": "小水池站位",
+            "component": "operator",
+            "travel_mm": 0,
+            "source": "用户整体重分方案＋R2外围墙内侧推导；非照片像素量测",
+            "status": "概念候选／未实测，产品及现场待核"
+          },
+          "utility_base_use": {
+            "owner": "utility_base",
+            "box": [
+              5650,
+              1450,
+              450,
+              600
+            ],
+            "kind": "家政柜取物",
+            "component": "operator",
+            "travel_mm": 0,
+            "source": "用户整体重分方案＋R2外围墙内侧推导；非照片像素量测",
+            "status": "概念候选／未实测，产品及现场待核"
+          },
+          "wash_use": {
+            "owner": "wash_basin",
+            "box": [
+              6250,
+              2260,
+              1100,
+              600
+            ],
+            "kind": "洗漱站位在本区内",
+            "component": "operator",
+            "travel_mm": 0,
+            "source": "用户整体重分方案＋R2外围墙内侧推导；非照片像素量测",
+            "status": "概念候选／未实测，产品及现场待核"
+          },
+          "single_wc_use": {
+            "owner": "single_wc",
+            "box": [
+              7250,
+              1100,
+              750,
+              650
+            ],
+            "kind": "坐便前750目标／600最低，关门使用",
+            "component": "operator",
+            "travel_mm": 0,
+            "source": "用户整体重分方案＋R2外围墙内侧推导；非照片像素量测",
+            "status": "概念候选／未实测，产品及现场待核"
+          },
+          "shower_entry_use": {
+            "owner": "single_shower",
+            "box": [
+              7147,
+              841,
+              650,
+              650
+            ],
+            "kind": "淋浴入口650概念，扣五金后待核",
+            "component": "operator",
+            "travel_mm": 0,
+            "source": "用户整体重分方案＋R2外围墙内侧推导；非照片像素量测",
+            "status": "概念候选／未实测，产品及现场待核"
+          }
+        },
+        "routes": {
+          "洗烘": {
+            "start": [
+              13900,
+              1850
+            ],
+            "end": [
+              4730.0,
+              2575.0
+            ],
+            "target_box": [
+              4370,
+              2250,
+              720,
+              650
+            ],
+            "source": "用户整体重分方案＋R2外围墙内侧推导；非照片像素量测",
+            "status": "概念目标区域／精确正交路线；未实测",
+            "role": "carrier",
+            "applicable_states": [
+              "normal4",
+              "normal6",
+              "chairs_pulled",
+              "laundry_open",
+              "temporary_drying",
+              "cooking",
+              "luggage_open",
+              "screen_lowered"
+            ]
+          },
+          "单卫坐便": {
+            "start": [
+              13900,
+              1850
+            ],
+            "end": [
+              7625.0,
+              1425.0
+            ],
+            "target_box": [
+              7250,
+              1100,
+              750,
+              650
+            ],
+            "source": "用户整体重分方案＋R2外围墙内侧推导；非照片像素量测",
+            "status": "概念目标区域／精确正交路线；未实测",
+            "role": "occupant",
+            "applicable_states": [
+              "normal4",
+              "normal6",
+              "chairs_pulled",
+              "laundry_open",
+              "temporary_drying",
+              "cooking",
+              "luggage_open",
+              "screen_lowered"
+            ]
+          },
+          "外置洗漱": {
+            "start": [
+              13900,
+              1850
+            ],
+            "end": [
+              6800.0,
+              2560.0
+            ],
+            "target_box": [
+              6250,
+              2260,
+              1100,
+              600
+            ],
+            "source": "用户整体重分方案＋R2外围墙内侧推导；非照片像素量测",
+            "status": "概念目标区域／精确正交路线；未实测",
+            "role": "occupant",
+            "applicable_states": [
+              "normal4",
+              "normal6",
+              "chairs_pulled",
+              "laundry_open",
+              "temporary_drying",
+              "cooking",
+              "luggage_open",
+              "screen_lowered"
+            ]
+          },
+          "淋浴入口": {
+            "start": [
+              13900,
+              1850
+            ],
+            "end": [
+              7472.0,
+              1166.0
+            ],
+            "target_box": [
+              7147,
+              841,
+              650,
+              650
+            ],
+            "source": "用户整体重分方案＋R2外围墙内侧推导；非照片像素量测",
+            "status": "概念目标区域／精确正交路线；未实测",
+            "role": "occupant",
+            "applicable_states": [
+              "normal4",
+              "normal6",
+              "chairs_pulled",
+              "laundry_open",
+              "temporary_drying",
+              "cooking",
+              "luggage_open",
+              "screen_lowered"
+            ]
+          },
+          "家政取物": {
+            "start": [
+              13900,
+              1850
+            ],
+            "end": [
+              5610.0,
+              1775.0
+            ],
+            "target_box": [
+              5120,
+              1450,
+              980,
+              650
+            ],
+            "source": "用户整体重分方案＋R2外围墙内侧推导；非照片像素量测",
+            "status": "概念目标区域／精确正交路线；未实测",
+            "role": "occupant",
+            "applicable_states": [
+              "normal4",
+              "normal6",
+              "chairs_pulled",
+              "laundry_open",
+              "temporary_drying",
+              "cooking",
+              "luggage_open",
+              "screen_lowered"
+            ]
+          }
+        },
+        "edges": [
+          {
+            "id": "AB_east",
+            "a": [
+              4267,
+              721
+            ],
+            "b": [
+              4267,
+              4430
+            ],
+            "thickness": 120,
+            "external": false,
+            "openings": [
+              {
+                "id": "B_entry",
+                "start": 2790,
+                "width": 850,
+                "kind": "door",
+                "hinge": 1,
+                "sign": -1,
+                "sill": 0,
+                "height": 2100,
+                "status": "原图拓扑／洞口宽高与轨道均概念待实测"
+              }
+            ],
+            "status": "概念候选／未实测，产品及现场待核",
+            "source": "用户整体重分方案＋R2外围墙内侧推导；非照片像素量测"
+          },
+          {
+            "id": "store_e",
+            "a": [
+              8810,
+              721
+            ],
+            "b": [
+              8810,
+              3370
+            ],
+            "thickness": 120,
+            "external": false,
+            "openings": [],
+            "status": "概念候选／未实测，产品及现场待核",
+            "source": "用户整体重分方案＋R2外围墙内侧推导；非照片像素量测"
+          },
+          {
+            "id": "bath_north",
+            "a": [
+              4267,
+              3370
+            ],
+            "b": [
+              8810,
+              3370
+            ],
+            "thickness": 120,
+            "external": false,
+            "openings": [
+              {
+                "id": "utility_entry",
+                "start": 500,
+                "width": 900,
+                "kind": "door",
+                "hinge": 1,
+                "sign": 1,
+                "sill": 0,
+                "height": 2100,
+                "source": "用户整体重分方案＋R2外围墙内侧推导；非照片像素量测",
+                "status": "概念候选／未实测，产品及现场待核"
+              },
+              {
+                "id": "wash_entry",
+                "start": 3100,
+                "width": 1100,
+                "kind": "passage",
+                "hinge": 0,
+                "sign": -1,
+                "sill": 0,
+                "height": 2100,
+                "source": "用户整体重分方案＋R2外围墙内侧推导；非照片像素量测",
+                "status": "概念候选／未实测，产品及现场待核"
+              }
+            ],
+            "status": "概念候选／未实测，产品及现场待核",
+            "source": "用户整体重分方案＋R2外围墙内侧推导；非照片像素量测"
+          },
+          {
+            "id": "utility_partition",
+            "a": [
+              6187,
+              821
+            ],
+            "b": [
+              6187,
+              3310
+            ],
+            "thickness": 120,
+            "external": false,
+            "openings": [],
+            "source": "用户整体重分方案＋R2外围墙内侧推导；非照片像素量测",
+            "status": "概念候选／未实测，产品及现场待核"
+          },
+          {
+            "id": "wet_partition",
+            "a": [
+              6247.0,
+              2200
+            ],
+            "b": [
+              8750,
+              2200
+            ],
+            "thickness": 120,
+            "external": false,
+            "openings": [
+              {
+                "id": "wet_entry",
+                "start": 1033.0,
+                "width": 760,
+                "kind": "door",
+                "hinge": 0,
+                "sign": -1,
+                "sill": 0,
+                "height": 2100,
+                "source": "用户整体重分方案＋R2外围墙内侧推导；非照片像素量测；±150毫米、10毫米步进局部搜索",
+                "status": "入口西移20毫米概念候选，未实测；五金及现场待核",
                 "lockable": true
               }
             ],
@@ -6154,7 +7915,54 @@
         ],
         "height": 850,
         "front": "west"
-      }
+      },
+      "site_gates": [
+        {
+          "id": "gas_1",
+          "requirement": "燃气迁移许可",
+          "status": "待核",
+          "required": true,
+          "evidence": [],
+          "source": "既有燃料条件清单；未获得专业确认",
+          "if_failed": "该燃料方案受阻；不自动切换"
+        },
+        {
+          "id": "gas_2",
+          "requirement": "管阀路径",
+          "status": "待核",
+          "required": true,
+          "evidence": [],
+          "source": "既有燃料条件清单；未获得专业确认",
+          "if_failed": "该燃料方案受阻；不自动切换"
+        },
+        {
+          "id": "gas_3",
+          "requirement": "可关闭空间与通风",
+          "status": "待核",
+          "required": true,
+          "evidence": [],
+          "source": "既有燃料条件清单；未获得专业确认",
+          "if_failed": "该燃料方案受阻；不自动切换"
+        },
+        {
+          "id": "gas_4",
+          "requirement": "不燃灶后衬板",
+          "status": "待核",
+          "required": true,
+          "evidence": [],
+          "source": "既有燃料条件清单；未获得专业确认",
+          "if_failed": "该燃料方案受阻；不自动切换"
+        },
+        {
+          "id": "gas_5",
+          "requirement": "经核实烟道接入",
+          "status": "待核",
+          "required": true,
+          "evidence": [],
+          "source": "既有燃料条件清单；未获得专业确认",
+          "if_failed": "该燃料方案受阻；不自动切换"
+        }
+      ]
     },
     "electric": {
       "label": "阳台电灶",
@@ -6175,7 +7983,54 @@
         ],
         "height": 850,
         "front": "west"
-      }
+      },
+      "site_gates": [
+        {
+          "id": "electric_1",
+          "requirement": "配电容量",
+          "status": "待核",
+          "required": true,
+          "evidence": [],
+          "source": "既有燃料条件清单；未获得专业确认",
+          "if_failed": "该燃料方案受阻；不自动切换"
+        },
+        {
+          "id": "electric_2",
+          "requirement": "专用回路",
+          "status": "待核",
+          "required": true,
+          "evidence": [],
+          "source": "既有燃料条件清单；未获得专业确认",
+          "if_failed": "该燃料方案受阻；不自动切换"
+        },
+        {
+          "id": "electric_3",
+          "requirement": "设备散热",
+          "status": "待核",
+          "required": true,
+          "evidence": [],
+          "source": "既有燃料条件清单；未获得专业确认",
+          "if_failed": "该燃料方案受阻；不自动切换"
+        },
+        {
+          "id": "electric_4",
+          "requirement": "不燃灶后衬板",
+          "status": "待核",
+          "required": true,
+          "evidence": [],
+          "source": "既有燃料条件清单；未获得专业确认",
+          "if_failed": "该燃料方案受阻；不自动切换"
+        },
+        {
+          "id": "electric_5",
+          "requirement": "经核实烟道接入",
+          "status": "待核",
+          "required": true,
+          "evidence": [],
+          "source": "既有燃料条件清单；未获得专业确认",
+          "if_failed": "该燃料方案受阻；不自动切换"
+        }
+      ]
     }
   },
   "model_setup": {
@@ -6303,5 +8158,168 @@
     "z": 950,
     "height": 1300,
     "source": "concept motorized screen, installation not verified"
-  }
+  },
+  "site_conditions": [
+    {
+      "id": "01",
+      "topic": "实测与原始边界",
+      "required": "尺寸链参考面、墙厚、梁柱、凹凸角、门窗标高及北向复测",
+      "decision": "未作现场实测；不得按项目名或照片像素推算面积",
+      "status": "待核",
+      "required_gate": true,
+      "evidence": [],
+      "source": "交接现场条件清单；未新增实测或专业确认"
+    },
+    {
+      "id": "02",
+      "topic": "拟拆改",
+      "required": "厨房西侧与南入口隔墙及旧门，结构性质书面核实",
+      "decision": "梁柱、阳台分界墙、外墙和烟道保留；不允许拆则回退原厨房",
+      "status": "待核",
+      "required_gate": true,
+      "evidence": [],
+      "source": "交接现场条件清单；未新增实测或专业确认"
+    },
+    {
+      "id": "03",
+      "topic": "阳台燃气",
+      "required": "迁移许可、管阀路径、可关闭空间、通风、灶后不燃材料",
+      "decision": "未落实则燃气迁灶受阻；不自动改选电灶",
+      "status": "待核",
+      "required_gate": true,
+      "evidence": [],
+      "source": "交接现场条件清单；未新增实测或专业确认"
+    },
+    {
+      "id": "04",
+      "topic": "阳台电灶",
+      "required": "总配电容量、专用回路、散热、接地及设备防护",
+      "decision": "未落实则电灶迁灶受阻；电灶也须排烟",
+      "status": "待核",
+      "required_gate": true,
+      "evidence": [],
+      "source": "交接现场条件清单；未新增实测或专业确认"
+    },
+    {
+      "id": "05",
+      "topic": "排烟与端窗",
+      "required": "合法烟道接入、压损、防火止回与检修；端窗开启、窗台、防水保温、支承和窗厂家节点",
+      "decision": "不默认外立面直排；条件不成立则阳台主案受阻，回退单列",
+      "status": "待核",
+      "required_gate": true,
+      "evidence": [],
+      "source": "交接现场条件清单；未新增实测或专业确认"
+    },
+    {
+      "id": "06",
+      "topic": "洗烘",
+      "required": "叠放套件、荷载、防倾倒、污水接管、防冻防晒和独立电源",
+      "decision": "装卸、晾晒与携篮分状态；洗衣路线不穿灶前",
+      "status": "待核",
+      "required_gate": true,
+      "evidence": [],
+      "source": "交接现场条件清单；未新增实测或专业确认"
+    },
+    {
+      "id": "07",
+      "topic": "两卫",
+      "required": "坐便朝西的坑距及排污迁移、地漏坡度、防水、隔断入口和擦洗",
+      "decision": "750目标／600底线须实测；保持原湿区，不作防水施工图",
+      "status": "待核",
+      "required_gate": true,
+      "evidence": [],
+      "source": "交接现场条件清单；未新增实测或专业确认"
+    },
+    {
+      "id": "08",
+      "topic": "门窗五金",
+      "required": "推拉轨道、框、把手、固定扇、停放、密封与应急开启",
+      "decision": "房门1度、推拉101位置采样不等于连续运动认证",
+      "status": "待核",
+      "required_gate": true,
+      "evidence": [],
+      "source": "交接现场条件清单；未新增实测或专业确认"
+    },
+    {
+      "id": "09",
+      "topic": "岛槽与主槽",
+      "required": "主槽留原厨房东侧；岛槽排水坡度、污水接管和检修未知",
+      "decision": "推荐干岛，不默认抬地、穿梁或接雨水",
+      "status": "待核",
+      "required_gate": true,
+      "evidence": [],
+      "source": "交接现场条件清单；未新增实测或专业确认"
+    },
+    {
+      "id": "10",
+      "topic": "设备",
+      "required": "冰箱、洗碗、蒸烤、微波及基站安装图、散热、门、检修和搬入",
+      "decision": "600开启件加450人员为概念，须厂家替换；不锁型号",
+      "status": "待核",
+      "required_gate": true,
+      "evidence": [],
+      "source": "交接现场条件清单；未新增实测或专业确认"
+    },
+    {
+      "id": "11",
+      "topic": "衣柜与鞋衣",
+      "required": "床架头板、踢脚线、衣物高度、挂杆、抽屉与板件五金",
+      "decision": "400深鞋柜仅正面挂钩；1800以上季节性，不计普通横挂",
+      "status": "待核",
+      "required_gate": true,
+      "evidence": [],
+      "source": "交接现场条件清单；未新增实测或专业确认"
+    },
+    {
+      "id": "12",
+      "topic": "储物间",
+      "required": "入口外正面取物、300深单元、门净宽及伸手试验",
+      "decision": "深处不计容量；扩大侧开口仅结构条件候选",
+      "status": "待核",
+      "required_gate": true,
+      "evidence": [],
+      "source": "交接现场条件清单；未新增实测或专业确认"
+    },
+    {
+      "id": "13",
+      "topic": "空调新风",
+      "required": "负荷、回风、冷凝水、排风、外机、穿梁、吊顶净高及噪声",
+      "decision": "风量仅讨论值，厨房排烟不接新风",
+      "status": "待核",
+      "required_gate": true,
+      "evidence": [],
+      "source": "交接现场条件清单；未新增实测或专业确认"
+    },
+    {
+      "id": "14",
+      "topic": "日照与投影",
+      "required": "北京气候假设、图示北向、外遮挡、窗帘、投射比及眼点",
+      "decision": "二维点射线非日照合规、照度或投影选型承诺",
+      "status": "待核",
+      "required_gate": true,
+      "evidence": [],
+      "source": "交接现场条件清单；未新增实测或专业确认"
+    },
+    {
+      "id": "15",
+      "topic": "家庭与预算",
+      "required": "儿童防夹防坠、锚固圆角及桌椅试坐；165cm主厨为继承参数",
+      "decision": "其他身高、预算及产品型号未核，不补造",
+      "status": "待核",
+      "required_gate": true,
+      "evidence": [],
+      "source": "交接现场条件清单；未新增实测或专业确认"
+    },
+    {
+      "id": "16",
+      "topic": "独立单卫候选",
+      "required": "三空间整体重分；拟拆两卫中隔墙与储物西墙、新家政入口、套卫及储物侧门封闭；排污立管、洗烘接口排风噪声检修待核",
+      "decision": "原储物纳入湿区须确认防水、楼板和楼下条件；任一必要条件不成立则方案受阻；R2推荐保持不变，详见single-bath.md",
+      "status": "待核",
+      "required_gate": true,
+      "evidence": [],
+      "source": "交接现场条件清单；未新增实测或专业确认"
+    }
+  ],
+  "source_image_sha256": "43c38e81694929f798d9dec6b4afa3bab09e7a078de0a577d3e4ff7f97bb5153"
 }

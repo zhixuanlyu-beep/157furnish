@@ -56,14 +56,17 @@ class Regressions(unittest.TestCase):
   op=D['operations']['laundry_use'];self.assertFalse(overlap(op['parts']['moving'],op['parts']['operator']))
   _,_,obs=route_grid(D,500,'laundry_open');self.assertEqual(obs['laundry_moving'],op['parts']['moving']);self.assertNotIn('laundry_operation',obs)
  def test_dependency_staleness_rejected(self):
-  snap={'layout_sha256':SHA,'dependencies':model_dependencies()};assert_projection_current(snap)
+  snap=bound({'dependencies':model_dependencies()});assert_projection_current(snap)
   snap['dependencies']['common.py']='old'
-  with self.assertRaises(AssertionError):assert_projection_current(snap)
+  with self.assertRaises(StaleArtifactError):assert_projection_current(snap)
  def test_balcony_uses_inner_walls(self):
   self.assertEqual(D['balcony']['net_box'][3],9974-100-(8671+60))
   self.assertEqual(D['balcony']['net_box'][3]-600,543)
 
 if __name__=='__main__':
- result=unittest.TextTestRunner(verbosity=2).run(unittest.defaultTestLoader.loadTestsFromTestCase(Regressions))
+ suite=unittest.TestSuite([unittest.defaultTestLoader.loadTestsFromTestCase(Regressions)])
+ for module in ['test_common','test_path_geometry','test_routes','test_single_bath']:
+  suite.addTests(unittest.defaultTestLoader.loadTestsFromName(module))
+ result=unittest.TextTestRunner(verbosity=2).run(suite)
  dump('reports/regressions.json',bound({'passed':result.wasSuccessful(),'tests':result.testsRun,'failures':[str(x) for x in result.failures+result.errors]}))
  raise SystemExit(0 if result.wasSuccessful() else 1)

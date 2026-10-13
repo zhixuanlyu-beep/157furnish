@@ -1,6 +1,40 @@
 {
   "revision": "R2",
-  "layout_sha256": "668e39924f6c4857e320cb33a8b92d7e261b9c682babee755a253c7963718394",
+  "layout_sha256": "975d21e1f516787e2fe811cd9b71eaa2711e2d1aa6bd7f114c9cd83fb0e13cf7",
+  "source_fingerprints": {
+    "data/layout.json": "975d21e1f516787e2fe811cd9b71eaa2711e2d1aa6bd7f114c9cd83fb0e13cf7",
+    "requirements.txt": "219589d6bed8fb78245590b129219b0f9c37a14771fc3489762e17fb8d47805e",
+    "IMG20260921-135355869.jpg": "43c38e81694929f798d9dec6b4afa3bab09e7a078de0a577d3e4ff7f97bb5153",
+    "scripts/build_drawings.py": "35487c143f37f8525a54008785521451f0da2bff37ca61305c703c1b352e3e56",
+    "scripts/build_model.py": "d4009879d6c4110596cca1d97be7f260cfe26a8a6952289afb79dcfccb69fbcc",
+    "scripts/common.py": "2b2ce3d970e73212c6beb56f6166e5bce2f706928373537ee2fba4c7b4933975",
+    "scripts/path_geometry.py": "de8b83f8eb8ed848ad7f04881fa54a3bee8f0152af55196c84ee2d34e7091927",
+    "scripts/publish_docs.py": "3de790840c37bf7810173662780b5f2df1eb689f219ae1f1395d4cb22691ca6a",
+    "scripts/rebuild.py": "0e6f103340dd506c5fc1402f2f7660b20254c1a6b5c87e75d1488d60033d6d30",
+    "scripts/single_bath.py": "dc36d69d2fadc8f1647dff98e61a5388debcbda0b1fd43a89ff438aba8fad0e0",
+    "scripts/single_bath_search.py": "25c2de360957a1792b43f08d85b3d4a61dd35cb144e3a7af6a769a86778e8b79",
+    "scripts/single_bath_workflow.py": "352762925a3712f1ede7f95decb22873e5acaeba9631f5096ed480b08a1d5858",
+    "scripts/test_common.py": "b40e085a99fb38958a2ee4ca098ee4afe650ed495348ee34e4ee6614ede04c45",
+    "scripts/test_path_geometry.py": "89b7bfaf8f90eb870557ebb20b35a3fcba8b62ac713cc180144866f32546b691",
+    "scripts/test_regressions.py": "f39ffe26d3df5b64e06dfdbd5d4e4e2b1ed0de148d077ace897819adbd43b036",
+    "scripts/test_routes.py": "a78ea675cd6cb2bb5c58c76f2debbc5a2daa3e10d901ba4819e79046acd84ab5",
+    "scripts/test_single_bath.py": "7b4edb9a556776a26ca249cfee468af831625ed8e256ab9c86f5d7028bf09a45",
+    "scripts/validate_delivery.py": "9e106a30cb343a8a0fc85948bd26ed1c15c9c844afd8a1c7d38d19e138519ba7",
+    "scripts/verify_clean_rebuild.py": "2ee73582daafa6647facc02ea80b2a78cadd1730f34aa2a127df804a54d28abc",
+    "scripts/verify_model.py": "fcc6d3599ccf0f6b125c3d9d8965d6845be58478bc9b1ff537905f3075a027e8",
+    "scripts/verify_usage.py": "c5a3aeddd0beeecf55ff2baa41f027ee0c8fea71941cd1d572125d1098777ec1"
+  },
+  "environment": {
+    "python": "3.13.3",
+    "implementation": "CPython",
+    "platform": "Windows-10-10.0.18363-SP0",
+    "packages": {
+      "Pillow": "11.3.0",
+      "numpy": "2.3.2"
+    },
+    "optimized": 0
+  },
+  "environment_sha256": "40541701643dfc0af63a22d08416eb73152043781d477ecf2210cd590ff341fd",
   "engine": "Pillow / Microsoft YaHei",
   "font": "C:\\Windows\\fonts\\msyh.ttc",
   "size": [
@@ -9,236 +43,260 @@
   ],
   "assets": {
     "01-baseline.svg": {
-      "svg_sha256": "9e385440d18a552cd6d16ae9ba4aa71d32dd3acce1c37cf01713507679290e02",
-      "png_sha256": "8fee3bc99e9eb8be0ab37b5bf096e494d19a0fd831351ee5b85eca5a9b837d8b"
+      "svg_sha256": "1fce2796ecb9ed7568eda2f75aa47ab32565e3b99b1a3e0d0485424a6945e438",
+      "png_sha256": "9e40d7a238ff4df78d66e9cf83e3021d6ecd8bec96d497d94ceff27619972753"
     },
     "02-plan.svg": {
-      "svg_sha256": "e5b410b84db6bf22c8dea485b8320d3e77b739eed3516046cdfe7e5e96a90d85",
-      "png_sha256": "8b8c1662def60748f65e268c0fdaca7cbcd0e32b7db9d6f8a2be91083ee6a637"
+      "svg_sha256": "3bd0d7dba350f0f96e0663af77ddce8fb69bd855f60e311b5e87f0794c981f1d",
+      "png_sha256": "b66f8bccd22e38c434775743b29df7f774a0e72b88afb6ff5b4241943bbc832c"
     },
     "03-normal4.svg": {
-      "svg_sha256": "44ae413d96c90723342286bb24e189b8657b03cdb748c62f385344bfc9fecc4f",
-      "png_sha256": "0ba186249ff1d2411077ae956a46388a4b165e11cedb50674111168a2ff142f0"
+      "svg_sha256": "8d2ac338699547332afcddbdf307a54d148c572457dadaf77f7e0416cf71ce8c",
+      "png_sha256": "cb9f5e2460bc795b1a6a914d9755492c10d72e3a101fa8dadde91c55499ffda6"
     },
     "03-normal6.svg": {
-      "svg_sha256": "80b80c4a18c984b6d0477b349bae75cf9144643fba7c2b15247fcd3b2dd7989c",
-      "png_sha256": "d8630e617bef55a28dc6a1439c69a3a1fefd228df8d1e072fcd2cfe542a0ec92"
+      "svg_sha256": "432a18a5b8847dec419ccaf6952f71fd513932d3c5bcf7f4a9d3ba95b2cf16fe",
+      "png_sha256": "5d841dc33a86200d3008788a0eb53a299f952145591a3bc7a2704e186b334dad"
     },
     "03-chairs_pulled.svg": {
-      "svg_sha256": "6e3b611c2be76cd47411eb3d9ef035ca3816c73e5b595460f7bab5ba5abb9ee8",
-      "png_sha256": "f6045ad00295f7139293e6e357cd3a8dc0a251fe31a3ae6c75f013bc1ad38bd0"
+      "svg_sha256": "91492df7a01a962117d27fddc449d98677a4d4a95c6a56e99201f255731e8cea",
+      "png_sha256": "50ff79204d6a28bc28edbb8902b9a48d621a64480e885bbca31f860d5eec41a4"
     },
     "03-laundry_open.svg": {
-      "svg_sha256": "519d42906074865c66b068da4db32f2eecb958a6c987959415acfe75e4bf74ec",
-      "png_sha256": "487594e0036f43d469256b93245a0efee89fc601d15ca884e3d531814f5419d3"
+      "svg_sha256": "c5bacc887d1c1599b303206cffe6d40dbf4b2f32aa5b045baa65c29bfec33145",
+      "png_sha256": "f897c16630e8d97e7a491c3e584ffe185cd4e90255b5dd5463fa4bacd62f7690"
     },
     "04-operations.svg": {
-      "svg_sha256": "1240e3306d75f69800d6c2021cd970b4afef3f83c77b1b8e064ee230c480a8f5",
-      "png_sha256": "4f093619a6a6903b685495813feb875f2fb14abe483f44ea67a56cbb2a74493a"
+      "svg_sha256": "c1d40491c3371bef090ecee844b801a02fb828594b8a2a49f341e2734482248a",
+      "png_sha256": "370d73ff98001b8b5d0a10f4f6cf1cb336ef2f030291d4553c1c5844300e7b3b"
     },
     "05-routes.svg": {
-      "svg_sha256": "cfa77b316493c5dfe9829e03cd5fbd08dbbb14721bd20f5474df064cb6837c80",
-      "png_sha256": "214356eb088d9a0bb4eb1363fa2b3d225c3f1713e842c2e6521117dcb4158f62"
+      "svg_sha256": "a441148b08065325c0b460b4431d02a04752e03e66263e995e965f4ad1ea6f8a",
+      "png_sha256": "e5b80a65ecf2ee880c20a5844f9f0a943b9e7e2cd1a813ca602b6544d85236fd"
     },
     "06-candidate-recommended.svg": {
-      "svg_sha256": "d9f6b5c129f6ed23075b5dd23e18b2e668469a6396660278f6dab60b51250f94",
-      "png_sha256": "fa3324592c6e0d4053dcc2cea8f9653b0fce23a846972f6b5ec7ac59f82fbd41"
+      "svg_sha256": "4424f87875784f1c9ff8f2a98b3d70c98cd32a50e44333769f72726d7d3ac740",
+      "png_sha256": "10642d27b84c5771518a140bb1ed3fa175c04ac0a9efe355d79fd55cea6d89df"
     },
     "06-candidate-wall_prep.svg": {
-      "svg_sha256": "8572710beacd1d3f089af23234f2da5b65ed427c40a0a0835153fb9d69c18033",
-      "png_sha256": "833b2dcc578c5c7881dd8a3bf72655fc52d7a7dac536072943cadf237a5d9f69"
+      "svg_sha256": "171f7da4184571bb4a4985bca391a1d47f0114bbdf0fac116706f0ab43cd9105",
+      "png_sha256": "f79fa21b3f0f50aefa5898cb69377746f69201b86e98c811b003e9443f86d575"
     },
     "06-candidate-wet_island.svg": {
-      "svg_sha256": "3d9aa15f804beefab9bf0a3704b5493da6f2ea4d2b799c83025f7a6f20e127b7",
-      "png_sha256": "3ba225b0d2a683e6a5027be0b0596556b7b5f98cb306239ebd3400664c47dd0e"
+      "svg_sha256": "b48a93a33968f32649a416819efb904350bbcb0c9ac9e58fe265635092fd1139",
+      "png_sha256": "7ebbe5983ffba899ebcc53c9ca22f3efa6dc97d8eedd15445b40f840b4638d6a"
     },
     "06-candidate-A_growth.svg": {
-      "svg_sha256": "857a54f4b67a9862fb6d81a66dc3caea76a40414e5b4341b8e4ecb26021323ca",
-      "png_sha256": "4de774853a4dca6c5f8fc4cb29670d80fbd760456e56c830b8a9d70f665d3e6e"
+      "svg_sha256": "2a101208e91d9d7feb463b076303c8067090179dc6911697ac2c8c5a75d73f3c",
+      "png_sha256": "41ea5b27ae085f52758dce8c8b7fa0bfba4fc1efe425a432f2a3ad17d306cd07"
     },
     "06-candidate-fallback.svg": {
-      "svg_sha256": "85386067db0a19ce3b8b3c63f57e81ffce9eaedaff628a5f4b2831ba5b85d448",
-      "png_sha256": "797f89b450707d62133dc223df12602ebeb8d47d5ff71d3d0edc30677153e459"
+      "svg_sha256": "61a913f6922eddc688c6549577cd2be59c8dfada164c8f8cf83b0f7834d18823",
+      "png_sha256": "cbd50de407b902c9347d275ef2e48a0ba5c432de09b52b97caf9a8726d3adcee"
     },
     "06-candidate-single_bath_utility.svg": {
-      "svg_sha256": "1c8bc6636f510713fbee231863c3938624f4966a7dd65b86a618c33545dcbe9f",
-      "png_sha256": "955e7b6db059c34474de79e9e7e1cdd542e08beb87b47d124a515fcf04def587"
+      "svg_sha256": "769ee44de71f841dff5aa7df7b1639121e54c03284fc7cad4c5d3549b3c79cf4",
+      "png_sha256": "016eb82fa040d3e4362e49186e724e13ff06e5f107cfa2c12b3ba894594acecd"
+    },
+    "06-candidate-single_bath_utility_v2.svg": {
+      "svg_sha256": "5560c4ff6bcdc0936d0f15ca3ba4229c4d5fb47d811f6f85c4f2033634d0c6ca",
+      "png_sha256": "d76c5f52c91c08d36ceecbd9f2ac143c32b74cbb70dcf8ada23d96a9e55959cd"
     },
     "07-alterations.svg": {
-      "svg_sha256": "9f01a0ad24593ab093cd5a8fd53735964a6419a592a2dbde76f807624f07b97e",
-      "png_sha256": "2cc11110a8938a78db96f6fe81be26425fe3e772886b3b0bceb773e4b2cd2f17"
+      "svg_sha256": "4e160a278b4ac79817f05f2f62fd6bb1593d627300dd6cfac0af51e9791b94ae",
+      "png_sha256": "409786fc2e02eb70d6c65882c311df50db1b069429e09d1453498d75a7449f4f"
     },
     "14-balcony-gas.svg": {
-      "svg_sha256": "8f509b206814b9bf5b572c7bedc98ca20289bd1571e2c6666b28947d7e0bda44",
-      "png_sha256": "6fe6dd81ec0ca124d2b1d0b569cd28fb68a7578d6d25235a053bc79c6b72476c"
+      "svg_sha256": "f61f15961776f5cd140d3edd357496cc86231f581a9095c3db3408b3d647bcf7",
+      "png_sha256": "7c335d37a96a27497f7e9b255d7f79b5ccdba4c3d818144a74e00eecb379fb68"
     },
     "14-balcony-electric.svg": {
-      "svg_sha256": "073dda57d28e12f3cad9c21e6bc73b1c0969cab527d77e77c79b4a2ec23a3145",
-      "png_sha256": "c5716deb2a0113ac5b7a90f40796504bb7f299affa6ca4d77b952db3ee5a9ea9"
+      "svg_sha256": "47ead75612bea2e5e72544aa9f6e124fe58fdf893e3c3e5b645ce777734a93b2",
+      "png_sha256": "722ec636ee1f05f0bad51a51c77a6ed00c335d1230560d5f59b0ab472e6be4d1"
     },
     "15-window-conditions.svg": {
-      "svg_sha256": "660a0df60b764f6224aa027816af41fd44bd5bef6a81a78882ea71ad73ce26ba",
-      "png_sha256": "16d25d929edb880df40ea1696c1895e9867689fdbca74bc1e35717d898daa396"
+      "svg_sha256": "d363c2b2aef2e0b9f0a0aa7deaaafb484baa8ed040315bb11280152ca24fbc34",
+      "png_sha256": "d89335de620978b16bb1b6d08ae2d556d79fb77809d00dbed0b106632b500ee9"
     },
     "15-window-elevation.svg": {
-      "svg_sha256": "0c7830d0aedebdae8f97613d08fad9392c5a87d0a853d9fea1bf678a2b793247",
-      "png_sha256": "4c02f64205b1bdc85d7ec582d9396d07adf874f154a7672bec43959e25e810a8"
+      "svg_sha256": "5a147eff086692ea4f3ff9e32f35f481f1947a06e3105604432754f53d255c7f",
+      "png_sha256": "8731d91e0ed1f5b68bae05d12589a34c173e3e7529075e6f97d5fc0a190fc946"
     },
     "16-state-temporary_drying.svg": {
-      "svg_sha256": "a6d4954afbfba336ea98e0815bbca60887bf41437d2ac945d8324d1603dfbe05",
-      "png_sha256": "44118ab0acbd912f18f42e0c2fcc40f83e89231a27c6874dc6cbdeb6766f0d14"
+      "svg_sha256": "e6e26cc3ec234ffcd1c1e1b8b8f69323d33d8eb73823eadf9b3aa1952610a964",
+      "png_sha256": "a4e7ac9a36eb670d8d73ed39f06fc54ea54fd08e5ffbd849dcb2e81637db7187"
     },
     "16-state-cooking.svg": {
-      "svg_sha256": "c1e32e9ad0e0df125e56387ab5249065a32d68907aa2dc8a5e4721f1047e0aff",
-      "png_sha256": "718f4a5e9714356939fa8e9a791dd3de46963b6c82d35fce5bad0339222341e8"
+      "svg_sha256": "22dfb7ea020fda534ca462af9a4d61ed06b9e78f43908f6ae80610e65d91d64e",
+      "png_sha256": "e5162f3719cb89170879c39588b0606d3b5ec5ad5c76d33739f733a4ad1cd826"
     },
     "16-state-luggage_open.svg": {
-      "svg_sha256": "fc3b1e263dfe34ddfcfb2866a214609c4790637b89d02d73fc40fbf920710933",
-      "png_sha256": "5e44e22b1b6776cb4dee18670a71fa34847c0a703129ac75f29bebd6e5fc698c"
+      "svg_sha256": "d198dd8236a24c51c7001d8f7e62bf91f6c4c2dbf3dc4d9b70b72f9cbd3f0783",
+      "png_sha256": "b8abcdfd0125da63f138ddf351827f80d94a08a02db9e262c8bbc78466f6b0a9"
     },
     "16-state-screen_lowered.svg": {
-      "svg_sha256": "0f079fd7da1fa76c052f830a3ce8e8b58e9345e2f238c5c3cfe249d68d463c08",
-      "png_sha256": "78c3598ca3dcfa879232199fdf9666f86e39245f8df2ec054796b7aeede1618a"
+      "svg_sha256": "4ee9625f239153bc47d61b3f84736c4fb5d846da100faa5e3163ea6ee05a70c2",
+      "png_sha256": "3e167abf540ff28a092048f65c5178dec15ce0e4e1ac068058c98b9b7f461f8a"
     },
     "17-public-flow.svg": {
-      "svg_sha256": "400ed7d2df0c4c922739fd2b99cc142eed91554a4ee529967792d140008ac822",
-      "png_sha256": "19b1e7a34f092096e9e25c692ed575b1d32fdb95d436fbe606afe7af5ae027ed"
+      "svg_sha256": "b2eec2821b292b0e7876176b63a2ff5cf514c89b226a7bdcd28c48d39f74fc4b",
+      "png_sha256": "00cf37c13810dd8264a470f00509a04549db296a47e9b63c4cca2d8765c547fd"
     },
     "08-room-A.svg": {
-      "svg_sha256": "8923e5a7404121fe03578d3b911f9bda9861fdcef0f61d1b4b0f961f533f3ccb",
-      "png_sha256": "ab43a21aa2ef6cb0aa5e459d5da3b3d90249b00eba11b7ef7e5ca4f6fdcee567"
+      "svg_sha256": "f3f0d56b5b298a84b0c08dc3288186e22020d880f929f9d066c7abff51ba2093",
+      "png_sha256": "5e97b8c5fbfb28add38e28cccb7893cf976cc2a92985dce779b01e9780fb1bf5"
     },
     "08-room-B.svg": {
-      "svg_sha256": "c64fa053cad912f0087edce2f592b3ad80fb983fc775836affa88d1c2e3bd0f0",
-      "png_sha256": "38fc3ceb17aa68d5f77ce3e72ae4de364c680f9b7cc0f62464641d3e7c7f8547"
+      "svg_sha256": "e0577f0619bdb3fccebc1d5fea1cbab19b917a29c8605a47319cf4df5cb205af",
+      "png_sha256": "6a05e9295e3639ba3dbd337b86e22d63f535ea34e38baaddde9cccf0ea87bb32"
     },
     "08-room-C.svg": {
-      "svg_sha256": "69356d4f8431238ec45016af2187fa74b5f60b93f8a57c53a5f0dc68e9e5486e",
-      "png_sha256": "9e85052ffadf66a22463176ac924872269419017d346e3d6f4d5ae5956b8888d"
+      "svg_sha256": "aac119d7b105d310bdf7a8478aed2c3f23930876c44f2ba8f64afe580586d5c2",
+      "png_sha256": "29e3cfbaa8dd348da01d8a0931986c5d57687e1f518def3c32ad302dc0fc70bb"
     },
     "08-room-hall.svg": {
-      "svg_sha256": "80d37f5be09355acce8281f850719afef74ed1028112a326d06095c34ee54033",
-      "png_sha256": "616724e8d2cb45e887200680c57065f969152a43eb955f1064da5367d979b149"
+      "svg_sha256": "40f67e0396cd9cc0abcbe0ac8ce9c8839527c8a23771684c199ac46b28888eba",
+      "png_sha256": "c4a1dd36319385b16bf87a7a86b256bae9031ea32e15123a3f635768b36c7cbb"
     },
     "08-room-bathB.svg": {
-      "svg_sha256": "cf39b87d30d6fd1fcc3a6702bb0b7a314d99295144e013aef1c6932ea4eb86af",
-      "png_sha256": "2272455c154187568e78ebf8288d79c0039901f556995ec758db870787643e87"
+      "svg_sha256": "3028e38866be0eb8e8e0b1db220c9da5da5848663a910db86395209e546f7055",
+      "png_sha256": "82d6e83850ea7d8f8b77f192cfb7aa587f908afcda6aa3138c7c2f79b53f5f83"
     },
     "08-room-bathA.svg": {
-      "svg_sha256": "2bc7d9033ece49c84048d1ad3654924f0e0c89491629a1d3181753651d5cd9b7",
-      "png_sha256": "195570128f989abeac9ec64509c65b28038e88445a451b97efae99ffc9e30654"
+      "svg_sha256": "770ae94f89710a3bd53c7c524c57afa094eefbe9cfad27d74bd396e7a84cf976",
+      "png_sha256": "3a9c207524f346024e6e3de4709eb934a2df3fed5cd3058b599b2b9a77e6557b"
     },
     "08-room-store.svg": {
-      "svg_sha256": "5210a755a4dc4b174e7e2f4b12616d981dba6d5aff96d909d9d03ad6e6e8ed1a",
-      "png_sha256": "b060544d216f22929abb04c75e900c294b3770a77aa6917c1e2db2c375de2636"
+      "svg_sha256": "8fa9453ad8f598c1ce5d730bc4e2d5c47ac14155d146ce4fefa772298527e41e",
+      "png_sha256": "a7a5e1780efa25d71146dc469500d85e9ae3940117dc1c1c9656bb084b932ab3"
     },
     "08-room-living.svg": {
-      "svg_sha256": "b13a25cfb687bb1241aeed8490cc3398ace85db15fa930f30b383121a92c8e2e",
-      "png_sha256": "5f7335235fac7bf9a5175a9e16bc9be929b2bc375e3c1b0335268d7c5ba1b747"
+      "svg_sha256": "73e4def86321fc7126747a606a6a4f2afbe23b3685934ecef8366f7eae494d38",
+      "png_sha256": "1e855d47efb1a9f0149c6b753a163bdf5997c64ce17119b9199a90ecd87ee29a"
     },
     "08-room-kitchen.svg": {
-      "svg_sha256": "b155c35fc9acaa1de7c14352aa5bc66b7094e1d926258233722bc2db6f3e375d",
-      "png_sha256": "0ab60cbde36d731656ef3fad55448c699187f3d92d63fc3b18c0eb16d7f50df7"
+      "svg_sha256": "c7765ca89415093d6b5339e8929059760cae3135e77604d48cab14f090812790",
+      "png_sha256": "cf2eb0d1cab85c860bb1e0bd9bfb248aaf9dbee5cfb0d94eaa2c54e7da7a4c73"
     },
     "08-room-balcony.svg": {
-      "svg_sha256": "972633fbb58ea1bae10df616f65c6cb0a86f5e8a5b70c134016e9095ebf57a6e",
-      "png_sha256": "d87c583199f4f04199d9db2ad9ec2f57d6194679542888e74e3cd539bc2ad24c"
+      "svg_sha256": "f8dd8902c58c641fce58f609267e215781ccc2496718078f3511663bc28b5a23",
+      "png_sha256": "ac558c987a77b46077789da346b2de9a5340c68e8ebe42090077d6e0a10c1c0d"
     },
     "09-cabinet-wardB.svg": {
-      "svg_sha256": "435247eefaa10d16840809b27bb78c5e1a52d55fd772dd85e12f9ca1d06102fe",
-      "png_sha256": "11d9cb64adeca23fa1256073eb1c6dd00c01ff1f077580d79495b06642acae23"
+      "svg_sha256": "7047ad9fa224e92e509f80300814e1dde660b0b09baa9c0cbed6081d50d1e539",
+      "png_sha256": "88cf21c748d9ea094f8fedc4a4e89f4c902d58e613748d7ab74b0f8658a23ec7"
     },
     "09-cabinet-bedsideB.svg": {
-      "svg_sha256": "1e5944e669ab25773ee8d1152a629217462e7e663adbb032aa2c5ae6bcd723a0",
-      "png_sha256": "dbfe380220af226ab857f678f617b954614c2a7a5952035fcb12eff25c76412f"
+      "svg_sha256": "19623c7b15eecd8ccbe6bcb5634d6c4c216c970ccfa4a82d43cdf8fff76729d1",
+      "png_sha256": "a0eae64bde41e88f457caf111a50e798e17172917a5a66dd0285c9e97ae9ec1b"
     },
     "09-cabinet-wardA.svg": {
-      "svg_sha256": "10144696962364b42cc902c5de0313120967744c59532ed68f690e21e452b981",
-      "png_sha256": "ad821480bdb4cab87d54ada24451d7740752a8f951ecf9a437f47b4fde13897b"
+      "svg_sha256": "7a54f1a22309633195e0371f644404c06c91bbe8757d55d3991d64f55e0fbe4e",
+      "png_sha256": "88c564b6e45961c47571b3c700e277198939d8beaf01570948350f24643eb8e2"
     },
     "09-cabinet-toys.svg": {
-      "svg_sha256": "5ecf5e6c0b8e027454e2b28e81fbb23c503b7e7bed39703f27d8808074d15a66",
-      "png_sha256": "47b888097606e1b27a54d186a97379ae12c4a60597944d37af7449411a81590c"
+      "svg_sha256": "991f9616b16500e249970e25a52977dffeb10f41e03885134eb3bbb20ee95f5d",
+      "png_sha256": "63d2290015f8895abe6e333509f9629ccf5392afef1de3e8d9c531d294e51e2e"
     },
     "09-cabinet-wardC.svg": {
-      "svg_sha256": "47e0850ad6ca421aa90dab43630edb962d2b5a854782c5cac2a65b81e05543ce",
-      "png_sha256": "ed1d12ce7a4b8087284e503f411dabbf87a80d94799b06697896f7498675afe5"
+      "svg_sha256": "a6db24a5dfef41a60819d12663e66bd5f085b0ae624a6f85dcece1b6b8d26941",
+      "png_sha256": "d571d2bc10aab7a10e14308b8575b8207e66c0e8e72a7b55bbd5a4c4aba0e9dc"
     },
     "09-cabinet-island.svg": {
-      "svg_sha256": "d9dfd3d409b90144c3c98b722f053eef2e31e8dcfdd5fcfa04e80684c066db58",
-      "png_sha256": "4b6cc263dcf16aed27677f23fbf0e48315983700a2b6573046f514868906573c"
+      "svg_sha256": "7908dfc193412f3ad381ec766cb3d210df7e3bd02a10012240d0c02e6013a284",
+      "png_sha256": "61acaf839ce23591f483bdefab4089ff7256b6bf6aa7e5273f2abf07599f5819"
     },
     "09-cabinet-coffee.svg": {
-      "svg_sha256": "94940e3d4288cf001ac4cacb1316bc2a7d9b873f0d7cf911587494dad5d298cd",
-      "png_sha256": "82edf7783a529085ecf4e2eff3fb76669679704cf3b3d8454f7d93c265c3c73b"
+      "svg_sha256": "0521e606d5862bc0f75c75671b53c3d2b9571ad6809be9b1410db5294f247994",
+      "png_sha256": "931dbd623d804817d814da6be3e3b5a5eaf800102f31c19e43334e649933bafa"
     },
     "09-cabinet-shoe.svg": {
-      "svg_sha256": "892fcda8155d74a36c034191a6f8b538c3ea421e642fae8fed7adb61ead403cf",
-      "png_sha256": "97d9ce2307ba9cf92d6c90fd05364c8205b64ca35eb3003d49a60940faae88aa"
+      "svg_sha256": "894bdae78b6c7a2b995a691bf09d50683f483c22164e5914cd72d90f0e115216",
+      "png_sha256": "457494f908a0051b9ed15bda0c206444f70096b1c1e62c1a5965889e3d650a25"
     },
     "09-cabinet-storage.svg": {
-      "svg_sha256": "85e2277451a0150e0a628c29159d4a8109f27d1d6f383c6eec1afd7ef0558dcf",
-      "png_sha256": "e77a117d87ef5204fc9dbc7af3f6d50405d992042dfe4bac16a3ee2996fe598a"
+      "svg_sha256": "ee4643df461299b5236f6806f573f131f1ae7d7a725cad85fc6de782c79b66a7",
+      "png_sha256": "44e0208b7c1466cfa14c3b23be9a6031bb1db2a5663191d65020b543f36e61f2"
     },
     "09-cabinet-sink.svg": {
-      "svg_sha256": "51e625f48d1eebfdb287bac9cb854cab3297086d86a38fcba08e0f887cf60c99",
-      "png_sha256": "0dd47153cf85bcf65c03b651f5d356c590d0fc4ac4e451f89f515dc57cea7d7f"
+      "svg_sha256": "12a9e021d4810519154fe5508e4f997ef85546458344e05a735c7031e4f56626",
+      "png_sha256": "bf456fb9a19349d840d4f903b67a156889da592de6834dba56abeb14e98551b8"
     },
     "09-cabinet-prep.svg": {
-      "svg_sha256": "e51aa68dcac007dd2ffa5b0d23e415b3270265d9af7962a8661dd590902bc2c7",
-      "png_sha256": "963fde5b2972808c9fd88de50b545f4916186be37f25041736ead11b0f38a996"
+      "svg_sha256": "c6ab7e205694f94560df53d6c7d4af0ed89022856f0af5dccb53b93be7d9b54c",
+      "png_sha256": "cd51431050701c77280cc173a5d78b15ff0f38dc98a10b3d091b79fb87fe1165"
     },
     "09-cabinet-hob.svg": {
-      "svg_sha256": "f2348bf7fe1e4b7460680eb8d337ed2c8cf4801040cf07f818768861c14fca50",
-      "png_sha256": "6d277301b166d3ca702695684029aff6ec77dd79d18401e58014d1257c411980"
+      "svg_sha256": "eb9b701d5842af8c12c054fd82098073c81a9bce747edbf58db1b3e67af152b4",
+      "png_sha256": "73faf4f0c002776d7bcdb3d840f65c38355a5279982af2378ede992a388b0ec6"
     },
     "09-cabinet-tower.svg": {
-      "svg_sha256": "d0a3fed605dee14fb54c24ac2bfdfa033c2b151ac88241e307fdeeb17879d41b",
-      "png_sha256": "a02b9a5d453e3cf7bdc99fcea1a9073f3a8f9a75445abc58eeeef6f9348aa4eb"
+      "svg_sha256": "bf101a4c956c562cb37f810426c86a391e8f0f9d656f63c51522a415d2ca9adc",
+      "png_sha256": "e8607495cd89b5789c0b47b9f4c5cfd22cc586fc3dfdea683bd9436afb867900"
     },
     "10-equipment.svg": {
-      "svg_sha256": "3d1979d25d6220050214ea601bb5da495bf95c41e40693a830f863eb4f06bb80",
-      "png_sha256": "228f9febb9982ab0a182e66f1ac8422477bece9ad169dcc20b762c27d1138962"
+      "svg_sha256": "bec912954ea2e294350e1304e8b7654ef7f5b93381db9a2a8a068aacbc3513eb",
+      "png_sha256": "826391c49fefc0b1d8ac51fc8842ff8168e019edf7e519db4b93f02e1b3660fd"
     },
     "11-services.svg": {
-      "svg_sha256": "e5c9f7a8b6d3dbdf7c06bf676813bd96a6753af9ee7cb08e774646e9f3a612de",
-      "png_sha256": "25d1ea75ad3a942a77b640dbc1d22df68d024f6c2b6f52788c181898f300dda5"
+      "svg_sha256": "8d2d89c63f8754d362a16b6e5ea062e2fd9b071286404fcc508a6fd27e467bc0",
+      "png_sha256": "03a35e6f9b4be698748ec62c89ff38e2bfbcfb5612c255faf4cd6a5de65ff9e2"
     },
     "12-hvac.svg": {
-      "svg_sha256": "93f8a7e65812240e791b9347e66da8f46338b51051b4d408fa13d0edc8dc73c1",
-      "png_sha256": "f9a2732582fefdb828fb43bcb24737496eba5aa3658772f8ea32b2bd7e2703b7"
+      "svg_sha256": "61f9a0cefa81cdfb180c0ec1b86223a4ae26bbdad74fec4ce884bdcbe6ae566f",
+      "png_sha256": "ad73780cf3fb6ebe1800f5e2d51bfdd182c81992da4fd527d8c6a0f07056e584"
     },
     "13-solar-A.svg": {
-      "svg_sha256": "9eadc55456f044349e70eaccd7027506e3459f36c44db2f51cea183b4ea1643c",
-      "png_sha256": "4fabb7b42c9c396bba1ec749c3da92612ff295c7ee337777f304d436ddea6ec6"
+      "svg_sha256": "8b8fc48dc296da2264e9f67e34e6a28269e73484019107ad08b894214d3789bc",
+      "png_sha256": "179ae26198dbdf5102e0571e03de4b311308534f1491153ba00844774cb9ee22"
     },
     "13-solar-B.svg": {
-      "svg_sha256": "06273157a3217d62c70870b6e48fbe07c09e3f3468cb7103aef42ec6c7379850",
-      "png_sha256": "e4d343a63ddfe067f59b4733032f96468e6bb8ce2fe14ac008a88dfd7fb08b31"
+      "svg_sha256": "1d7ce7b68218b3905df3e92f1935297de56b0013b3515e2fd774a5eeb676374f",
+      "png_sha256": "d0be858c9f119f1c435efa8a69d955d9ffd0fd919cfe05f9384eed2d0d9c4fff"
     },
     "13-solar-C.svg": {
-      "svg_sha256": "f93b69ea54c710125bf8d3e35696f3293f543e71c2d356c941d4c0c92c86f37c",
-      "png_sha256": "5556d8b99e9accd3ee203cd60f417992d2501542e57371cda76440db9fae3231"
+      "svg_sha256": "ac6a5ed3f7a3f4a176bb1ac641bc783660191eda3313e6f2e7ee8e0180cd8202",
+      "png_sha256": "dee5b5b479d1fde9f4d5554b7fee16a2730338ed96b2fc02d7746514ee7d99df"
     },
     "06-single-demolition.svg": {
-      "svg_sha256": "de66e3a020be21b43ee54fbfee99129d003344d621682c822fbd4c385d894508",
-      "png_sha256": "ee5e7318a914b459da098e123db923b6a6948b74c0e1ce9204a537cf6c1a4ce5"
+      "svg_sha256": "9b1028a451795b019664d35af7b7f76040b25da2635c9286f32a749be3505d62",
+      "png_sha256": "83b1c1b10878068ed0472e9b7760e2d22b73fead3006de8e98c0e8cdc6d8c59a"
     },
     "06-single-zones.svg": {
-      "svg_sha256": "5d89a6f873c91e2ccf876b02cb37d3f6260837d931316e931ccf4f21398e3845",
-      "png_sha256": "27d342d60589c768692dd58bac20f05bc08d51aa900c70a8b0eeeffd6a1e585f"
+      "svg_sha256": "46ee83244457914aec1db3b2c4025472873e019e2cca693969a89abf2da99cd6",
+      "png_sha256": "22a8040887d08f2864174d1ec7be750ea7529eb339c2024b8ea63f990acab6d3"
     },
     "06-single-doors.svg": {
-      "svg_sha256": "64d44110ef63cc1c6dfb6ffb9461496be04fa46227ad0891bdb4f3762ce7996c",
-      "png_sha256": "c4d2188ceab6e6e053d94d19649bc9bd0ec3eb17ab006495b94e9d663d0c3d54"
+      "svg_sha256": "1b3134ae0fb875ba3be5e8fc4bc72ba8be5d8437e06abb3442134363748f4cb1",
+      "png_sha256": "139d74d5c22ad7c377aa3fff560dde59086fa36f22164aa8435e6716d0f5a3b5"
     },
     "06-single-laundry.svg": {
-      "svg_sha256": "dad7d6434eb1f3946a52f1c2c9b1adcfd5ae18f6a4ae62ad4c9336a09d696450",
-      "png_sha256": "32f122bd1c0a5654d5a4c0aa24c50f99b52a0a5739cad7ccea37ac9c2f2ce83c"
+      "svg_sha256": "0d8c81f9be41e252fd300686fd3e84ac397126344193e289a68c5607a3718d59",
+      "png_sha256": "bdc0c437388fb1b394ab33c7c450679163e79a394465f4d633dadc1a592c7ce6"
     },
     "06-single-balcony.svg": {
-      "svg_sha256": "a9f246f5e3e23e3b7bc6787645a1656237658d0ff12e5394ddcaaee6f93f4147",
-      "png_sha256": "7a3f17742f4dac54c7f8f40f0f74af002597bd94c778656e6c76cabc32eff357"
+      "svg_sha256": "a1420c461a13831858ad64282a918304d59e15e08d6b89621064cd4a6bb27164",
+      "png_sha256": "b8580965a50892de3ec8ea2e90f1012afb6a0573459b6b2558fe8164a31b8b17"
+    },
+    "06-single_bath_utility_v2-demolition.svg": {
+      "svg_sha256": "2ff9fd46dbb6da96c3d3389eb46010755a89be13a5977a2a8c8967349ede4598",
+      "png_sha256": "3d6204847fd0773e95e3d45d868772f142f433709d7f4cdd089722eee2639f73"
+    },
+    "06-single_bath_utility_v2-zones.svg": {
+      "svg_sha256": "8792eb052caf142b4383df5bb49b5462c63cf8d07eb9537cb55dd278aca383ef",
+      "png_sha256": "5ad1142f786a9a8e3fcdc5b74bf4158c9e7061699d1cd7e223d72b9aec1d79a8"
+    },
+    "06-single_bath_utility_v2-doors.svg": {
+      "svg_sha256": "632a4cb501b61a3c54581ecc9a93afab770ff7a795b2ee4392e5e401af9d83d1",
+      "png_sha256": "f171270d1aad707f9566aeef5eac064b0f36124ee2e80417ec1e340de7d62dd8"
+    },
+    "06-single_bath_utility_v2-laundry.svg": {
+      "svg_sha256": "c09cb4cba439ece0250ac9688f531285ae669563d94cd6326dd898de72acf9ad",
+      "png_sha256": "6762718b006d544a5d231901cb3302a169b40d810d4982fae050cb443f120b61"
+    },
+    "06-single_bath_utility_v2-balcony.svg": {
+      "svg_sha256": "4c3c59e61b07b941d5867788e09c03f6198d64b10fc2f49a3aa337bfe1cea100",
+      "png_sha256": "b8580965a50892de3ec8ea2e90f1012afb6a0573459b6b2558fe8164a31b8b17"
     }
   }
 }
