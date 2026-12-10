@@ -9,9 +9,9 @@ python scripts/validate_delivery.py
 python scripts/validate_delivery.py --check
 ```
 
-依赖Python、requirements.txt内Pillow/NumPy、Blender及中文msyh.ttc。无网络与兄弟参考项目依赖。顺序：回归、使用检查、两燃料模型及独立重开Blender/GLB、二维图表、文档、交付核验。clean_rebuild仅复制scripts、data、requirements及原照片至本项目reports隔离目录，检查绝对路径后清理。
+依赖Python、requirements.txt内Pillow/NumPy、Blender及中文msyh.ttc。无网络与兄弟参考项目依赖。顺序：回归、使用检查（含single_bath_v3_search.py搜索与single_bath_basket.py放篮流程）、两燃料模型及独立重开Blender/GLB、二维图表、文档、交付核验。clean_rebuild仅复制scripts、data、requirements及原照片至本项目reports隔离目录，检查绝对路径后清理。
 
-重复构建比较SVG/PNG/CSV/文档及实际模型投影快照，不承诺二进制逐字节相同。投影校验包含build_model.py、verify_model.py及common.py依赖，并绑定全源指纹，过期拒绝。所有修改后须全量rebuild；不手改生成产物。保留使用失败与现场条件，不能用一致性通过覆盖使用失败。
+重复构建比较SVG/PNG/CSV/文档及实际模型投影快照，不承诺二进制逐字节相同。投影校验包含build_model.py、verify_model.py、common.py及cabinet_geometry.py依赖，绑定全源指纹与分阶段环境指纹（宿主与Blender分别记录，python -O不算环境变化），过期拒绝。所有修改后须全量rebuild；不手改生成产物。保留使用失败与现场条件，不能用一致性通过覆盖使用失败。仍禁止三维渲染。
 
 FURNISH_FUEL选择燃料，正常重建自动生成两套。Blender保留材质、灯光、7相机、动画及隐藏Inspection_Envelopes/Ceilings/Dining_6_extra。帧1关闭、90开启，柜门转动、推拉分轨、抽屉450、设备面板600为概念服务空间，非厂家轨迹。GLB四人静态实体不含六人加椅、检查层和顶棚。模型验证临时启用隐藏层，不另存；读取实际网格世界包围盒，不复制JSON冒充验证。
 

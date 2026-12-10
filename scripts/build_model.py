@@ -3,6 +3,7 @@ import sys,math,json
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parent))
 from common import *
+from cabinet_geometry import cabinet_leaves,leaf_polygon,polygon_box
 import bpy
 from mathutils import Vector
 bpy.context.preferences.filepaths.save_version=0
@@ -82,17 +83,20 @@ for n,v in D['furniture'].items():
     for j,zz in enumerate(drawers):
      dr=part('drawer%d_%d'%(i,j),local(u+20,35,ww-40,depth-65),z+zz,150)
      dx,dy={'north':(0,450),'south':(0,-450),'east':(450,0),'west':(-450,0)}[front];animate_translate(dr,dx,dy)
-   if v.get('door_type')=='sliding':
-    door=part('front'+str(i),local(u+2,i%2*20,ww-4,18),z+82,h-102,'warmwhite');shift=ww*.5*(1 if u+ww*1.5<=span else -1);dx,dy=(shift,0) if front in ['north','south'] else (0,shift);door['animation_type']='分轨移门示意';animate_translate(door,dx,dy)
-   else:
-    leaves=2 if ww>650 else 1
-    for j in range(leaves):
-     start=u+j*ww/leaves+11;length=ww/leaves-22;door=part('front%d_%d'%(i,j),local(start,0,length,18),z+82,h-102,'warmwhite')
-     pivot=root(n+'__hinge%d_%d'%(i,j));pivot.parent=par
-     if front in ['north','south']:px,py=x+start,y+9 if front=='south' else y+d-9
-     else:px,py=x+9 if front=='west' else x+w-9,y+start
-     pivot.location=(px/1000,py/1000,0);door.parent=pivot;door.location.x-=px/1000;door.location.y-=py/1000
-     pivot.rotation_euler.z=0;pivot.keyframe_insert(data_path='rotation_euler',frame=1);pivot.rotation_euler.z=math.radians(90 if front in ['north','west'] else -90);pivot.keyframe_insert(data_path='rotation_euler',frame=90);door['animation_type']='概念90度铰链门；实物五金待核'
+   for leaf in cabinet_leaves(v,i):
+    pivot=root(n+'__hinge'+leaf['id']);pivot.parent=par
+    door=cube(n+'__front'+leaf['id'],[0,-leaf['thickness']/2,leaf['length'],leaf['thickness']],leaf['z'],leaf['height'],'warmwhite',furn,pivot)
+    box=polygon_box(leaf_polygon(leaf,0));door['expected_center_mm']=[box[0]+box[2]/2,box[1]+box[3]/2,leaf['z']+leaf['height']/2];door['expected_size_mm']=[box[2],box[3],leaf['height']]
+    door['cabinet_leaf_id']=leaf['id'];door['animation_type']='共享概念柜门运动；实际五金及触及待核'
+    for frame,fraction in [(1,0),(90,1)]:
+     pivot.location=((leaf['origin'][0]+leaf['travel'][0]*fraction)/1000,(leaf['origin'][1]+leaf['travel'][1]*fraction)/1000,0)
+     pivot.rotation_euler.z=leaf['angle0']+leaf['sign']*math.pi/2*fraction
+     pivot.keyframe_insert(data_path='location',frame=frame);pivot.keyframe_insert(data_path='rotation_euler',frame=frame)
+    for layer in pivot.animation_data.action.layers:
+     for strip in layer.strips:
+      for bag in strip.channelbags:
+       for curve in bag.fcurves:
+        for key in curve.keyframe_points:key.interpolation='LINEAR'
    u+=ww
  elif kind=='bed':
   mw,md=v['mattress'];part('frame',[x,y,w,d],z+150,180);part('mattress',[x+(w-mw)/2,y+(d-md)/2,mw,md],z+330,230,'fabric');part('head',[x,y+d-70,w,70],z,h)

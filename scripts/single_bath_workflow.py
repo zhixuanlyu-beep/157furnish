@@ -91,13 +91,15 @@ def door_workflow(data,door_id,room,target,width,label):
  local_open={n:b for n,b in opened.items() if overlap(b,crop)}
  local_closed={n:b for n,b in closed.items() if overlap(b,crop)}
  opening_context=RouteContext(local_fp,local_open,width,points=[gate]+[p for _,p in candidates],targets=[(center,target)])
+ using_context=RouteContext(local_fp,local_closed,width,points=[p for _,p in candidates],targets=[(center,target)])
  failed=[];witness=None
  for _,p in candidates:
+  if not using_context.target_reachable(p,center,target):continue
   transition=door_transition(data['footprint_boxes'],obs,width,p,door,90,0)
   if not transition['passed']:continue
   entry=solve(local_fp,local_open,width,gate,p,context=opening_context)
   if not entry['reachable']:continue
-  use=solve(local_fp,local_closed,width,p,center,target)
+  use=solve(local_fp,local_closed,width,p,center,target,context=using_context)
   if not use['reachable']:failed.append(use['status']);continue
   witness=(p,entry,use,transition);break
  steps=[]
@@ -132,24 +134,10 @@ def utility_workflow(data,width):
  cabinet_steps=[]
  for name,v in data['furniture'].items():
   if v['room']!='utility' or v['kind']!='cabinet':continue
-  x,y,w,h=v['box'];span=v.get('modules',[w]);u=0
-  for i,length in enumerate(span):
-   # This study has north-facing hinged utility modules, identical to its motion check.
-   if v['front']!='north':raise ValueError('家政柜流程需明确朝向轨迹')
-   leaves=2 if length>650 else 1;sweep=[];cabinet_open={}
-   for j in range(leaves):
-    cd={'origin':[x+u+j*length/leaves+11,y+h-9],'width':length/leaves+38,'hinge':0,'horizontal':True,'sign':1}
-    for angle in range(90):sweep.append(sweep_box(cd,angle,angle+1))
-    poly=door_poly(cd,90);bx=min(pt[0] for pt in poly);by=min(pt[1] for pt in poly)
-    cabinet_open['cabinet_'+str(i)+'_'+str(j)]=[bx,by,max(pt[0] for pt in poly)-bx,max(pt[1] for pt in poly)-by]
-   u+=length
-   body=[p[0]-width/2,p[1]-width/2,width,width];motion_clear=not any(overlap(body,b) for b in sweep)
-   cb_obs=_leaf_obstacles({**obs,**cabinet_open},door,0)
-   # One module at a time: stand aside during movement, approach only after it
-   # stops, reverse the same open-state path, then close from the safe hold.
-   taken=_route(data,cb_obs,width,p,route['end'],route['target_box'])
-   cabinet_steps.append({'step':'让位开柜、取物、退回并合柜 '+name+'/'+str(i+1),'passed':motion_clear and taken['reachable'],'path':taken['path'],'return_path':list(reversed(taken['path'])),'person_position_before_and_after':p,'reason':taken['status'] if motion_clear else '柜门相邻扫掠命中让位人体','source':v.get('source'),'dimension_status':v.get('status'),'trajectory':'one module at a time; hold at laundry operator point during all adjacent sweeps, then follow fully-open access and reverse before closure; real upper-cabinet height/hand reach pending'})
-   if motion_clear and taken['reachable']:flow['time_shared'].append(name+'/'+str(i+1)+'：先合洗烘，分模块开柜，门停后取物并退出，再合柜门')
+  for i in range(len(v['modules'])):
+   step=cabinet_module_workflow(data,name,i,width,p,_leaf_obstacles(obs,door,0))
+   cabinet_steps.append(step)
+   if step['passed']:flow['time_shared'].append(name+'/'+str(i+1)+'：先合洗烘，分模块让位开柜、取物、返回并合柜')
  closed_return=_route(data,_leaf_obstacles(obs,door,0),width,p,hold)
  flow['steps'][3:3]=[load_step,{'step':'设备保持开启时退出','passed':exit_open['reachable'],'required':False,'path':exit_open['path'],'reason':exit_open['status']},
   {'step':'先合设备，核查作业后回位路径','passed':load and closed_return['reachable'],'required':True,'person_position':p,'return_after_operations_path':closed_return['path'],'reason':'整设备概念扫掠包络与人体分离，仍在装卸站位；作业后回位路径另有证据，真实轨迹待厂家核实'},
@@ -157,6 +145,41 @@ def utility_workflow(data,width):
  flow['passed']=flow['passed'] and load and closed_return['reachable'] and take['reachable'] and all(s['passed'] for s in cabinet_steps)
  if not flow['passed']:flow['status']='流程有未通过步骤；原始失败与可分时步骤分别保留'
  return flow
+
+def cabinet_module_workflow(data,name,index,width,start,closed):
+ from cabinet_geometry import cabinet_leaves,leaf_sweeps,leaf_polygon,polygon_box,height_overlap,motion_hits,module_access,specification
+ v=data['furniture'][name];leaves=cabinet_leaves(v,index);room=data['rooms'][v['room']]['boxes']
+ body_height=specification(v)['body_height_mm']
+ access=module_access(v,index,width,room);target=access['target_box'];center=[target[0]+target[2]/2,target[1]+target[3]/2]
+ physical={n:{'box':b,'z':data['furniture'].get(n,{}).get('z',0),'height':data['furniture'].get(n,{}).get('height',2700)} for n,b in closed.items() if n!=name}
+ physical.update({n:item for n,item in data['furniture'].items() if n!=name and item.get('kind') not in ('shower','screen')})
+ hits=motion_hits(v,physical,index)
+ step={'step':'让位开柜、取物、退回并合柜 '+name+'/'+str(index+1),'passed':False,**access,'fixed_motion_hits':hits,'source':v.get('source'),'dimension_status':v.get('status'),'trajectory':'shared cabinet leaves; one module at a time; closed approach, stationary opening, open access and reverse, stationary closure, closed return; real reach pending'}
+ if hits or not access['access_preserved']:
+  step['reason']='柜门扫掠命中固定实体' if hits else '有效取物开口小于原有必要能力';return step
+ safe=dict(closed)
+ for leaf in leaves:
+  if not height_overlap(leaf,0,body_height):continue
+  boxes=leaf_sweeps(leaf);x=min(b[0] for b in boxes);y=min(b[1] for b in boxes)
+  safe['cabinet_sweep_'+leaf['id']]=[x,y,max(b[0]+b[2] for b in boxes)-x,max(b[1]+b[3] for b in boxes)-y]
+ open_obs=dict(closed)
+ for leaf in leaves:
+  if height_overlap(leaf,0,body_height):open_obs['open_cabinet_'+leaf['id']]=polygon_box(leaf_polygon(leaf,1))
+ context=RouteContext(room,safe,width,points=[start,center],targets=[(center,target)])
+ candidates=[]
+ for iy,ix in zip(*context.free.nonzero()):
+  q=[float(context.xs[ix]),float(context.ys[iy])];candidates.append((abs(q[0]-center[0])+abs(q[1]-center[1]),q))
+ candidates.sort(key=lambda item:(item[0],item[1]))
+ approach_context=RouteContext(room,closed,width,points=[start]+[q for _,q in candidates])
+ opened_context=RouteContext(room,open_obs,width,points=[q for _,q in candidates],targets=[(center,target)])
+ for _,q in candidates:
+  if not opened_context.target_reachable(q,center,target):continue
+  approach=solve(room,closed,width,start,q,context=approach_context)
+  if not approach['reachable']:continue
+  taken=solve(room,open_obs,width,q,center,target,context=opened_context)
+  if not taken['reachable']:continue
+  step.update(passed=True,path=taken['path'],return_path=list(reversed(taken['path'])),closed_approach_path=approach['path'],closed_return_path=list(reversed(approach['path'])),person_position_before_and_after=q,reason=taken['status'],margins=taken.get('margins'));return step
+ step['reason']='未找到独立让位、开柜后接近及返回的完整路径';return step
 
 def workflow_review(c,data,widths=(500,600,620,900)):
  flows=[]

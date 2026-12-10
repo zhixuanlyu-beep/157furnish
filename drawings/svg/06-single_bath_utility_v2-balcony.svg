@@ -1,10 +1,10 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="1250" viewBox="0 0 1800 1250" data-revision="R2" data-layout-sha256="975d21e1f516787e2fe811cd9b71eaa2711e2d1aa6bd7f114c9cd83fb0e13cf7" data-candidate-id="single_bath_utility_v2">
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="1250" viewBox="0 0 1800 1250" data-revision="R2" data-layout-sha256="b77684bfe77f06ba00d49bc48229ccb6c6cf49fae42fe9ae328b68c129256ef4" data-candidate-id="single_bath_utility_v2">
 <rect x="0.0000" y="0.0000" width="1800.0000" height="1250.0000" fill="#fcfbf6" stroke="none" stroke-width="1" />
 <text x="45.000" y="48.000" font-size="22" fill="#576858" font-family="Microsoft YaHei, sans-serif">157FURNISH  /  R2</text>
 <text x="45.000" y="100.000" font-size="34" fill="#263c34" font-family="Microsoft YaHei, sans-serif">单卫候选 / 洗烘迁出后的阳台</text>
 <polyline points="45.000,119.000 1755.000,119.000" fill="none" stroke="#456653" stroke-width="2"/>
 <text x="45.000" y="1208.000" font-size="18" fill="#263c34" font-family="Microsoft YaHei, sans-serif">毫米 · X东 Y北 · 概念深化，非施工/下单图 · 仅二维图，无三维渲染</text>
-<text x="45.000" y="1232.000" font-size="14" fill="#263c34" font-family="Microsoft YaHei, sans-serif">布局 SHA256 975d21e1f516787e2fe811cd9b71eaa2711e2d1aa6bd7f114c9cd83fb0e13cf7</text>
+<text x="45.000" y="1232.000" font-size="14" fill="#263c34" font-family="Microsoft YaHei, sans-serif">布局 SHA256 b77684bfe77f06ba00d49bc48229ccb6c6cf49fae42fe9ae328b68c129256ef4</text>
 <text x="1380.000" y="172.000" font-size="22" fill="#263c34" font-family="Microsoft YaHei, sans-serif">读图与条件</text>
 <text x="1380.000" y="212.000" font-size="17" fill="#263c34" font-family="Microsoft YaHei, sans-serif">1. 西端已撤洗烘，原设备接口不沿用。</text>
 <text x="1380.000" y="257.000" font-size="17" fill="#263c34" font-family="Microsoft YaHei, sans-serif">2. 晾晒保留独立状态；东端烹饪仍附条件</text>
@@ -12,13 +12,31 @@
 <text x="1380.000" y="331.000" font-size="17" fill="#263c34" font-family="Microsoft YaHei, sans-serif">3. 燃气迁移许可／电灶配电分别核实。</text>
 <text x="1380.000" y="376.000" font-size="17" fill="#263c34" font-family="Microsoft YaHei, sans-serif">4. 两案都须合法排烟；不默认外墙直排。</text>
 <text x="1380.000" y="421.000" font-size="17" fill="#263c34" font-family="Microsoft YaHei, sans-serif">5. 重新计算烹饪及携篮路线，保留失败。</text>
-<text x="1380.000" y="466.000" font-size="17" fill="#263c34" font-family="Microsoft YaHei, sans-serif">6. 阳台燃气：待核，待核gas_1、g</text>
-<text x="1380.000" y="495.000" font-size="17" fill="#263c34" font-family="Microsoft YaHei, sans-serif">as_2、gas_3、gas_4、gas</text>
-<text x="1380.000" y="524.000" font-size="17" fill="#263c34" font-family="Microsoft YaHei, sans-serif">_5；不成立</text>
-<text x="1380.000" y="569.000" font-size="17" fill="#263c34" font-family="Microsoft YaHei, sans-serif">7. 阳台电灶：待核，待核electri</text>
-<text x="1380.000" y="598.000" font-size="17" fill="#263c34" font-family="Microsoft YaHei, sans-serif">c_1、electric_2、elect</text>
-<text x="1380.000" y="627.000" font-size="17" fill="#263c34" font-family="Microsoft YaHei, sans-serif">ric_3、electric_4、ele</text>
-<text x="1380.000" y="656.000" font-size="17" fill="#263c34" font-family="Microsoft YaHei, sans-serif">ctric_5；不成立</text>
+<text x="1380.000" y="466.000" font-size="17" fill="#263c34" font-family="Microsoft YaHei, sans-serif">6. 阳台燃气（共同＋候选局部＋本燃料）</text>
+<text x="1380.000" y="495.000" font-size="17" fill="#263c34" font-family="Microsoft YaHei, sans-serif">：待核，待核01、02、05、08、09</text>
+<text x="1380.000" y="524.000" font-size="17" fill="#263c34" font-family="Microsoft YaHei, sans-serif">、10、11、13、14、15、stru</text>
+<text x="1380.000" y="553.000" font-size="17" fill="#263c34" font-family="Microsoft YaHei, sans-serif">cture、drain、waterpro</text>
+<text x="1380.000" y="582.000" font-size="17" fill="#263c34" font-family="Microsoft YaHei, sans-serif">of、hardware、laundry、</text>
+<text x="1380.000" y="611.000" font-size="17" fill="#263c34" font-family="Microsoft YaHei, sans-serif">cabinet_access、gas_1</text>
+<text x="1380.000" y="640.000" font-size="17" fill="#263c34" font-family="Microsoft YaHei, sans-serif">、gas_2、gas_3、gas_4、g</text>
+<text x="1380.000" y="669.000" font-size="17" fill="#263c34" font-family="Microsoft YaHei, sans-serif">as_5；不成立；范围：common +</text>
+<text x="1380.000" y="698.000" font-size="17" fill="#263c34" font-family="Microsoft YaHei, sans-serif"> candidate-local + t</text>
+<text x="1380.000" y="727.000" font-size="17" fill="#263c34" font-family="Microsoft YaHei, sans-serif">his fuel; other fuel</text>
+<text x="1380.000" y="756.000" font-size="17" fill="#263c34" font-family="Microsoft YaHei, sans-serif"> is evaluated separa</text>
+<text x="1380.000" y="785.000" font-size="17" fill="#263c34" font-family="Microsoft YaHei, sans-serif">tely</text>
+<text x="1380.000" y="830.000" font-size="17" fill="#263c34" font-family="Microsoft YaHei, sans-serif">7. 阳台电灶（共同＋候选局部＋本燃料）</text>
+<text x="1380.000" y="859.000" font-size="17" fill="#263c34" font-family="Microsoft YaHei, sans-serif">：待核，待核01、02、05、08、09</text>
+<text x="1380.000" y="888.000" font-size="17" fill="#263c34" font-family="Microsoft YaHei, sans-serif">、10、11、13、14、15、stru</text>
+<text x="1380.000" y="917.000" font-size="17" fill="#263c34" font-family="Microsoft YaHei, sans-serif">cture、drain、waterpro</text>
+<text x="1380.000" y="946.000" font-size="17" fill="#263c34" font-family="Microsoft YaHei, sans-serif">of、hardware、laundry、</text>
+<text x="1380.000" y="975.000" font-size="17" fill="#263c34" font-family="Microsoft YaHei, sans-serif">cabinet_access、elect</text>
+<text x="1380.000" y="1004.000" font-size="17" fill="#263c34" font-family="Microsoft YaHei, sans-serif">ric_1、electric_2、ele</text>
+<text x="1380.000" y="1033.000" font-size="17" fill="#263c34" font-family="Microsoft YaHei, sans-serif">ctric_3、electric_4、e</text>
+<text x="1380.000" y="1062.000" font-size="17" fill="#263c34" font-family="Microsoft YaHei, sans-serif">lectric_5；不成立；范围：com</text>
+<text x="1380.000" y="1091.000" font-size="17" fill="#263c34" font-family="Microsoft YaHei, sans-serif">mon + candidate-loca</text>
+<text x="1380.000" y="1120.000" font-size="17" fill="#263c34" font-family="Microsoft YaHei, sans-serif">l + this fuel; other</text>
+<text x="1380.000" y="1149.000" font-size="17" fill="#263c34" font-family="Microsoft YaHei, sans-serif"> fuel is evaluated s</text>
+<text x="1380.000" y="1178.000" font-size="17" fill="#263c34" font-family="Microsoft YaHei, sans-serif">eparately</text>
 <defs><clipPath id="planClip"><rect x="50" y="145" width="1280" height="970"/></clipPath></defs><g clip-path="url(#planClip)">
 <rect x="55.0000" y="509.3213" width="1260.0000" height="241.3575" fill="#edf0e7" stroke="none" stroke-width="1" />
 <rect x="848.9668" y="716.8929" width="12.6697" height="33.7858" fill="#33463e" stroke="none" stroke-width="1" />

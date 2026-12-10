@@ -1,10 +1,10 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="1250" viewBox="0 0 1800 1250" data-revision="R2" data-layout-sha256="975d21e1f516787e2fe811cd9b71eaa2711e2d1aa6bd7f114c9cd83fb0e13cf7" data-candidate-id="single_bath_utility">
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="1250" viewBox="0 0 1800 1250" data-revision="R2" data-layout-sha256="b77684bfe77f06ba00d49bc48229ccb6c6cf49fae42fe9ae328b68c129256ef4" data-candidate-id="single_bath_utility">
 <rect x="0.0000" y="0.0000" width="1800.0000" height="1250.0000" fill="#fcfbf6" stroke="none" stroke-width="1" />
 <text x="45.000" y="48.000" font-size="22" fill="#576858" font-family="Microsoft YaHei, sans-serif">157FURNISH  /  R2</text>
 <text x="45.000" y="100.000" font-size="34" fill="#263c34" font-family="Microsoft YaHei, sans-serif">单卫候选 / 洗烘开启与装卸</text>
 <polyline points="45.000,119.000 1755.000,119.000" fill="none" stroke="#456653" stroke-width="2"/>
 <text x="45.000" y="1208.000" font-size="18" fill="#263c34" font-family="Microsoft YaHei, sans-serif">毫米 · X东 Y北 · 概念深化，非施工/下单图 · 仅二维图，无三维渲染</text>
-<text x="45.000" y="1232.000" font-size="14" fill="#263c34" font-family="Microsoft YaHei, sans-serif">布局 SHA256 975d21e1f516787e2fe811cd9b71eaa2711e2d1aa6bd7f114c9cd83fb0e13cf7</text>
+<text x="45.000" y="1232.000" font-size="14" fill="#263c34" font-family="Microsoft YaHei, sans-serif">布局 SHA256 b77684bfe77f06ba00d49bc48229ccb6c6cf49fae42fe9ae328b68c129256ef4</text>
 <text x="1380.000" y="172.000" font-size="22" fill="#263c34" font-family="Microsoft YaHei, sans-serif">读图与条件</text>
 <text x="1380.000" y="212.000" font-size="17" fill="#263c34" font-family="Microsoft YaHei, sans-serif">1. 红框：开启件概念服务空间。</text>
 <text x="1380.000" y="257.000" font-size="17" fill="#263c34" font-family="Microsoft YaHei, sans-serif">2. 绿框：操作者包络。</text>
@@ -67,4 +67,8 @@
 <text x="80.000" y="1145.000" font-size="14" fill="#263c34" font-family="Microsoft YaHei, sans-serif">1000 mm</text>
 <rect x="126.5619" y="636.3895" width="184.0162" height="153.3469" fill="none" stroke="#ca5944" stroke-width="3" />
 <rect x="126.5619" y="470.2637" width="184.0162" height="166.1258" fill="none" stroke="#36765a" stroke-width="3" />
+<polygon points="323.357,843.152 323.357,720.986 318.757,720.986 318.757,843.152" fill="#f0d9a8" stroke="#94774e"/>
+<polygon points="458.813,843.152 458.813,733.765 454.213,733.765 454.213,843.152" fill="#f0d9a8" stroke="#94774e"/>
+<polygon points="323.357,907.047 323.357,787.436 318.757,787.436 318.757,907.047" fill="#f0d9a8" stroke="#94774e"/>
+<polygon points="448.590,907.047 448.590,787.436 443.990,787.436 443.990,907.047" fill="#f0d9a8" stroke="#94774e"/>
 </svg>

@@ -159,8 +159,34 @@ def workflow_rows(workflows):
  rows=[]
  for w in workflows or []:
   failed=[s for s in w.get('steps',[]) if not s.get('passed')]
-  rows.append([w.get('label',''),w.get('door',''),w.get('room',''),w.get('width_mm'),w.get('role',''),w.get('passed'),w.get('status',''),'；'.join(s.get('step','')+'：'+str(s.get('reason',s.get('hits',''))) for s in failed),str(w.get('hold_positions_considered','')),'；'.join(w.get('time_shared',[])),w.get('method','')])
+  targets=[]
+  for s in w.get('steps',[]):
+   if 'target_box' in s:targets.append(str(s['target_box']))
+  rows.append([w.get('label',''),w.get('door',''),w.get('room',''),w.get('width_mm'),w.get('role',''),w.get('passed'),w.get('status',''),'；'.join(s.get('step','')+'：'+str(s.get('reason',s.get('hits',''))) for s in failed),str(w.get('hold_positions_considered','')),'；'.join(w.get('time_shared',[])),w.get('method',''),'；'.join(targets)])
  return rows
+
+def basket_rows(flows):
+ rows=[]
+ for f in flows or []:
+  failures=[]
+  for attempt in f.get('failed_placement_attempts',[]):
+   reason=attempt.get('failure') or attempt.get('reason') or '未记录'
+   if reason not in failures:failures.append(reason)
+  rows.append([f.get('label',''),f.get('width_mm'),f.get('orientation'),f.get('passed'),f.get('status',''),str(f.get('basket_box',[])),'；'.join(failures),f.get('hold_positions_considered',''),f.get('source',''),f.get('dimension_status',''),f.get('method','')])
+ return rows
+
+def v3_research_rows(review):
+ value=review.get('v3_research') or {}
+ baseline=value.get('baseline') or {}
+ best=value.get('best') or {}
+ def static(source):
+  if not source:return ['','','','']
+  return [source.get('mandatory_500_static_passed'),source.get('passed_620_count'),source.get('min_margin_620_mm'),source.get('move_abs_mm')]
+ def score(source):
+  if not source:return ['','','','','']
+  s=source.get('score',{})
+  return [s.get('mandatory_500_passed'),s.get('basket_passed_count'),s.get('basket_620_passed'),s.get('passed_620_count'),s.get('conservative_margin_mm')]
+ return [[value.get('status',''),value.get('improved'),value.get('accepted'),value.get('candidate_id',''),value.get('evaluated',''),value.get('legal_geometry_trials',''),value.get('pruned',''),value.get('cache_hits','')],score(baseline)+[baseline.get('static',{}).get('move_abs_mm','')],score(best)+[best.get('static',{}).get('move_abs_mm',''),best.get('mode','')]]
 
 def candidate_dimension_rows():
  """Every resolved candidate dimension keeps its source/status, including inherited objects."""
@@ -196,6 +222,21 @@ def candidate_dimension_rows():
    for b in room['boxes']:
     value='X'+str(b[0])+' Y'+str(b[1])+' '+str(b[2])+'×'+str(b[3])
     rows.append([candidate,'空间',n+' '+room.get('label',''),value,room.get('source',c.get('source',default_source)),room.get('status',c.get('status',default_status))])
+  if 'basket' in c.get('study',{}):
+   b=c['study']['basket'];rows.append([candidate,'概念篮','study.basket','尺寸 '+'×'.join(map(str,b['size_mm']))+'，高'+str(b['height_mm'])+'，放提间隙'+str(b['handling_gap_mm'])+'，最大中心偏移'+str(b['max_center_offset_mm']),b.get('source','篮子来源未记录'),b.get('status','篮子状态未记录')])
+  motion=D.get('model_setup',{}).get('cabinet_motion',{})
+  if motion:
+   # Explicit shared cabinet motion parameters keep generated geometry auditable.
+   rows.append([candidate,'柜门运动','model_setup.cabinet_motion','板厚'+str(motion.get('thickness_mm'))+'，间隙'+str(motion.get('gap_mm'))+'，底部偏移'+str(motion.get('bottom_offset_mm'))+'，顶部偏移'+str(motion.get('top_offset_mm'))+'，轨道间距'+str(motion.get('track_spacing_mm'))+'，滑动间隙'+str(motion.get('sliding_gap_mm'))+'，人员平面高度'+str(motion.get('body_height_mm'))+'，取物中心最大距离'+str(motion.get('max_access_center_distance_mm')),motion.get('source','柜门运动参数来源未记录'),motion.get('status','柜门运动参数状态未记录')])
+  if c.get('study'):
+   # Per-module access targets come from the checked workflow report, not a
+   # second geometry implementation.
+   report=json.loads((ROOT/('reports/usage_'+candidate+'.json')).read_text(encoding='utf-8'))
+   for flow in report.get('study_review',{}).get('workflow',{}).get('workflows',[]):
+    if flow.get('room')!='utility':continue
+    for step in flow.get('steps',[]):
+     if 'target_box' not in step:continue
+     b=step['target_box'];rows.append([candidate,'柜模块目标',step['step'],'X'+str(b[0])+' Y'+str(b[1])+' '+str(b[2])+'×'+str(b[3]),step.get('source','柜模块目标来源未记录'),step.get('dimension_status','柜模块目标状态未记录')])
  return rows
 
 def single_bath_drawings(Sheet,table):
@@ -220,16 +261,27 @@ def single_bath_drawings(Sheet,table):
   q=Sheet('单卫候选 / 内开门与洗漱坐便',['湿区门名义'+str(wet['width'])+'，扣框概念'+str(wet['width']-60)+'；'+wet.get('source','来源未记录')+'；'+wet.get('status','状态未记录'),'家政门名义'+str(utility['width'])+'；'+utility.get('source','来源未记录')+'；'+utility.get('status','状态未记录'),'橙框：使用区；蓝线为可达500单人路线，失败仍见表格。','门扇与坐便使用区共享，关门后使用。','淋浴侧入口尺寸见图表；实际净宽待核。','完整冲突与失败见候选核验。'],candidate_id=candidate);q.plan(data=data,crop=study['crop'],ops=True,opened=True,route=[r for r in result['routes'] if r['width_mm']==500 and r['state']=='normal4' and r['name'] in c['changes']['routes'] and r['reachable']]);q.save('06-single-doors.svg' if candidate=='single_bath_utility' else '06-'+candidate+'-doors.svg')
   q=Sheet('单卫候选 / 洗烘开启与装卸',['红框：开启件概念服务空间。','绿框：操作者包络。','叠放锚固、排风噪声和检修待核。','设备门轨迹须替换为厂家数据。','柜门及携篮冲突分别记录。'],candidate_id=candidate);q.plan(data=data,crop=study['crop'],opened=True)
   for part,b in laundry.items():q.rect(q.rb(b),'none','#ca5944' if part=='moving' else '#36765a',3)
+  from cabinet_geometry import cabinet_leaves,leaf_polygon
+  for n,v in data['furniture'].items():
+   if v.get('room')!='utility' or v.get('kind')!='cabinet':continue
+   for leaf in cabinet_leaves(v):q.polygon([q.pt(*p) for p in leaf_polygon(leaf,1)],'#f0d9a8','#94774e')
   q.save('06-single-laundry.svg' if candidate=='single_bath_utility' else '06-'+candidate+'-laundry.svg')
   fuel_notes=[]
   for fuel,v in D['fuel_variants'].items():
-   summary=site_gate_summary(v['site_gates']);fuel_notes.append(v['label']+'：'+summary['status']+'，待核'+'、'.join(summary['pending'])+'；不成立'+'、'.join(summary['blocked_by']))
+   composed=review['balcony_recheck'][fuel];summary=composed['site_gates']
+   fuel_notes.append(v['label']+'（共同＋候选局部＋本燃料）：'+summary['status']+'，待核'+'、'.join(summary['pending'])+'；不成立'+'、'.join(summary['blocked_by'])+'；范围：'+composed.get('scope','燃料条件'))
   q=Sheet('单卫候选 / 洗烘迁出后的阳台',['西端已撤洗烘，原设备接口不沿用。','晾晒保留独立状态；东端烹饪仍附条件。','燃气迁移许可／电灶配电分别核实。','两案都须合法排烟；不默认外墙直排。','重新计算烹饪及携篮路线，保留失败。']+fuel_notes,candidate_id=candidate);q.plan(data=data,crop=D['balcony']['net_box'],opened=True);q.save('06-single-balcony.svg' if candidate=='single_bath_utility' else '06-'+candidate+'-balcony.svg')
   table('单卫候选路线.csv' if candidate=='single_bath_utility' else '单卫候选路线_'+candidate+'.csv',['路线','状态','适用','角色','宽mm','可达','失败类型','站位可行','路径余量mm','目标余量mm','余量方法','原因','目标附近障碍'],[[r['name'],r['state'],r['state'] in r.get('applicable_states',[r['state']]),role_name(r.get('role','occupant')),r['width_mm'],r['reachable'],r.get('failure_kind') or '',r.get('standing_feasible'),r.get('margins',{}).get('path_clearance_mm'),r.get('margins',{}).get('target_reserve_mm'),r.get('margins',{}).get('reserve_method',''),r['status'],'、'.join(r.get('near_target_obstacles',[]))] for r in result['routes']])
   table('单卫候选宽度汇总.csv' if candidate=='single_bath_utility' else '单卫候选宽度汇总_'+candidate+'.csv',['宽度','适用记录全通过','适用记录数','失败记录','保留记录数'],route_summary_rows(result.get('route_summaries')))
   table('单卫本人取得路线.csv' if candidate=='single_bath_utility' else '单卫本人取得路线_'+candidate+'.csv',['路线','状态','宽mm','可达','失败类型','站位可行','路径余量mm','目标余量mm','说明'],operator_route_rows(result.get('operator_access_routes')))
   workflow=(review.get('workflow') or review.get('workflow_review') or {})
-  table('单卫操作流程.csv' if candidate=='single_bath_utility' else '单卫操作流程_'+candidate+'.csv',['流程','门','空间','宽mm','角色','通过','结论','失败步骤','考虑让位站位数','错时','方法'],workflow_rows(workflow.get('workflows') if isinstance(workflow,dict) else workflow))
+  table('单卫操作流程.csv' if candidate=='single_bath_utility' else '单卫操作流程_'+candidate+'.csv',['流程','门','空间','宽mm','角色','通过','结论','失败步骤','考虑让位站位数','错时','方法','模块目标区'],workflow_rows(workflow.get('workflows') if isinstance(workflow,dict) else workflow))
+  table('单卫放篮流程.csv' if candidate=='single_bath_utility' else '单卫放篮流程_'+candidate+'.csv',['流程','宽mm','轴向','通过','结论','篮位','失败类型','考虑放篮位数','来源','尺寸状态','方法'],basket_rows(review.get('basket_workflows')))
+  v3=review.get('v3_research') or {}
+  if v3:
+   table('单卫v3研究.csv' if candidate=='single_bath_utility' else '单卫v3研究_'+candidate+'.csv',['结论','改善','采用','结果候选','评估对象','合法试点','剪枝','缓存','基准500流程','基准放篮档数','基准620放篮','基准620路线','基准保守余量','基准移动量','最佳500流程','最佳放篮档数','最佳620放篮','最佳620路线','最佳保守余量','最佳移动量','柜门模式'],[[*(v3_research_rows(review)[0]),*(v3_research_rows(review)[1]),*(v3_research_rows(review)[2])]])
+  gates=candidate_site_summary(c)
+  table('单卫现场条件.csv' if candidate=='single_bath_utility' else '单卫现场条件_'+candidate+'.csv',['编号','范围','条件','状态','证据','来源','适用范围','替代','保留部分'],[[g['id'],g.get('scope',''),g.get('requirement',g.get('required','')),g.get('evaluated_status',g.get('status','待核')),str(g.get('evidence',[])),g.get('source','未记录来源'),g.get('scope_reason',''),str(g.get('superseded_by',[])),g.get('retained_portion','')] for g in gates['items']])
   table('单卫淋浴内部路线.csv' if candidate=='single_bath_utility' else '单卫淋浴内部路线_'+candidate+'.csv',['宽mm','可达','说明','检查范围','起点','目标区','来源','尺寸状态'],[[v['width_mm'],v['reachable'],v['status'],v['scope'],str(v['start']),str(v['target_box']),v['source'],v['dimension_status']] for v in review['shower_interior_routes']])
 def main():
  try:

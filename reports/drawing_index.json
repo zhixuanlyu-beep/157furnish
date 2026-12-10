@@ -60,6 +60,10 @@
     "候选 / 单卫v2候选：湿区入口西移20毫米"
   ],
   [
+    "06-candidate-single_bath_utility_v3.svg",
+    "候选 / 单卫与家政v3：墙门及柜门完整流程改善候选"
+  ],
+  [
     "07-alterations.svg",
     "07 拟拆改 / 厨房西隔墙与南入口墙"
   ],
@@ -253,6 +257,26 @@
   ],
   [
     "06-single_bath_utility_v2-balcony.svg",
+    "单卫候选 / 洗烘迁出后的阳台"
+  ],
+  [
+    "06-single_bath_utility_v3-demolition.svg",
+    "单卫候选 / 整体拆改研究"
+  ],
+  [
+    "06-single_bath_utility_v3-zones.svg",
+    "单卫候选 / 新分区与尺寸"
+  ],
+  [
+    "06-single_bath_utility_v3-doors.svg",
+    "单卫候选 / 内开门与洗漱坐便"
+  ],
+  [
+    "06-single_bath_utility_v3-laundry.svg",
+    "单卫候选 / 洗烘开启与装卸"
+  ],
+  [
+    "06-single_bath_utility_v3-balcony.svg",
     "单卫候选 / 洗烘迁出后的阳台"
   ]
 ]

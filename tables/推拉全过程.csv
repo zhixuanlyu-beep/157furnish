@@ -1,6 +1,6 @@
 ﻿revision,layout_sha256,门,实体命中,越界样本,停放框
-R2,975d21e1f516787e2fe811cd9b71eaa2711e2d1aa6bd7f114c9cd83fb0e13cf7,bathB_entry,{},[],"[4152, 1401.0, 35, 790]"
-R2,975d21e1f516787e2fe811cd9b71eaa2711e2d1aa6bd7f114c9cd83fb0e13cf7,bathA_entry,{},[],"[7197.0, 3450, 790, 35]"
-R2,975d21e1f516787e2fe811cd9b71eaa2711e2d1aa6bd7f114c9cd83fb0e13cf7,store_entry,{},[],"[8890, 1851.0, 35, 640]"
-R2,975d21e1f516787e2fe811cd9b71eaa2711e2d1aa6bd7f114c9cd83fb0e13cf7,living_balcony,{},[],"[10690.0, 8556, 1120, 35]"
-R2,975d21e1f516787e2fe811cd9b71eaa2711e2d1aa6bd7f114c9cd83fb0e13cf7,kitchen_balcony,{},[],"[12740.0, 8556, 840, 35]"
+R2,b77684bfe77f06ba00d49bc48229ccb6c6cf49fae42fe9ae328b68c129256ef4,bathB_entry,{},[],"[4152, 1401.0, 35, 790]"
+R2,b77684bfe77f06ba00d49bc48229ccb6c6cf49fae42fe9ae328b68c129256ef4,bathA_entry,{},[],"[7197.0, 3450, 790, 35]"
+R2,b77684bfe77f06ba00d49bc48229ccb6c6cf49fae42fe9ae328b68c129256ef4,store_entry,{},[],"[8890, 1851.0, 35, 640]"
+R2,b77684bfe77f06ba00d49bc48229ccb6c6cf49fae42fe9ae328b68c129256ef4,living_balcony,{},[],"[10690.0, 8556, 1120, 35]"
+R2,b77684bfe77f06ba00d49bc48229ccb6c6cf49fae42fe9ae328b68c129256ef4,kitchen_balcony,{},[],"[12740.0, 8556, 840, 35]"

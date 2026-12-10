@@ -1,5 +1,6 @@
 """Shared mm geometry and source binding. No external project dependencies."""
 import json,hashlib,math,itertools,copy,os,sys,platform,importlib.metadata,re
+from functools import lru_cache
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
 D=json.loads((ROOT/'data/layout.json').read_text(encoding='utf-8'))
@@ -8,7 +9,7 @@ REV=D['revision']
 FUEL=os.environ.get('FURNISH_FUEL','gas')
 MODEL_STEM='157furnish_'+REV+'_'+FUEL
 def model_dependencies():
- return {n:hashfile(ROOT/'scripts'/n) for n in ['build_model.py','verify_model.py','common.py']}
+ return {n:hashfile(ROOT/'scripts'/n) for n in ['build_model.py','verify_model.py','common.py','cabinet_geometry.py']}
 
 class StaleArtifactError(RuntimeError):
  """A saved result cannot be used with the current source inputs."""
@@ -18,13 +19,61 @@ def source_fingerprints():
  paths+=sorted((ROOT/'scripts').glob('*.py'))
  return {p.relative_to(ROOT).as_posix():hashfile(p) for p in paths}
 
-def runtime_environment():
- packages={}
+@lru_cache(maxsize=1)
+def package_versions():
+ out={}
  for package in ['Pillow','numpy']:
-  try:packages[package]=importlib.metadata.version(package)
-  except importlib.metadata.PackageNotFoundError:packages[package]='not installed in this interpreter'
- env={'python':platform.python_version(),'implementation':platform.python_implementation(),'platform':platform.platform(),'packages':packages,'optimized':sys.flags.optimize}
- if 'bpy' in sys.modules:env['blender']=sys.modules['bpy'].app.version_string
+  try:out[package]=importlib.metadata.version(package)
+  except importlib.metadata.PackageNotFoundError:out[package]='not installed in this interpreter'
+ return out
+
+def font_fingerprint():
+ """Bind the system Chinese font file used by two-dimensional outputs."""
+ folders=[]
+ for var in ['WINDIR','SYSTEMROOT']:
+  value=os.environ.get(var)
+  if value:folders.append(Path(value)/'Fonts')
+ folders.append(Path('C:/Windows/Fonts'))
+ for folder in folders:
+  p=folder/'msyh.ttc'
+  if p.exists():
+   try:return {'name':'msyh.ttc','path':str(p),'sha256':cached_file_hash(p)}
+   except OSError:return {'name':'msyh.ttc','path':str(p),'error':'unreadable'}
+ return {'name':'msyh.ttc','error':'not found'}
+
+@lru_cache(maxsize=128)
+def _cached_file_hash(path,mtime_ns,size):return hashfile(path)
+def cached_file_hash(p):
+ p=Path(p);st=p.stat()
+ return _cached_file_hash(str(p),st.st_mtime_ns,st.st_size)
+
+def host_runtime_environment():
+ return {'stage':'host','python':platform.python_version(),'implementation':platform.python_implementation(),'platform':platform.platform(),'packages':dict(package_versions()),'font':dict(font_fingerprint())}
+
+def blender_runtime_environment():
+ if 'bpy' not in sys.modules:raise RuntimeError('Blender环境指纹只能在Blender内生成')
+ import bpy
+ binary=Path(bpy.app.binary_path)
+ return {'stage':'blender','python':platform.python_version(),'implementation':platform.python_implementation(),'platform':platform.platform(),'blender':bpy.app.version_string,'blender_binary':str(binary),'blender_binary_sha256':cached_file_hash(binary)}
+
+def runtime_environment(stage='auto'):
+ if stage=='auto':stage='blender' if 'bpy' in sys.modules else 'host'
+ return blender_runtime_environment() if stage=='blender' else host_runtime_environment()
+
+def environment_digest(env):
+ return hashlib.sha256(json.dumps(env,ensure_ascii=False,sort_keys=True,separators=(',',':')).encode('utf-8')).hexdigest()
+
+def blender_environment():
+ """Saved current Blender tool environment; model-stage reports compare against it."""
+ p=ROOT/'reports/blender_environment.json'
+ if not p.exists():raise StaleArtifactError('缺少当前Blender环境指纹')
+ try:v=json.loads(p.read_text(encoding='utf-8'))
+ except (OSError,json.JSONDecodeError):raise StaleArtifactError('Blender环境指纹缺失或损坏')
+ if v.get('layout_sha256')!=SHA or v.get('source_fingerprints')!=source_fingerprints():raise StaleArtifactError('Blender环境指纹已过期')
+ env=v.get('environment')
+ if not isinstance(env,dict) or env.get('stage')!='blender' or v.get('environment_sha256')!=environment_digest(env):raise StaleArtifactError('Blender环境指纹缺失或损坏')
+ binary=env.get('blender_binary')
+ if not isinstance(binary,str) or env.get('blender_binary_sha256')!=cached_file_hash(binary):raise StaleArtifactError('Blender程序已变化，拒绝过期模型证据')
  return env
 
 def stable_artifact_hashes(root=ROOT):
@@ -43,11 +92,37 @@ def stable_artifact_hashes(root=ROOT):
   else:out[p.relative_to(root).as_posix()]=hashfile(p)
  return out
 
+def manifest_digest(hashes):
+ return hashlib.sha256(json.dumps(hashes,ensure_ascii=False,sort_keys=True,separators=(',',':')).encode('utf-8')).hexdigest()
+
+def comparison_manifest_sha256(root=ROOT):
+ return manifest_digest(stable_artifact_hashes(root))
+
+def fuel_projection_snapshot_hashes(root=ROOT):
+ return {fuel:hashfile(root/('model/projection_snapshot_'+fuel+'.json')) for fuel in sorted(D['fuel_variants'])}
+
+def evidence_binding_errors(evidence,root=ROOT):
+ """Repeat and clean evidence must bind stage, manifest, both fuel snapshots and the tool environment."""
+ errors=[]
+ if evidence.get('build_stage') not in ('repeat','clean'):errors.append('缺少或无效的构建阶段绑定')
+ if sorted(evidence.get('compared_fuels') or [])!=sorted(D['fuel_variants']):errors.append('燃料比较范围绑定不一致')
+ if evidence.get('stable_reports_compared') is not True:errors.append('未绑定稳定报告比较')
+ if evidence.get('comparison_manifest_sha256')!=comparison_manifest_sha256(root):errors.append('比较清单摘要与当前产物不一致')
+ snapshots=evidence.get('fuel_projection_snapshots') or {}
+ for fuel in sorted(D['fuel_variants']):
+  if snapshots.get(fuel)!=hashfile(root/('model/projection_snapshot_'+fuel+'.json')):errors.append('燃料投影快照绑定不一致 '+fuel)
+ if evidence.get('blender_environment_sha256')!=environment_digest(blender_environment()):errors.append('Blender环境绑定不一致')
+ return sorted(set(errors))
+
 def assert_report_current(report):
  if report.get('layout_sha256')!=SHA:raise StaleArtifactError('拒绝过期报告：布局已变更')
  if report.get('source_fingerprints')!=source_fingerprints():raise StaleArtifactError('拒绝过期报告：生成、核验脚本或依赖已变更')
- expected=hashlib.sha256(json.dumps(report.get('environment'),sort_keys=True).encode('utf-8')).hexdigest()
- if not report.get('environment') or report.get('environment_sha256')!=expected:raise StaleArtifactError('拒绝缺失或损坏的运行环境指纹')
+ env=report.get('environment')
+ if not env or report.get('environment_sha256')!=environment_digest(env):raise StaleArtifactError('拒绝缺失或损坏的运行环境指纹')
+ stage=env.get('stage')
+ expected=host_runtime_environment() if stage=='host' else blender_environment() if stage=='blender' else None
+ if expected is None:raise StaleArtifactError('拒绝缺少有效阶段标识的运行环境指纹')
+ if env!=expected:raise StaleArtifactError('拒绝过期报告：'+('宿主' if stage=='host' else 'Blender')+'运行环境已变更')
 
 def assert_projection_current(snapshot):
  if snapshot.get('layout_sha256')!=SHA:raise StaleArtifactError('拒绝过期模型投影：布局已变更')
@@ -85,7 +160,7 @@ def candidate_data(c,data=D,validate=True):
 def dump(path,obj): (ROOT/path).write_text(json.dumps(obj,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
 def bound(obj):
  env=runtime_environment()
- return {'revision':REV,'layout_sha256':SHA,'source_fingerprints':source_fingerprints(),'environment':env,'environment_sha256':hashlib.sha256(json.dumps(env,sort_keys=True).encode('utf-8')).hexdigest(),**obj}
+ return {'revision':REV,'layout_sha256':SHA,'source_fingerprints':source_fingerprints(),'environment':env,'environment_sha256':environment_digest(env),**obj}
 def hashfile(p):return hashlib.sha256(Path(p).read_bytes()).hexdigest()
 
 def rectangle_in_union(box,boxes,eps=1e-7):
@@ -120,6 +195,96 @@ def site_gate_summary(gates):
  failed=[g['id'] for g in required if g['evaluated_status']=='不成立'];pending=[g['id'] for g in required if g['evaluated_status']=='待核']
  return {'passed':bool(required) and not failed and not pending,'status':'受阻' if failed else '待核' if pending or not required else '已确认','blocked_by':failed,'pending':pending,'items':evaluated}
 
+def _gate_scope(gate,default_scope):
+ scope=gate.get('scope',default_scope)
+ return scope if scope in ('common','candidate-local','fuel') else default_scope
+
+def _scoped_gate(gate,scope,reason):
+ out=copy.deepcopy(gate);out['scope']=scope
+ if reason:out['scope_reason']=reason
+ return out
+
+def candidate_site_summary(c,data=None,fuel=None):
+ """Compose existing common/local/fuel gates without changing their semantics.
+
+ Every scope is evaluated by the unchanged site_gate_summary. Local study gates
+ and fuel gates are并列条件: gas and electric are judged separately and are
+ never required together. The legacy top-level fields keep exactly the meaning
+ they had for the combined gate list, so old callers and reports stay valid.
+ """
+ if data is None:data=D
+ local=c.get('study',{}).get('site_gates',[])
+ composition=c.get('study',{}).get('site_composition',{})
+ # The candidate mapping is authoritative when present. Replaced originals are
+ # excluded from active counting and retained as visible superseded records;
+ # retained shared portions (for example 09 main sink) are explicit.
+ common_ids=set(composition.get('common_site_ids') or [g['id'] for g in data.get('site_conditions',[]) if g.get('scope','common')=='common'])
+ retained_replaced=set(composition.get('retained_replaced_common_ids',[]))
+ replacements=composition.get('replacements',{})
+ replaced_originals=set(replacements)
+ common=[]
+ excluded_items=[]
+ for g in data.get('site_conditions',[]):
+  applicability=g.get('applicability','all')
+  applies=c['id'] in applicability if isinstance(applicability,list) else applicability in ('all',c['id'])
+  # Legacy item 16 is the study candidate's aggregate; only study candidates
+  # carry its replacement mapping, so it is candidate-local for everyone else.
+  if g['id']=='16' and not c.get('study'):applies=False
+  # 09's main-sink portion is retained for every candidate; only its island
+  # addition is candidate-scoped, so the shared record remains active here.
+  if g['id']=='09' and g['id'] in common_ids:applies=True
+  # Fuel summary records 03/04 are topic-level stand-ins. When a fuel is
+  # selected, its detailed variant gates replace the stand-in; the other fuel
+  # stand-in is out of scope entirely.
+  fuel_stand_in=g.get('scope')=='fuel'
+  selected_variant=data.get('fuel_variants',{}).get(fuel,{}) if fuel else {}
+  if fuel_stand_in and fuel:
+   if g.get('applicable_fuel')!=fuel:
+    excluded_items.append({**g,'reason':'燃料范围条件；仅 '+str(g.get('applicable_fuel'))+' 适用，两个燃料分别判断'});continue
+   detailed=selected_variant.get('site_gates',[])
+   excluded_items.append({**g,'required_gate':False,'superseded_by':[x['id'] for x in detailed],'combined_counting':'由所选燃料详细条件替代；主题记录保留可见，不重复计入'});continue
+  if fuel_stand_in and fuel is None:
+   excluded_items.append({**g,'reason':'燃料未选择；燃气和电灶分别判断，不要求同时成立'});continue
+  if g['id'] in common_ids and g['id'] not in replaced_originals:
+   if applies:
+    active=g
+    if g['id']=='09':
+     retained=g.get('retained_portion','主槽留原厨房东侧的共同条件保留')
+     addition=(g.get('additional_candidate_requirement') or {}).get(c['id'])
+     requirement=retained+'；'+addition if addition else retained
+     active={**g,'requirement':requirement,'original_required':g.get('required',''),'original_topic':g.get('topic','')}
+    common.append(active)
+   else:excluded_items.append({**g,'reason':'范围不适用：'+str(applicability)})
+  elif g['id'] in replaced_originals:
+   targets=replacements.get(g['id'],[]);targets=[targets] if isinstance(targets,str) else targets
+   record={**g,'required_gate':False,'superseded_by':targets,'combined_counting':'由候选局部条件替代；共同记录保留可见，不重复计入'}
+   if g['id'] in retained_replaced:record['retained_portion']=g.get('retained_portion','共同条件中的适用部分保留')
+   if g['id']=='09':record['retained_portion']=g.get('retained_portion','主槽留原厨房东侧的共同条件保留')
+   excluded_items.append(record)
+  elif applies:
+   common.append(g)
+  else:excluded_items.append({**g,'reason':'范围不适用：'+str(applicability)})
+ scopes=[]
+ if common:scopes.append(('common',common,'共同必要条件；适用R2及全部研究候选'))
+ if local:scopes.append(('candidate-local',local,'候选局部条件；仅适用于 '+c['id']))
+ fuel_gates=[]
+ if fuel:
+  variant=data.get('fuel_variants',{}).get(fuel)
+  if variant is None:raise ValueError('未知燃料变体 '+fuel)
+  fuel_gates=variant.get('site_gates',[])
+  if fuel_gates:scopes.append(('fuel',fuel_gates,'燃料条件；仅适用于 '+fuel+'，不要求另一燃料同时成立'))
+ evaluated=[];scope_summaries={}
+ for scope,gates,reason in scopes:
+  summary=site_gate_summary(gates)
+  for gate in summary['items']:evaluated.append(_scoped_gate(gate,scope,reason))
+  scope_summaries[scope]={'status':summary['status'],'passed':summary['passed'],'blocked_by':summary['blocked_by'],'pending':summary['pending'],'item_count':len(summary['items']),'applicability':reason}
+ combined=site_gate_summary(evaluated)
+ combined['scope_summaries']=scope_summaries
+ combined['excluded_items']=excluded_items
+ combined['applicability']='common=全部候选；candidate-local=当前候选；fuel=当前燃料，两个燃料分别判断'
+ combined['composition_method']='保留原site_gate_summary逐项判定；按scope分别汇总，不合并重复条目，不要求燃气与电灶同时成立'
+ return combined
+
 def validate_data(data,base=None,candidate=None):
  """One finite/positive/reference/boundary validator shared by every scheme."""
  errors=[]
@@ -132,6 +297,15 @@ def validate_data(data,base=None,candidate=None):
    for i,v in enumerate(value):finite_tree(v,path+'['+str(i)+']')
  finite_tree(data,'layout')
  if data.get('units')!='mm':fail('唯一布局坐标单位必须为毫米')
+ motion=data.get('model_setup',{}).get('cabinet_motion',{})
+ if not motion.get('source') or not motion.get('status'):fail('柜门运动参数缺少来源或状态')
+ for key in ('thickness_mm','gap_mm','bottom_offset_mm','top_offset_mm','track_spacing_mm','sliding_gap_mm','body_height_mm','max_access_center_distance_mm'):
+  value=motion.get(key)
+  if not isinstance(value,(float,int)) or isinstance(value,bool) or value<=0:fail('柜门运动参数须为明确正数 '+key)
+ for name,item in data.get('furniture',{}).items():
+  if item.get('kind')!='cabinet':continue
+  mode=item.get('door_motion',{}).get('mode')
+  if mode is not None and mode not in ('hinged_left','hinged_right','paired','sliding'):fail('未知柜门运动 '+name)
  for field in ['rooms','furniture','operations','routes']:
   if not isinstance(data.get(field),dict) or not data[field]:fail('缺少必要对象集合 '+field)
  ids=[c.get('id') for c in data.get('candidates',[])]

@@ -1,30 +1,41 @@
 {
   "revision": "R2",
-  "layout_sha256": "975d21e1f516787e2fe811cd9b71eaa2711e2d1aa6bd7f114c9cd83fb0e13cf7",
+  "layout_sha256": "b77684bfe77f06ba00d49bc48229ccb6c6cf49fae42fe9ae328b68c129256ef4",
   "source_fingerprints": {
-    "data/layout.json": "975d21e1f516787e2fe811cd9b71eaa2711e2d1aa6bd7f114c9cd83fb0e13cf7",
+    "data/layout.json": "b77684bfe77f06ba00d49bc48229ccb6c6cf49fae42fe9ae328b68c129256ef4",
     "requirements.txt": "219589d6bed8fb78245590b129219b0f9c37a14771fc3489762e17fb8d47805e",
     "IMG20260921-135355869.jpg": "43c38e81694929f798d9dec6b4afa3bab09e7a078de0a577d3e4ff7f97bb5153",
-    "scripts/build_drawings.py": "35487c143f37f8525a54008785521451f0da2bff37ca61305c703c1b352e3e56",
-    "scripts/build_model.py": "d4009879d6c4110596cca1d97be7f260cfe26a8a6952289afb79dcfccb69fbcc",
-    "scripts/common.py": "2b2ce3d970e73212c6beb56f6166e5bce2f706928373537ee2fba4c7b4933975",
-    "scripts/path_geometry.py": "de8b83f8eb8ed848ad7f04881fa54a3bee8f0152af55196c84ee2d34e7091927",
-    "scripts/publish_docs.py": "3de790840c37bf7810173662780b5f2df1eb689f219ae1f1395d4cb22691ca6a",
-    "scripts/rebuild.py": "0e6f103340dd506c5fc1402f2f7660b20254c1a6b5c87e75d1488d60033d6d30",
-    "scripts/single_bath.py": "dc36d69d2fadc8f1647dff98e61a5388debcbda0b1fd43a89ff438aba8fad0e0",
-    "scripts/single_bath_search.py": "25c2de360957a1792b43f08d85b3d4a61dd35cb144e3a7af6a769a86778e8b79",
-    "scripts/single_bath_workflow.py": "352762925a3712f1ede7f95decb22873e5acaeba9631f5096ed480b08a1d5858",
-    "scripts/test_common.py": "b40e085a99fb38958a2ee4ca098ee4afe650ed495348ee34e4ee6614ede04c45",
-    "scripts/test_path_geometry.py": "89b7bfaf8f90eb870557ebb20b35a3fcba8b62ac713cc180144866f32546b691",
-    "scripts/test_regressions.py": "f39ffe26d3df5b64e06dfdbd5d4e4e2b1ed0de148d077ace897819adbd43b036",
+    "scripts/build_drawings.py": "f174f7764a1337c2f6be4c4d101e2bacf3b6df9b18617ab4010eccf4d7bb2429",
+    "scripts/build_model.py": "b18dc7469ca34526bb6c59d1681b1cb199ad1d8eb88c08755e8e53e2aef3df73",
+    "scripts/cabinet_geometry.py": "4d312a5374c8cb36cdcb4d9c458cba9a8b74c4c25bec459c08e42d873f3368e4",
+    "scripts/common.py": "a1a9a8beb00fafdbbcc14e320c0cc9032c0bfbfb1238602cc6720f4512d7c1e2",
+    "scripts/path_geometry.py": "9e0f0cc06baeec1f70a50f33e44bf5ffb7be432ba33589a6b5b6d8b98827758b",
+    "scripts/publish_docs.py": "a137784dd62fd9247cab8e088fc2a5891d77bda814660f74c9789217cfe50861",
+    "scripts/rebuild.py": "7891da6df0f2d3daaefedef30005f63718bbd584d0f77a7ebc97cc1f4fdf1024",
+    "scripts/single_bath.py": "a60372efbe069613b2bbb1b29f3e6b78f30de651c5c52bdfaaf5dde982d67756",
+    "scripts/single_bath_basket.py": "3b0147a4c02035059b8bb34abcae5575022152928ca287fa2ce2f61928f96712",
+    "scripts/single_bath_search.py": "42cea56029764d90ff492ca656efd6a1eb737055c04ce3c38695fea5abedf78c",
+    "scripts/single_bath_v3_search.py": "42644e42b87e19530910dc3f1bda53f9a3bcea89e7cb5ce71b608a9c12eb18c9",
+    "scripts/single_bath_workflow.py": "2aec7d8f43e1c0ef0adf501342a039cd406bb6310ca0a5ba502287a3961f04d8",
+    "scripts/test_basket.py": "b03cc8d37e5bd1863557d792b25e1a3ec4e17c51b405b82f75e9d7f4196a790d",
+    "scripts/test_cabinet_geometry.py": "41c8f0393ca413af6ad50de0d95de128a15706136087f8645faf2379e2d5066a",
+    "scripts/test_common.py": "9985177f1372b71e512715c3efcf4ae5820b6fcce109555d8eb2f1a9b1966a76",
+    "scripts/test_delivery_validation.py": "6c8e28b710f40fb1051c83c7eaef357d5d3dad441b6480b4dd4f03bde80c1910",
+    "scripts/test_environment_evidence.py": "a5cca98acfa2f31a3efe77d7f67559aed406fe10dd2a3b6dbe7a037dfc16d9db",
+    "scripts/test_path_geometry.py": "0f5c407e6dc55663293110d8530da57e0442efdafe7a4de648609bdf80a24dc1",
+    "scripts/test_regressions.py": "18dd146b5257cc7b480c9a96ce3e78709bffe6cf7b020cee2f28f92ad913c0b7",
     "scripts/test_routes.py": "a78ea675cd6cb2bb5c58c76f2debbc5a2daa3e10d901ba4819e79046acd84ab5",
     "scripts/test_single_bath.py": "7b4edb9a556776a26ca249cfee468af831625ed8e256ab9c86f5d7028bf09a45",
-    "scripts/validate_delivery.py": "9e106a30cb343a8a0fc85948bd26ed1c15c9c844afd8a1c7d38d19e138519ba7",
-    "scripts/verify_clean_rebuild.py": "2ee73582daafa6647facc02ea80b2a78cadd1730f34aa2a127df804a54d28abc",
-    "scripts/verify_model.py": "fcc6d3599ccf0f6b125c3d9d8965d6845be58478bc9b1ff537905f3075a027e8",
-    "scripts/verify_usage.py": "c5a3aeddd0beeecf55ff2baa41f027ee0c8fea71941cd1d572125d1098777ec1"
+    "scripts/test_site_composition.py": "dd32ef85cac39bfde30b600c041864d33ca75d43e185d2b81e1a3cf905bb2a02",
+    "scripts/test_v3_search.py": "dcad3ae0cca6fdfcc7a69381b9b15f93aef4fe2b1c28634636a232ad26dd0418",
+    "scripts/toolchain_probe.py": "80ac98b9656024dfcf110dce704a6900dac79835c908d627f0ef5ebfba29ad4a",
+    "scripts/validate_delivery.py": "50845713352cc7fb0aa6423d6d6770b68f89cbf6cad6db21821819c6c6d835e9",
+    "scripts/verify_clean_rebuild.py": "73e5583ee4b2643083913bd42c0d9cea5344a281b6749581975a98c1dde005ad",
+    "scripts/verify_model.py": "50318be0e8d1d4bc62da2f2d92ffbf8549e98f57a4a03deddf35f142bd38b45a",
+    "scripts/verify_usage.py": "8ab971c39be5c36c81ec74c3fd571d3574b301828775d4232995df381033a8e0"
   },
   "environment": {
+    "stage": "host",
     "python": "3.13.3",
     "implementation": "CPython",
     "platform": "Windows-10-10.0.18363-SP0",
@@ -32,13 +43,18 @@
       "Pillow": "11.3.0",
       "numpy": "2.3.2"
     },
-    "optimized": 0
+    "font": {
+      "name": "msyh.ttc",
+      "path": "C:\\Windows\\Fonts\\msyh.ttc",
+      "sha256": "e4b3b9d058750fb80899c24f68e35beda606ca92694eff0e9f7f91eec7a846aa"
+    }
   },
-  "environment_sha256": "40541701643dfc0af63a22d08416eb73152043781d477ecf2210cd590ff341fd",
+  "environment_sha256": "957a32ba8da6c968f78b2ac718d64f78bf240d711c9aada294cbba90aec12a7d",
   "data_consistency_passed": true,
   "usage_all_states_passed": false,
   "routine_baseline_passed": true,
   "site_conditions_passed": false,
+  "site_conditions_scope": "common only; fuel results are separate",
   "schemes": {
     "recommended": {
       "data_consistency_passed": true,
@@ -290,7 +306,12 @@
       "workflow_passed": null,
       "site_conditions_passed": false,
       "site_status": "待核",
-      "blocked_by": []
+      "site_status_scope": "common only; fuels separate",
+      "blocked_by": [],
+      "fuel_composed_statuses": {
+        "gas": "待核",
+        "electric": "待核"
+      }
     },
     "wall_prep": {
       "data_consistency_passed": true,
@@ -542,7 +563,12 @@
       "workflow_passed": null,
       "site_conditions_passed": false,
       "site_status": "待核",
-      "blocked_by": []
+      "site_status_scope": "common only; fuels separate",
+      "blocked_by": [],
+      "fuel_composed_statuses": {
+        "gas": "待核",
+        "electric": "待核"
+      }
     },
     "wet_island": {
       "data_consistency_passed": true,
@@ -794,7 +820,12 @@
       "workflow_passed": null,
       "site_conditions_passed": false,
       "site_status": "待核",
-      "blocked_by": []
+      "site_status_scope": "common only; fuels separate",
+      "blocked_by": [],
+      "fuel_composed_statuses": {
+        "gas": "待核",
+        "electric": "待核"
+      }
     },
     "A_growth": {
       "data_consistency_passed": true,
@@ -1062,7 +1093,12 @@
       "workflow_passed": null,
       "site_conditions_passed": false,
       "site_status": "待核",
-      "blocked_by": []
+      "site_status_scope": "common only; fuels separate",
+      "blocked_by": [],
+      "fuel_composed_statuses": {
+        "gas": "待核",
+        "electric": "待核"
+      }
     },
     "fallback": {
       "data_consistency_passed": true,
@@ -1312,12 +1348,17 @@
       "workflow_passed": null,
       "site_conditions_passed": false,
       "site_status": "待核",
-      "blocked_by": []
+      "site_status_scope": "common only; fuels separate",
+      "blocked_by": [],
+      "fuel_composed_statuses": {
+        "gas": "待核",
+        "electric": "待核"
+      }
     },
     "single_bath_utility": {
       "data_consistency_passed": true,
       "usage_all_states_passed": false,
-      "routine_baseline_passed": true,
+      "routine_baseline_passed": false,
       "width_summaries": {
         "500_mm": {
           "applied": false,
@@ -1573,15 +1614,20 @@
           "records_retained": 136
         }
       },
-      "workflow_passed": true,
+      "workflow_passed": false,
       "site_conditions_passed": false,
       "site_status": "待核",
-      "blocked_by": []
+      "site_status_scope": "common + candidate-local; fuel undecided; see balcony_recheck for each composed fuel result",
+      "blocked_by": [],
+      "fuel_composed_statuses": {
+        "gas": "待核",
+        "electric": "待核"
+      }
     },
     "single_bath_utility_v2": {
       "data_consistency_passed": true,
       "usage_all_states_passed": false,
-      "routine_baseline_passed": true,
+      "routine_baseline_passed": false,
       "width_summaries": {
         "500_mm": {
           "applied": false,
@@ -1821,10 +1867,258 @@
           "records_retained": 136
         }
       },
+      "workflow_passed": false,
+      "site_conditions_passed": false,
+      "site_status": "待核",
+      "site_status_scope": "common + candidate-local; fuel undecided; see balcony_recheck for each composed fuel result",
+      "blocked_by": [],
+      "fuel_composed_statuses": {
+        "gas": "待核",
+        "electric": "待核"
+      }
+    },
+    "single_bath_utility_v3": {
+      "data_consistency_passed": true,
+      "usage_all_states_passed": false,
+      "routine_baseline_passed": true,
+      "width_summaries": {
+        "500_mm": {
+          "applied": false,
+          "applicable_record_count": 136,
+          "failures": [
+            "就餐 / normal6 / standing_insufficient",
+            "岛台至餐桌 / normal6 / standing_insufficient",
+            "阳台烹饪 / cooking / standing_insufficient",
+            "客房睡眠 / luggage_open / route_blocked",
+            "客房到窗 / luggage_open / route_blocked"
+          ],
+          "records_retained": 136
+        },
+        "600_mm": {
+          "applied": false,
+          "applicable_record_count": 136,
+          "failures": [
+            "客房睡眠 / normal4 / standing_insufficient",
+            "儿童到窗 / normal4 / standing_insufficient",
+            "客房到窗 / normal4 / standing_insufficient",
+            "客房睡眠 / normal6 / standing_insufficient",
+            "就餐 / normal6 / standing_insufficient",
+            "儿童到窗 / normal6 / standing_insufficient",
+            "客房到窗 / normal6 / standing_insufficient",
+            "岛台至餐桌 / normal6 / standing_insufficient",
+            "客房睡眠 / chairs_pulled / standing_insufficient",
+            "儿童到窗 / chairs_pulled / standing_insufficient",
+            "客房到窗 / chairs_pulled / standing_insufficient",
+            "客房睡眠 / laundry_open / standing_insufficient",
+            "儿童到窗 / laundry_open / standing_insufficient",
+            "客房到窗 / laundry_open / standing_insufficient",
+            "客房睡眠 / temporary_drying / standing_insufficient",
+            "儿童到窗 / temporary_drying / standing_insufficient",
+            "客房到窗 / temporary_drying / standing_insufficient",
+            "阳台烹饪 / temporary_drying / route_blocked",
+            "客房睡眠 / cooking / standing_insufficient",
+            "儿童到窗 / cooking / standing_insufficient",
+            "客房到窗 / cooking / standing_insufficient",
+            "阳台烹饪 / cooking / standing_insufficient",
+            "客房睡眠 / luggage_open / standing_insufficient",
+            "儿童到窗 / luggage_open / standing_insufficient",
+            "客房到窗 / luggage_open / standing_insufficient",
+            "客房睡眠 / screen_lowered / standing_insufficient",
+            "儿童到窗 / screen_lowered / standing_insufficient",
+            "客房到窗 / screen_lowered / standing_insufficient"
+          ],
+          "records_retained": 136
+        },
+        "620_mm": {
+          "applied": false,
+          "applicable_record_count": 136,
+          "failures": [
+            "客房睡眠 / normal4 / standing_insufficient",
+            "儿童到窗 / normal4 / standing_insufficient",
+            "客房到窗 / normal4 / standing_insufficient",
+            "主卧到窗 / normal4 / standing_insufficient",
+            "客房睡眠 / normal6 / standing_insufficient",
+            "就餐 / normal6 / standing_insufficient",
+            "儿童到窗 / normal6 / standing_insufficient",
+            "客房到窗 / normal6 / standing_insufficient",
+            "主卧到窗 / normal6 / standing_insufficient",
+            "岛台至餐桌 / normal6 / standing_insufficient",
+            "客房睡眠 / chairs_pulled / standing_insufficient",
+            "儿童到窗 / chairs_pulled / standing_insufficient",
+            "客房到窗 / chairs_pulled / standing_insufficient",
+            "主卧到窗 / chairs_pulled / standing_insufficient",
+            "客房睡眠 / laundry_open / standing_insufficient",
+            "儿童到窗 / laundry_open / standing_insufficient",
+            "客房到窗 / laundry_open / standing_insufficient",
+            "主卧到窗 / laundry_open / standing_insufficient",
+            "客房睡眠 / temporary_drying / standing_insufficient",
+            "儿童到窗 / temporary_drying / standing_insufficient",
+            "客房到窗 / temporary_drying / standing_insufficient",
+            "主卧到窗 / temporary_drying / standing_insufficient",
+            "阳台烹饪 / temporary_drying / route_blocked",
+            "客房睡眠 / cooking / standing_insufficient",
+            "儿童到窗 / cooking / standing_insufficient",
+            "客房到窗 / cooking / standing_insufficient",
+            "主卧到窗 / cooking / standing_insufficient",
+            "阳台烹饪 / cooking / standing_insufficient",
+            "客房睡眠 / luggage_open / standing_insufficient",
+            "儿童到窗 / luggage_open / standing_insufficient",
+            "客房到窗 / luggage_open / standing_insufficient",
+            "主卧到窗 / luggage_open / standing_insufficient",
+            "客房睡眠 / screen_lowered / standing_insufficient",
+            "儿童到窗 / screen_lowered / standing_insufficient",
+            "客房到窗 / screen_lowered / standing_insufficient",
+            "主卧到窗 / screen_lowered / standing_insufficient",
+            "岛台至餐桌 / screen_lowered / start_blocked"
+          ],
+          "records_retained": 136
+        },
+        "900_mm": {
+          "applied": false,
+          "applicable_record_count": 136,
+          "failures": [
+            "会客 / normal4 / standing_insufficient",
+            "儿童睡眠 / normal4 / standing_insufficient",
+            "主卧睡眠 / normal4 / standing_insufficient",
+            "客房睡眠 / normal4 / standing_insufficient",
+            "备餐 / normal4 / start_blocked",
+            "就餐 / normal4 / standing_insufficient",
+            "洗烘 / normal4 / standing_insufficient",
+            "儿童到窗 / normal4 / standing_insufficient",
+            "客房到窗 / normal4 / standing_insufficient",
+            "主卧到窗 / normal4 / standing_insufficient",
+            "岛台至餐桌 / normal4 / standing_insufficient",
+            "阳台烹饪 / normal4 / start_blocked",
+            "单卫坐便 / normal4 / standing_insufficient",
+            "外置洗漱 / normal4 / standing_insufficient",
+            "淋浴入口 / normal4 / standing_insufficient",
+            "家政取物 / normal4 / standing_insufficient",
+            "会客 / normal6 / standing_insufficient",
+            "儿童睡眠 / normal6 / standing_insufficient",
+            "主卧睡眠 / normal6 / standing_insufficient",
+            "客房睡眠 / normal6 / standing_insufficient",
+            "备餐 / normal6 / start_blocked",
+            "就餐 / normal6 / standing_insufficient",
+            "洗烘 / normal6 / standing_insufficient",
+            "儿童到窗 / normal6 / standing_insufficient",
+            "客房到窗 / normal6 / standing_insufficient",
+            "主卧到窗 / normal6 / standing_insufficient",
+            "岛台至餐桌 / normal6 / standing_insufficient",
+            "阳台烹饪 / normal6 / start_blocked",
+            "单卫坐便 / normal6 / standing_insufficient",
+            "外置洗漱 / normal6 / standing_insufficient",
+            "淋浴入口 / normal6 / standing_insufficient",
+            "家政取物 / normal6 / standing_insufficient",
+            "会客 / chairs_pulled / standing_insufficient",
+            "儿童睡眠 / chairs_pulled / standing_insufficient",
+            "主卧睡眠 / chairs_pulled / standing_insufficient",
+            "客房睡眠 / chairs_pulled / standing_insufficient",
+            "备餐 / chairs_pulled / start_blocked",
+            "就餐 / chairs_pulled / standing_insufficient",
+            "洗烘 / chairs_pulled / standing_insufficient",
+            "儿童到窗 / chairs_pulled / standing_insufficient",
+            "客房到窗 / chairs_pulled / standing_insufficient",
+            "主卧到窗 / chairs_pulled / standing_insufficient",
+            "岛台至餐桌 / chairs_pulled / standing_insufficient",
+            "阳台烹饪 / chairs_pulled / start_blocked",
+            "单卫坐便 / chairs_pulled / standing_insufficient",
+            "外置洗漱 / chairs_pulled / standing_insufficient",
+            "淋浴入口 / chairs_pulled / standing_insufficient",
+            "家政取物 / chairs_pulled / standing_insufficient",
+            "会客 / laundry_open / standing_insufficient",
+            "儿童睡眠 / laundry_open / standing_insufficient",
+            "主卧睡眠 / laundry_open / standing_insufficient",
+            "客房睡眠 / laundry_open / standing_insufficient",
+            "备餐 / laundry_open / start_blocked",
+            "就餐 / laundry_open / standing_insufficient",
+            "洗烘 / laundry_open / standing_insufficient",
+            "儿童到窗 / laundry_open / standing_insufficient",
+            "客房到窗 / laundry_open / standing_insufficient",
+            "主卧到窗 / laundry_open / standing_insufficient",
+            "岛台至餐桌 / laundry_open / standing_insufficient",
+            "阳台烹饪 / laundry_open / start_blocked",
+            "单卫坐便 / laundry_open / standing_insufficient",
+            "外置洗漱 / laundry_open / standing_insufficient",
+            "淋浴入口 / laundry_open / standing_insufficient",
+            "家政取物 / laundry_open / standing_insufficient",
+            "会客 / temporary_drying / standing_insufficient",
+            "儿童睡眠 / temporary_drying / standing_insufficient",
+            "主卧睡眠 / temporary_drying / standing_insufficient",
+            "客房睡眠 / temporary_drying / standing_insufficient",
+            "备餐 / temporary_drying / start_blocked",
+            "就餐 / temporary_drying / standing_insufficient",
+            "洗烘 / temporary_drying / standing_insufficient",
+            "儿童到窗 / temporary_drying / standing_insufficient",
+            "客房到窗 / temporary_drying / standing_insufficient",
+            "主卧到窗 / temporary_drying / standing_insufficient",
+            "岛台至餐桌 / temporary_drying / standing_insufficient",
+            "阳台烹饪 / temporary_drying / start_blocked",
+            "单卫坐便 / temporary_drying / standing_insufficient",
+            "外置洗漱 / temporary_drying / standing_insufficient",
+            "淋浴入口 / temporary_drying / standing_insufficient",
+            "家政取物 / temporary_drying / standing_insufficient",
+            "会客 / cooking / standing_insufficient",
+            "儿童睡眠 / cooking / standing_insufficient",
+            "主卧睡眠 / cooking / standing_insufficient",
+            "客房睡眠 / cooking / standing_insufficient",
+            "备餐 / cooking / start_blocked",
+            "就餐 / cooking / standing_insufficient",
+            "洗烘 / cooking / standing_insufficient",
+            "儿童到窗 / cooking / standing_insufficient",
+            "客房到窗 / cooking / standing_insufficient",
+            "主卧到窗 / cooking / standing_insufficient",
+            "岛台至餐桌 / cooking / standing_insufficient",
+            "阳台烹饪 / cooking / standing_insufficient",
+            "单卫坐便 / cooking / standing_insufficient",
+            "外置洗漱 / cooking / standing_insufficient",
+            "淋浴入口 / cooking / standing_insufficient",
+            "家政取物 / cooking / standing_insufficient",
+            "会客 / luggage_open / standing_insufficient",
+            "儿童睡眠 / luggage_open / standing_insufficient",
+            "主卧睡眠 / luggage_open / standing_insufficient",
+            "客房睡眠 / luggage_open / standing_insufficient",
+            "备餐 / luggage_open / start_blocked",
+            "就餐 / luggage_open / standing_insufficient",
+            "洗烘 / luggage_open / standing_insufficient",
+            "儿童到窗 / luggage_open / standing_insufficient",
+            "客房到窗 / luggage_open / standing_insufficient",
+            "主卧到窗 / luggage_open / standing_insufficient",
+            "岛台至餐桌 / luggage_open / standing_insufficient",
+            "阳台烹饪 / luggage_open / start_blocked",
+            "单卫坐便 / luggage_open / standing_insufficient",
+            "外置洗漱 / luggage_open / standing_insufficient",
+            "淋浴入口 / luggage_open / standing_insufficient",
+            "家政取物 / luggage_open / standing_insufficient",
+            "会客 / screen_lowered / standing_insufficient",
+            "儿童睡眠 / screen_lowered / standing_insufficient",
+            "主卧睡眠 / screen_lowered / standing_insufficient",
+            "客房睡眠 / screen_lowered / standing_insufficient",
+            "备餐 / screen_lowered / start_blocked",
+            "就餐 / screen_lowered / standing_insufficient",
+            "洗烘 / screen_lowered / standing_insufficient",
+            "儿童到窗 / screen_lowered / standing_insufficient",
+            "客房到窗 / screen_lowered / standing_insufficient",
+            "主卧到窗 / screen_lowered / standing_insufficient",
+            "备餐至岛台 / screen_lowered / standing_insufficient",
+            "岛台至餐桌 / screen_lowered / standing_insufficient",
+            "阳台烹饪 / screen_lowered / start_blocked",
+            "单卫坐便 / screen_lowered / standing_insufficient",
+            "外置洗漱 / screen_lowered / standing_insufficient",
+            "淋浴入口 / screen_lowered / standing_insufficient",
+            "家政取物 / screen_lowered / standing_insufficient"
+          ],
+          "records_retained": 136
+        }
+      },
       "workflow_passed": true,
       "site_conditions_passed": false,
       "site_status": "待核",
-      "blocked_by": []
+      "site_status_scope": "common + candidate-local; fuel undecided; see balcony_recheck for each composed fuel result",
+      "blocked_by": [],
+      "fuel_composed_statuses": {
+        "gas": "待核",
+        "electric": "待核"
+      }
     }
   },
   "fuels": {
@@ -1833,6 +2127,19 @@
       "status": "待核",
       "blocked_by": [],
       "pending": [
+        "01",
+        "02",
+        "05",
+        "06",
+        "07",
+        "08",
+        "09",
+        "10",
+        "11",
+        "12",
+        "13",
+        "14",
+        "15",
         "gas_1",
         "gas_2",
         "gas_3",
@@ -1840,6 +2147,183 @@
         "gas_5"
       ],
       "items": [
+        {
+          "id": "01",
+          "topic": "实测与原始边界",
+          "required": "尺寸链参考面、墙厚、梁柱、凹凸角、门窗标高及北向复测",
+          "decision": "未作现场实测；不得按项目名或照片像素推算面积",
+          "status": "待核",
+          "required_gate": true,
+          "evidence": [],
+          "source": "交接现场条件清单；未新增实测或专业确认",
+          "evaluated_status": "待核",
+          "scope": "common",
+          "scope_reason": "共同必要条件；适用R2及全部研究候选"
+        },
+        {
+          "id": "02",
+          "topic": "拟拆改",
+          "required": "厨房西侧与南入口隔墙及旧门，结构性质书面核实",
+          "decision": "梁柱、阳台分界墙、外墙和烟道保留；不允许拆则回退原厨房",
+          "status": "待核",
+          "required_gate": true,
+          "evidence": [],
+          "source": "交接现场条件清单；未新增实测或专业确认",
+          "evaluated_status": "待核",
+          "scope": "common",
+          "scope_reason": "共同必要条件；适用R2及全部研究候选"
+        },
+        {
+          "id": "05",
+          "topic": "排烟与端窗",
+          "required": "合法烟道接入、压损、防火止回与检修；端窗开启、窗台、防水保温、支承和窗厂家节点",
+          "decision": "不默认外立面直排；条件不成立则阳台主案受阻，回退单列",
+          "status": "待核",
+          "required_gate": true,
+          "evidence": [],
+          "source": "交接现场条件清单；未新增实测或专业确认",
+          "evaluated_status": "待核",
+          "scope": "common",
+          "scope_reason": "共同必要条件；适用R2及全部研究候选"
+        },
+        {
+          "id": "06",
+          "topic": "洗烘",
+          "required": "叠放套件、荷载、防倾倒、污水接管、防冻防晒和独立电源",
+          "decision": "装卸、晾晒与携篮分状态；洗衣路线不穿灶前",
+          "status": "待核",
+          "required_gate": true,
+          "evidence": [],
+          "source": "交接现场条件清单；未新增实测或专业确认",
+          "evaluated_status": "待核",
+          "scope": "common",
+          "scope_reason": "共同必要条件；适用R2及全部研究候选"
+        },
+        {
+          "id": "07",
+          "topic": "两卫",
+          "required": "坐便朝西的坑距及排污迁移、地漏坡度、防水、隔断入口和擦洗",
+          "decision": "750目标／600底线须实测；保持原湿区，不作防水施工图",
+          "status": "待核",
+          "required_gate": true,
+          "evidence": [],
+          "source": "交接现场条件清单；未新增实测或专业确认",
+          "evaluated_status": "待核",
+          "scope": "common",
+          "scope_reason": "共同必要条件；适用R2及全部研究候选"
+        },
+        {
+          "id": "08",
+          "topic": "门窗五金",
+          "required": "推拉轨道、框、把手、固定扇、停放、密封与应急开启",
+          "decision": "房门1度、推拉101位置采样不等于连续运动认证",
+          "status": "待核",
+          "required_gate": true,
+          "evidence": [],
+          "source": "交接现场条件清单；未新增实测或专业确认",
+          "evaluated_status": "待核",
+          "scope": "common",
+          "scope_reason": "共同必要条件；适用R2及全部研究候选"
+        },
+        {
+          "id": "09",
+          "topic": "岛槽与主槽",
+          "required": "主槽留原厨房东侧；岛槽排水坡度、污水接管和检修未知",
+          "decision": "推荐干岛，不默认抬地、穿梁或接雨水",
+          "status": "待核",
+          "required_gate": true,
+          "evidence": [],
+          "source": "交接现场条件清单；未新增实测或专业确认",
+          "scope": "common",
+          "retained_portion": "主槽留原厨房东侧的共同条件保留",
+          "additional_candidate_requirement": {
+            "wet_island": "岛槽排水坡度、污水接管和检修未知"
+          },
+          "applicability_note": "主槽部分适用全部候选；岛槽附加要求仅wet_island",
+          "requirement": "主槽留原厨房东侧的共同条件保留",
+          "original_required": "主槽留原厨房东侧；岛槽排水坡度、污水接管和检修未知",
+          "original_topic": "岛槽与主槽",
+          "evaluated_status": "待核",
+          "scope_reason": "共同必要条件；适用R2及全部研究候选"
+        },
+        {
+          "id": "10",
+          "topic": "设备",
+          "required": "冰箱、洗碗、蒸烤、微波及基站安装图、散热、门、检修和搬入",
+          "decision": "600开启件加450人员为概念，须厂家替换；不锁型号",
+          "status": "待核",
+          "required_gate": true,
+          "evidence": [],
+          "source": "交接现场条件清单；未新增实测或专业确认",
+          "evaluated_status": "待核",
+          "scope": "common",
+          "scope_reason": "共同必要条件；适用R2及全部研究候选"
+        },
+        {
+          "id": "11",
+          "topic": "衣柜与鞋衣",
+          "required": "床架头板、踢脚线、衣物高度、挂杆、抽屉与板件五金",
+          "decision": "400深鞋柜仅正面挂钩；1800以上季节性，不计普通横挂",
+          "status": "待核",
+          "required_gate": true,
+          "evidence": [],
+          "source": "交接现场条件清单；未新增实测或专业确认",
+          "evaluated_status": "待核",
+          "scope": "common",
+          "scope_reason": "共同必要条件；适用R2及全部研究候选"
+        },
+        {
+          "id": "12",
+          "topic": "储物间",
+          "required": "入口外正面取物、300深单元、门净宽及伸手试验",
+          "decision": "深处不计容量；扩大侧开口仅结构条件候选",
+          "status": "待核",
+          "required_gate": true,
+          "evidence": [],
+          "source": "交接现场条件清单；未新增实测或专业确认",
+          "evaluated_status": "待核",
+          "scope": "common",
+          "scope_reason": "共同必要条件；适用R2及全部研究候选"
+        },
+        {
+          "id": "13",
+          "topic": "空调新风",
+          "required": "负荷、回风、冷凝水、排风、外机、穿梁、吊顶净高及噪声",
+          "decision": "风量仅讨论值，厨房排烟不接新风",
+          "status": "待核",
+          "required_gate": true,
+          "evidence": [],
+          "source": "交接现场条件清单；未新增实测或专业确认",
+          "evaluated_status": "待核",
+          "scope": "common",
+          "scope_reason": "共同必要条件；适用R2及全部研究候选"
+        },
+        {
+          "id": "14",
+          "topic": "日照与投影",
+          "required": "北京气候假设、图示北向、外遮挡、窗帘、投射比及眼点",
+          "decision": "二维点射线非日照合规、照度或投影选型承诺",
+          "status": "待核",
+          "required_gate": true,
+          "evidence": [],
+          "source": "交接现场条件清单；未新增实测或专业确认",
+          "evaluated_status": "待核",
+          "scope": "common",
+          "scope_reason": "共同必要条件；适用R2及全部研究候选"
+        },
+        {
+          "id": "15",
+          "topic": "家庭与预算",
+          "required": "儿童防夹防坠、锚固圆角及桌椅试坐；165cm主厨为继承参数",
+          "decision": "其他身高、预算及产品型号未核，不补造",
+          "status": "待核",
+          "required_gate": true,
+          "evidence": [],
+          "source": "交接现场条件清单；未新增实测或专业确认",
+          "evaluated_status": "待核",
+          "scope": "common",
+          "scope_reason": "共同必要条件；适用R2及全部研究候选"
+        },
         {
           "id": "gas_1",
           "requirement": "燃气迁移许可",
@@ -1849,7 +2333,9 @@
           "source": "既有燃料条件清单；未获得专业确认",
           "if_failed": "该燃料方案受阻；不自动切换",
           "evaluated_status": "待核",
-          "required_gate": true
+          "required_gate": true,
+          "scope": "fuel",
+          "scope_reason": "燃料条件；仅适用于 gas，不要求另一燃料同时成立"
         },
         {
           "id": "gas_2",
@@ -1860,7 +2346,9 @@
           "source": "既有燃料条件清单；未获得专业确认",
           "if_failed": "该燃料方案受阻；不自动切换",
           "evaluated_status": "待核",
-          "required_gate": true
+          "required_gate": true,
+          "scope": "fuel",
+          "scope_reason": "燃料条件；仅适用于 gas，不要求另一燃料同时成立"
         },
         {
           "id": "gas_3",
@@ -1871,7 +2359,9 @@
           "source": "既有燃料条件清单；未获得专业确认",
           "if_failed": "该燃料方案受阻；不自动切换",
           "evaluated_status": "待核",
-          "required_gate": true
+          "required_gate": true,
+          "scope": "fuel",
+          "scope_reason": "燃料条件；仅适用于 gas，不要求另一燃料同时成立"
         },
         {
           "id": "gas_4",
@@ -1882,7 +2372,9 @@
           "source": "既有燃料条件清单；未获得专业确认",
           "if_failed": "该燃料方案受阻；不自动切换",
           "evaluated_status": "待核",
-          "required_gate": true
+          "required_gate": true,
+          "scope": "fuel",
+          "scope_reason": "燃料条件；仅适用于 gas，不要求另一燃料同时成立"
         },
         {
           "id": "gas_5",
@@ -1893,15 +2385,124 @@
           "source": "既有燃料条件清单；未获得专业确认",
           "if_failed": "该燃料方案受阻；不自动切换",
           "evaluated_status": "待核",
-          "required_gate": true
+          "required_gate": true,
+          "scope": "fuel",
+          "scope_reason": "燃料条件；仅适用于 gas，不要求另一燃料同时成立"
         }
-      ]
+      ],
+      "scope_summaries": {
+        "common": {
+          "status": "待核",
+          "passed": false,
+          "blocked_by": [],
+          "pending": [
+            "01",
+            "02",
+            "05",
+            "06",
+            "07",
+            "08",
+            "09",
+            "10",
+            "11",
+            "12",
+            "13",
+            "14",
+            "15"
+          ],
+          "item_count": 13,
+          "applicability": "共同必要条件；适用R2及全部研究候选"
+        },
+        "fuel": {
+          "status": "待核",
+          "passed": false,
+          "blocked_by": [],
+          "pending": [
+            "gas_1",
+            "gas_2",
+            "gas_3",
+            "gas_4",
+            "gas_5"
+          ],
+          "item_count": 5,
+          "applicability": "燃料条件；仅适用于 gas，不要求另一燃料同时成立"
+        }
+      },
+      "excluded_items": [
+        {
+          "id": "03",
+          "topic": "阳台燃气",
+          "required": "迁移许可、管阀路径、可关闭空间、通风、灶后不燃材料",
+          "decision": "未落实则燃气迁灶受阻；不自动改选电灶",
+          "status": "待核",
+          "required_gate": false,
+          "evidence": [],
+          "source": "交接现场条件清单；未新增实测或专业确认",
+          "scope": "fuel",
+          "applicable_fuel": "gas",
+          "applicability_note": "仅阳台燃气迁灶；不要求电灶同时成立",
+          "superseded_by": [
+            "gas_1",
+            "gas_2",
+            "gas_3",
+            "gas_4",
+            "gas_5"
+          ],
+          "combined_counting": "由所选燃料详细条件替代；主题记录保留可见，不重复计入"
+        },
+        {
+          "id": "04",
+          "topic": "阳台电灶",
+          "required": "总配电容量、专用回路、散热、接地及设备防护",
+          "decision": "未落实则电灶迁灶受阻；电灶也须排烟",
+          "status": "待核",
+          "required_gate": true,
+          "evidence": [],
+          "source": "交接现场条件清单；未新增实测或专业确认",
+          "scope": "fuel",
+          "applicable_fuel": "electric",
+          "applicability_note": "仅阳台电灶迁灶；不要求燃气同时成立；电灶仍须排烟",
+          "reason": "燃料范围条件；仅 electric 适用，两个燃料分别判断"
+        },
+        {
+          "id": "16",
+          "topic": "独立单卫候选",
+          "required": "三空间整体重分；拟拆两卫中隔墙与储物西墙、新家政入口、套卫及储物侧门封闭；排污立管、洗烘接口排风噪声检修待核",
+          "decision": "原储物纳入湿区须确认防水、楼板和楼下条件；任一必要条件不成立则方案受阻；R2推荐保持不变，详见single-bath.md",
+          "status": "待核",
+          "required_gate": true,
+          "evidence": [],
+          "source": "交接现场条件清单；未新增实测或专业确认",
+          "scope": "candidate-local",
+          "applicability": [
+            "single_bath_utility",
+            "single_bath_utility_v2",
+            "single_bath_utility_v3"
+          ],
+          "reason": "范围不适用：['single_bath_utility', 'single_bath_utility_v2', 'single_bath_utility_v3']"
+        }
+      ],
+      "applicability": "common=全部候选；candidate-local=当前候选；fuel=当前燃料，两个燃料分别判断",
+      "composition_method": "保留原site_gate_summary逐项判定；按scope分别汇总，不合并重复条目，不要求燃气与电灶同时成立"
     },
     "electric": {
       "passed": false,
       "status": "待核",
       "blocked_by": [],
       "pending": [
+        "01",
+        "02",
+        "05",
+        "06",
+        "07",
+        "08",
+        "09",
+        "10",
+        "11",
+        "12",
+        "13",
+        "14",
+        "15",
         "electric_1",
         "electric_2",
         "electric_3",
@@ -1909,6 +2510,183 @@
         "electric_5"
       ],
       "items": [
+        {
+          "id": "01",
+          "topic": "实测与原始边界",
+          "required": "尺寸链参考面、墙厚、梁柱、凹凸角、门窗标高及北向复测",
+          "decision": "未作现场实测；不得按项目名或照片像素推算面积",
+          "status": "待核",
+          "required_gate": true,
+          "evidence": [],
+          "source": "交接现场条件清单；未新增实测或专业确认",
+          "evaluated_status": "待核",
+          "scope": "common",
+          "scope_reason": "共同必要条件；适用R2及全部研究候选"
+        },
+        {
+          "id": "02",
+          "topic": "拟拆改",
+          "required": "厨房西侧与南入口隔墙及旧门，结构性质书面核实",
+          "decision": "梁柱、阳台分界墙、外墙和烟道保留；不允许拆则回退原厨房",
+          "status": "待核",
+          "required_gate": true,
+          "evidence": [],
+          "source": "交接现场条件清单；未新增实测或专业确认",
+          "evaluated_status": "待核",
+          "scope": "common",
+          "scope_reason": "共同必要条件；适用R2及全部研究候选"
+        },
+        {
+          "id": "05",
+          "topic": "排烟与端窗",
+          "required": "合法烟道接入、压损、防火止回与检修；端窗开启、窗台、防水保温、支承和窗厂家节点",
+          "decision": "不默认外立面直排；条件不成立则阳台主案受阻，回退单列",
+          "status": "待核",
+          "required_gate": true,
+          "evidence": [],
+          "source": "交接现场条件清单；未新增实测或专业确认",
+          "evaluated_status": "待核",
+          "scope": "common",
+          "scope_reason": "共同必要条件；适用R2及全部研究候选"
+        },
+        {
+          "id": "06",
+          "topic": "洗烘",
+          "required": "叠放套件、荷载、防倾倒、污水接管、防冻防晒和独立电源",
+          "decision": "装卸、晾晒与携篮分状态；洗衣路线不穿灶前",
+          "status": "待核",
+          "required_gate": true,
+          "evidence": [],
+          "source": "交接现场条件清单；未新增实测或专业确认",
+          "evaluated_status": "待核",
+          "scope": "common",
+          "scope_reason": "共同必要条件；适用R2及全部研究候选"
+        },
+        {
+          "id": "07",
+          "topic": "两卫",
+          "required": "坐便朝西的坑距及排污迁移、地漏坡度、防水、隔断入口和擦洗",
+          "decision": "750目标／600底线须实测；保持原湿区，不作防水施工图",
+          "status": "待核",
+          "required_gate": true,
+          "evidence": [],
+          "source": "交接现场条件清单；未新增实测或专业确认",
+          "evaluated_status": "待核",
+          "scope": "common",
+          "scope_reason": "共同必要条件；适用R2及全部研究候选"
+        },
+        {
+          "id": "08",
+          "topic": "门窗五金",
+          "required": "推拉轨道、框、把手、固定扇、停放、密封与应急开启",
+          "decision": "房门1度、推拉101位置采样不等于连续运动认证",
+          "status": "待核",
+          "required_gate": true,
+          "evidence": [],
+          "source": "交接现场条件清单；未新增实测或专业确认",
+          "evaluated_status": "待核",
+          "scope": "common",
+          "scope_reason": "共同必要条件；适用R2及全部研究候选"
+        },
+        {
+          "id": "09",
+          "topic": "岛槽与主槽",
+          "required": "主槽留原厨房东侧；岛槽排水坡度、污水接管和检修未知",
+          "decision": "推荐干岛，不默认抬地、穿梁或接雨水",
+          "status": "待核",
+          "required_gate": true,
+          "evidence": [],
+          "source": "交接现场条件清单；未新增实测或专业确认",
+          "scope": "common",
+          "retained_portion": "主槽留原厨房东侧的共同条件保留",
+          "additional_candidate_requirement": {
+            "wet_island": "岛槽排水坡度、污水接管和检修未知"
+          },
+          "applicability_note": "主槽部分适用全部候选；岛槽附加要求仅wet_island",
+          "requirement": "主槽留原厨房东侧的共同条件保留",
+          "original_required": "主槽留原厨房东侧；岛槽排水坡度、污水接管和检修未知",
+          "original_topic": "岛槽与主槽",
+          "evaluated_status": "待核",
+          "scope_reason": "共同必要条件；适用R2及全部研究候选"
+        },
+        {
+          "id": "10",
+          "topic": "设备",
+          "required": "冰箱、洗碗、蒸烤、微波及基站安装图、散热、门、检修和搬入",
+          "decision": "600开启件加450人员为概念，须厂家替换；不锁型号",
+          "status": "待核",
+          "required_gate": true,
+          "evidence": [],
+          "source": "交接现场条件清单；未新增实测或专业确认",
+          "evaluated_status": "待核",
+          "scope": "common",
+          "scope_reason": "共同必要条件；适用R2及全部研究候选"
+        },
+        {
+          "id": "11",
+          "topic": "衣柜与鞋衣",
+          "required": "床架头板、踢脚线、衣物高度、挂杆、抽屉与板件五金",
+          "decision": "400深鞋柜仅正面挂钩；1800以上季节性，不计普通横挂",
+          "status": "待核",
+          "required_gate": true,
+          "evidence": [],
+          "source": "交接现场条件清单；未新增实测或专业确认",
+          "evaluated_status": "待核",
+          "scope": "common",
+          "scope_reason": "共同必要条件；适用R2及全部研究候选"
+        },
+        {
+          "id": "12",
+          "topic": "储物间",
+          "required": "入口外正面取物、300深单元、门净宽及伸手试验",
+          "decision": "深处不计容量；扩大侧开口仅结构条件候选",
+          "status": "待核",
+          "required_gate": true,
+          "evidence": [],
+          "source": "交接现场条件清单；未新增实测或专业确认",
+          "evaluated_status": "待核",
+          "scope": "common",
+          "scope_reason": "共同必要条件；适用R2及全部研究候选"
+        },
+        {
+          "id": "13",
+          "topic": "空调新风",
+          "required": "负荷、回风、冷凝水、排风、外机、穿梁、吊顶净高及噪声",
+          "decision": "风量仅讨论值，厨房排烟不接新风",
+          "status": "待核",
+          "required_gate": true,
+          "evidence": [],
+          "source": "交接现场条件清单；未新增实测或专业确认",
+          "evaluated_status": "待核",
+          "scope": "common",
+          "scope_reason": "共同必要条件；适用R2及全部研究候选"
+        },
+        {
+          "id": "14",
+          "topic": "日照与投影",
+          "required": "北京气候假设、图示北向、外遮挡、窗帘、投射比及眼点",
+          "decision": "二维点射线非日照合规、照度或投影选型承诺",
+          "status": "待核",
+          "required_gate": true,
+          "evidence": [],
+          "source": "交接现场条件清单；未新增实测或专业确认",
+          "evaluated_status": "待核",
+          "scope": "common",
+          "scope_reason": "共同必要条件；适用R2及全部研究候选"
+        },
+        {
+          "id": "15",
+          "topic": "家庭与预算",
+          "required": "儿童防夹防坠、锚固圆角及桌椅试坐；165cm主厨为继承参数",
+          "decision": "其他身高、预算及产品型号未核，不补造",
+          "status": "待核",
+          "required_gate": true,
+          "evidence": [],
+          "source": "交接现场条件清单；未新增实测或专业确认",
+          "evaluated_status": "待核",
+          "scope": "common",
+          "scope_reason": "共同必要条件；适用R2及全部研究候选"
+        },
         {
           "id": "electric_1",
           "requirement": "配电容量",
@@ -1918,7 +2696,9 @@
           "source": "既有燃料条件清单；未获得专业确认",
           "if_failed": "该燃料方案受阻；不自动切换",
           "evaluated_status": "待核",
-          "required_gate": true
+          "required_gate": true,
+          "scope": "fuel",
+          "scope_reason": "燃料条件；仅适用于 electric，不要求另一燃料同时成立"
         },
         {
           "id": "electric_2",
@@ -1929,7 +2709,9 @@
           "source": "既有燃料条件清单；未获得专业确认",
           "if_failed": "该燃料方案受阻；不自动切换",
           "evaluated_status": "待核",
-          "required_gate": true
+          "required_gate": true,
+          "scope": "fuel",
+          "scope_reason": "燃料条件；仅适用于 electric，不要求另一燃料同时成立"
         },
         {
           "id": "electric_3",
@@ -1940,7 +2722,9 @@
           "source": "既有燃料条件清单；未获得专业确认",
           "if_failed": "该燃料方案受阻；不自动切换",
           "evaluated_status": "待核",
-          "required_gate": true
+          "required_gate": true,
+          "scope": "fuel",
+          "scope_reason": "燃料条件；仅适用于 electric，不要求另一燃料同时成立"
         },
         {
           "id": "electric_4",
@@ -1951,7 +2735,9 @@
           "source": "既有燃料条件清单；未获得专业确认",
           "if_failed": "该燃料方案受阻；不自动切换",
           "evaluated_status": "待核",
-          "required_gate": true
+          "required_gate": true,
+          "scope": "fuel",
+          "scope_reason": "燃料条件；仅适用于 electric，不要求另一燃料同时成立"
         },
         {
           "id": "electric_5",
@@ -1962,12 +2748,108 @@
           "source": "既有燃料条件清单；未获得专业确认",
           "if_failed": "该燃料方案受阻；不自动切换",
           "evaluated_status": "待核",
-          "required_gate": true
+          "required_gate": true,
+          "scope": "fuel",
+          "scope_reason": "燃料条件；仅适用于 electric，不要求另一燃料同时成立"
         }
-      ]
+      ],
+      "scope_summaries": {
+        "common": {
+          "status": "待核",
+          "passed": false,
+          "blocked_by": [],
+          "pending": [
+            "01",
+            "02",
+            "05",
+            "06",
+            "07",
+            "08",
+            "09",
+            "10",
+            "11",
+            "12",
+            "13",
+            "14",
+            "15"
+          ],
+          "item_count": 13,
+          "applicability": "共同必要条件；适用R2及全部研究候选"
+        },
+        "fuel": {
+          "status": "待核",
+          "passed": false,
+          "blocked_by": [],
+          "pending": [
+            "electric_1",
+            "electric_2",
+            "electric_3",
+            "electric_4",
+            "electric_5"
+          ],
+          "item_count": 5,
+          "applicability": "燃料条件；仅适用于 electric，不要求另一燃料同时成立"
+        }
+      },
+      "excluded_items": [
+        {
+          "id": "03",
+          "topic": "阳台燃气",
+          "required": "迁移许可、管阀路径、可关闭空间、通风、灶后不燃材料",
+          "decision": "未落实则燃气迁灶受阻；不自动改选电灶",
+          "status": "待核",
+          "required_gate": true,
+          "evidence": [],
+          "source": "交接现场条件清单；未新增实测或专业确认",
+          "scope": "fuel",
+          "applicable_fuel": "gas",
+          "applicability_note": "仅阳台燃气迁灶；不要求电灶同时成立",
+          "reason": "燃料范围条件；仅 gas 适用，两个燃料分别判断"
+        },
+        {
+          "id": "04",
+          "topic": "阳台电灶",
+          "required": "总配电容量、专用回路、散热、接地及设备防护",
+          "decision": "未落实则电灶迁灶受阻；电灶也须排烟",
+          "status": "待核",
+          "required_gate": false,
+          "evidence": [],
+          "source": "交接现场条件清单；未新增实测或专业确认",
+          "scope": "fuel",
+          "applicable_fuel": "electric",
+          "applicability_note": "仅阳台电灶迁灶；不要求燃气同时成立；电灶仍须排烟",
+          "superseded_by": [
+            "electric_1",
+            "electric_2",
+            "electric_3",
+            "electric_4",
+            "electric_5"
+          ],
+          "combined_counting": "由所选燃料详细条件替代；主题记录保留可见，不重复计入"
+        },
+        {
+          "id": "16",
+          "topic": "独立单卫候选",
+          "required": "三空间整体重分；拟拆两卫中隔墙与储物西墙、新家政入口、套卫及储物侧门封闭；排污立管、洗烘接口排风噪声检修待核",
+          "decision": "原储物纳入湿区须确认防水、楼板和楼下条件；任一必要条件不成立则方案受阻；R2推荐保持不变，详见single-bath.md",
+          "status": "待核",
+          "required_gate": true,
+          "evidence": [],
+          "source": "交接现场条件清单；未新增实测或专业确认",
+          "scope": "candidate-local",
+          "applicability": [
+            "single_bath_utility",
+            "single_bath_utility_v2",
+            "single_bath_utility_v3"
+          ],
+          "reason": "范围不适用：['single_bath_utility', 'single_bath_utility_v2', 'single_bath_utility_v3']"
+        }
+      ],
+      "applicability": "common=全部候选；candidate-local=当前候选；fuel=当前燃料，两个燃料分别判断",
+      "composition_method": "保留原site_gate_summary逐项判定；按scope分别汇总，不合并重复条目，不要求燃气与电灶同时成立"
     }
   },
-  "legacy_fields": "top-level usage and site fields describe R2; data_consistency does not imply usable or construction-ready",
+  "legacy_fields": "top-level usage and site fields describe R2 common scope only; fuel results are separate and data_consistency does not imply usable or construction-ready",
   "errors": [],
   "evidence": {
     "recommended": {
@@ -2220,7 +3102,12 @@
       "workflow_passed": null,
       "site_conditions_passed": false,
       "site_status": "待核",
-      "blocked_by": []
+      "site_status_scope": "common only; fuels separate",
+      "blocked_by": [],
+      "fuel_composed_statuses": {
+        "gas": "待核",
+        "electric": "待核"
+      }
     },
     "wall_prep": {
       "data_consistency_passed": true,
@@ -2472,7 +3359,12 @@
       "workflow_passed": null,
       "site_conditions_passed": false,
       "site_status": "待核",
-      "blocked_by": []
+      "site_status_scope": "common only; fuels separate",
+      "blocked_by": [],
+      "fuel_composed_statuses": {
+        "gas": "待核",
+        "electric": "待核"
+      }
     },
     "wet_island": {
       "data_consistency_passed": true,
@@ -2724,7 +3616,12 @@
       "workflow_passed": null,
       "site_conditions_passed": false,
       "site_status": "待核",
-      "blocked_by": []
+      "site_status_scope": "common only; fuels separate",
+      "blocked_by": [],
+      "fuel_composed_statuses": {
+        "gas": "待核",
+        "electric": "待核"
+      }
     },
     "A_growth": {
       "data_consistency_passed": true,
@@ -2992,7 +3889,12 @@
       "workflow_passed": null,
       "site_conditions_passed": false,
       "site_status": "待核",
-      "blocked_by": []
+      "site_status_scope": "common only; fuels separate",
+      "blocked_by": [],
+      "fuel_composed_statuses": {
+        "gas": "待核",
+        "electric": "待核"
+      }
     },
     "fallback": {
       "data_consistency_passed": true,
@@ -3242,12 +4144,17 @@
       "workflow_passed": null,
       "site_conditions_passed": false,
       "site_status": "待核",
-      "blocked_by": []
+      "site_status_scope": "common only; fuels separate",
+      "blocked_by": [],
+      "fuel_composed_statuses": {
+        "gas": "待核",
+        "electric": "待核"
+      }
     },
     "single_bath_utility": {
       "data_consistency_passed": true,
       "usage_all_states_passed": false,
-      "routine_baseline_passed": true,
+      "routine_baseline_passed": false,
       "width_summaries": {
         "500_mm": {
           "applied": false,
@@ -3503,15 +4410,20 @@
           "records_retained": 136
         }
       },
-      "workflow_passed": true,
+      "workflow_passed": false,
       "site_conditions_passed": false,
       "site_status": "待核",
-      "blocked_by": []
+      "site_status_scope": "common + candidate-local; fuel undecided; see balcony_recheck for each composed fuel result",
+      "blocked_by": [],
+      "fuel_composed_statuses": {
+        "gas": "待核",
+        "electric": "待核"
+      }
     },
     "single_bath_utility_v2": {
       "data_consistency_passed": true,
       "usage_all_states_passed": false,
-      "routine_baseline_passed": true,
+      "routine_baseline_passed": false,
       "width_summaries": {
         "500_mm": {
           "applied": false,
@@ -3751,10 +4663,258 @@
           "records_retained": 136
         }
       },
+      "workflow_passed": false,
+      "site_conditions_passed": false,
+      "site_status": "待核",
+      "site_status_scope": "common + candidate-local; fuel undecided; see balcony_recheck for each composed fuel result",
+      "blocked_by": [],
+      "fuel_composed_statuses": {
+        "gas": "待核",
+        "electric": "待核"
+      }
+    },
+    "single_bath_utility_v3": {
+      "data_consistency_passed": true,
+      "usage_all_states_passed": false,
+      "routine_baseline_passed": true,
+      "width_summaries": {
+        "500_mm": {
+          "applied": false,
+          "applicable_record_count": 136,
+          "failures": [
+            "就餐 / normal6 / standing_insufficient",
+            "岛台至餐桌 / normal6 / standing_insufficient",
+            "阳台烹饪 / cooking / standing_insufficient",
+            "客房睡眠 / luggage_open / route_blocked",
+            "客房到窗 / luggage_open / route_blocked"
+          ],
+          "records_retained": 136
+        },
+        "600_mm": {
+          "applied": false,
+          "applicable_record_count": 136,
+          "failures": [
+            "客房睡眠 / normal4 / standing_insufficient",
+            "儿童到窗 / normal4 / standing_insufficient",
+            "客房到窗 / normal4 / standing_insufficient",
+            "客房睡眠 / normal6 / standing_insufficient",
+            "就餐 / normal6 / standing_insufficient",
+            "儿童到窗 / normal6 / standing_insufficient",
+            "客房到窗 / normal6 / standing_insufficient",
+            "岛台至餐桌 / normal6 / standing_insufficient",
+            "客房睡眠 / chairs_pulled / standing_insufficient",
+            "儿童到窗 / chairs_pulled / standing_insufficient",
+            "客房到窗 / chairs_pulled / standing_insufficient",
+            "客房睡眠 / laundry_open / standing_insufficient",
+            "儿童到窗 / laundry_open / standing_insufficient",
+            "客房到窗 / laundry_open / standing_insufficient",
+            "客房睡眠 / temporary_drying / standing_insufficient",
+            "儿童到窗 / temporary_drying / standing_insufficient",
+            "客房到窗 / temporary_drying / standing_insufficient",
+            "阳台烹饪 / temporary_drying / route_blocked",
+            "客房睡眠 / cooking / standing_insufficient",
+            "儿童到窗 / cooking / standing_insufficient",
+            "客房到窗 / cooking / standing_insufficient",
+            "阳台烹饪 / cooking / standing_insufficient",
+            "客房睡眠 / luggage_open / standing_insufficient",
+            "儿童到窗 / luggage_open / standing_insufficient",
+            "客房到窗 / luggage_open / standing_insufficient",
+            "客房睡眠 / screen_lowered / standing_insufficient",
+            "儿童到窗 / screen_lowered / standing_insufficient",
+            "客房到窗 / screen_lowered / standing_insufficient"
+          ],
+          "records_retained": 136
+        },
+        "620_mm": {
+          "applied": false,
+          "applicable_record_count": 136,
+          "failures": [
+            "客房睡眠 / normal4 / standing_insufficient",
+            "儿童到窗 / normal4 / standing_insufficient",
+            "客房到窗 / normal4 / standing_insufficient",
+            "主卧到窗 / normal4 / standing_insufficient",
+            "客房睡眠 / normal6 / standing_insufficient",
+            "就餐 / normal6 / standing_insufficient",
+            "儿童到窗 / normal6 / standing_insufficient",
+            "客房到窗 / normal6 / standing_insufficient",
+            "主卧到窗 / normal6 / standing_insufficient",
+            "岛台至餐桌 / normal6 / standing_insufficient",
+            "客房睡眠 / chairs_pulled / standing_insufficient",
+            "儿童到窗 / chairs_pulled / standing_insufficient",
+            "客房到窗 / chairs_pulled / standing_insufficient",
+            "主卧到窗 / chairs_pulled / standing_insufficient",
+            "客房睡眠 / laundry_open / standing_insufficient",
+            "儿童到窗 / laundry_open / standing_insufficient",
+            "客房到窗 / laundry_open / standing_insufficient",
+            "主卧到窗 / laundry_open / standing_insufficient",
+            "客房睡眠 / temporary_drying / standing_insufficient",
+            "儿童到窗 / temporary_drying / standing_insufficient",
+            "客房到窗 / temporary_drying / standing_insufficient",
+            "主卧到窗 / temporary_drying / standing_insufficient",
+            "阳台烹饪 / temporary_drying / route_blocked",
+            "客房睡眠 / cooking / standing_insufficient",
+            "儿童到窗 / cooking / standing_insufficient",
+            "客房到窗 / cooking / standing_insufficient",
+            "主卧到窗 / cooking / standing_insufficient",
+            "阳台烹饪 / cooking / standing_insufficient",
+            "客房睡眠 / luggage_open / standing_insufficient",
+            "儿童到窗 / luggage_open / standing_insufficient",
+            "客房到窗 / luggage_open / standing_insufficient",
+            "主卧到窗 / luggage_open / standing_insufficient",
+            "客房睡眠 / screen_lowered / standing_insufficient",
+            "儿童到窗 / screen_lowered / standing_insufficient",
+            "客房到窗 / screen_lowered / standing_insufficient",
+            "主卧到窗 / screen_lowered / standing_insufficient",
+            "岛台至餐桌 / screen_lowered / start_blocked"
+          ],
+          "records_retained": 136
+        },
+        "900_mm": {
+          "applied": false,
+          "applicable_record_count": 136,
+          "failures": [
+            "会客 / normal4 / standing_insufficient",
+            "儿童睡眠 / normal4 / standing_insufficient",
+            "主卧睡眠 / normal4 / standing_insufficient",
+            "客房睡眠 / normal4 / standing_insufficient",
+            "备餐 / normal4 / start_blocked",
+            "就餐 / normal4 / standing_insufficient",
+            "洗烘 / normal4 / standing_insufficient",
+            "儿童到窗 / normal4 / standing_insufficient",
+            "客房到窗 / normal4 / standing_insufficient",
+            "主卧到窗 / normal4 / standing_insufficient",
+            "岛台至餐桌 / normal4 / standing_insufficient",
+            "阳台烹饪 / normal4 / start_blocked",
+            "单卫坐便 / normal4 / standing_insufficient",
+            "外置洗漱 / normal4 / standing_insufficient",
+            "淋浴入口 / normal4 / standing_insufficient",
+            "家政取物 / normal4 / standing_insufficient",
+            "会客 / normal6 / standing_insufficient",
+            "儿童睡眠 / normal6 / standing_insufficient",
+            "主卧睡眠 / normal6 / standing_insufficient",
+            "客房睡眠 / normal6 / standing_insufficient",
+            "备餐 / normal6 / start_blocked",
+            "就餐 / normal6 / standing_insufficient",
+            "洗烘 / normal6 / standing_insufficient",
+            "儿童到窗 / normal6 / standing_insufficient",
+            "客房到窗 / normal6 / standing_insufficient",
+            "主卧到窗 / normal6 / standing_insufficient",
+            "岛台至餐桌 / normal6 / standing_insufficient",
+            "阳台烹饪 / normal6 / start_blocked",
+            "单卫坐便 / normal6 / standing_insufficient",
+            "外置洗漱 / normal6 / standing_insufficient",
+            "淋浴入口 / normal6 / standing_insufficient",
+            "家政取物 / normal6 / standing_insufficient",
+            "会客 / chairs_pulled / standing_insufficient",
+            "儿童睡眠 / chairs_pulled / standing_insufficient",
+            "主卧睡眠 / chairs_pulled / standing_insufficient",
+            "客房睡眠 / chairs_pulled / standing_insufficient",
+            "备餐 / chairs_pulled / start_blocked",
+            "就餐 / chairs_pulled / standing_insufficient",
+            "洗烘 / chairs_pulled / standing_insufficient",
+            "儿童到窗 / chairs_pulled / standing_insufficient",
+            "客房到窗 / chairs_pulled / standing_insufficient",
+            "主卧到窗 / chairs_pulled / standing_insufficient",
+            "岛台至餐桌 / chairs_pulled / standing_insufficient",
+            "阳台烹饪 / chairs_pulled / start_blocked",
+            "单卫坐便 / chairs_pulled / standing_insufficient",
+            "外置洗漱 / chairs_pulled / standing_insufficient",
+            "淋浴入口 / chairs_pulled / standing_insufficient",
+            "家政取物 / chairs_pulled / standing_insufficient",
+            "会客 / laundry_open / standing_insufficient",
+            "儿童睡眠 / laundry_open / standing_insufficient",
+            "主卧睡眠 / laundry_open / standing_insufficient",
+            "客房睡眠 / laundry_open / standing_insufficient",
+            "备餐 / laundry_open / start_blocked",
+            "就餐 / laundry_open / standing_insufficient",
+            "洗烘 / laundry_open / standing_insufficient",
+            "儿童到窗 / laundry_open / standing_insufficient",
+            "客房到窗 / laundry_open / standing_insufficient",
+            "主卧到窗 / laundry_open / standing_insufficient",
+            "岛台至餐桌 / laundry_open / standing_insufficient",
+            "阳台烹饪 / laundry_open / start_blocked",
+            "单卫坐便 / laundry_open / standing_insufficient",
+            "外置洗漱 / laundry_open / standing_insufficient",
+            "淋浴入口 / laundry_open / standing_insufficient",
+            "家政取物 / laundry_open / standing_insufficient",
+            "会客 / temporary_drying / standing_insufficient",
+            "儿童睡眠 / temporary_drying / standing_insufficient",
+            "主卧睡眠 / temporary_drying / standing_insufficient",
+            "客房睡眠 / temporary_drying / standing_insufficient",
+            "备餐 / temporary_drying / start_blocked",
+            "就餐 / temporary_drying / standing_insufficient",
+            "洗烘 / temporary_drying / standing_insufficient",
+            "儿童到窗 / temporary_drying / standing_insufficient",
+            "客房到窗 / temporary_drying / standing_insufficient",
+            "主卧到窗 / temporary_drying / standing_insufficient",
+            "岛台至餐桌 / temporary_drying / standing_insufficient",
+            "阳台烹饪 / temporary_drying / start_blocked",
+            "单卫坐便 / temporary_drying / standing_insufficient",
+            "外置洗漱 / temporary_drying / standing_insufficient",
+            "淋浴入口 / temporary_drying / standing_insufficient",
+            "家政取物 / temporary_drying / standing_insufficient",
+            "会客 / cooking / standing_insufficient",
+            "儿童睡眠 / cooking / standing_insufficient",
+            "主卧睡眠 / cooking / standing_insufficient",
+            "客房睡眠 / cooking / standing_insufficient",
+            "备餐 / cooking / start_blocked",
+            "就餐 / cooking / standing_insufficient",
+            "洗烘 / cooking / standing_insufficient",
+            "儿童到窗 / cooking / standing_insufficient",
+            "客房到窗 / cooking / standing_insufficient",
+            "主卧到窗 / cooking / standing_insufficient",
+            "岛台至餐桌 / cooking / standing_insufficient",
+            "阳台烹饪 / cooking / standing_insufficient",
+            "单卫坐便 / cooking / standing_insufficient",
+            "外置洗漱 / cooking / standing_insufficient",
+            "淋浴入口 / cooking / standing_insufficient",
+            "家政取物 / cooking / standing_insufficient",
+            "会客 / luggage_open / standing_insufficient",
+            "儿童睡眠 / luggage_open / standing_insufficient",
+            "主卧睡眠 / luggage_open / standing_insufficient",
+            "客房睡眠 / luggage_open / standing_insufficient",
+            "备餐 / luggage_open / start_blocked",
+            "就餐 / luggage_open / standing_insufficient",
+            "洗烘 / luggage_open / standing_insufficient",
+            "儿童到窗 / luggage_open / standing_insufficient",
+            "客房到窗 / luggage_open / standing_insufficient",
+            "主卧到窗 / luggage_open / standing_insufficient",
+            "岛台至餐桌 / luggage_open / standing_insufficient",
+            "阳台烹饪 / luggage_open / start_blocked",
+            "单卫坐便 / luggage_open / standing_insufficient",
+            "外置洗漱 / luggage_open / standing_insufficient",
+            "淋浴入口 / luggage_open / standing_insufficient",
+            "家政取物 / luggage_open / standing_insufficient",
+            "会客 / screen_lowered / standing_insufficient",
+            "儿童睡眠 / screen_lowered / standing_insufficient",
+            "主卧睡眠 / screen_lowered / standing_insufficient",
+            "客房睡眠 / screen_lowered / standing_insufficient",
+            "备餐 / screen_lowered / start_blocked",
+            "就餐 / screen_lowered / standing_insufficient",
+            "洗烘 / screen_lowered / standing_insufficient",
+            "儿童到窗 / screen_lowered / standing_insufficient",
+            "客房到窗 / screen_lowered / standing_insufficient",
+            "主卧到窗 / screen_lowered / standing_insufficient",
+            "备餐至岛台 / screen_lowered / standing_insufficient",
+            "岛台至餐桌 / screen_lowered / standing_insufficient",
+            "阳台烹饪 / screen_lowered / start_blocked",
+            "单卫坐便 / screen_lowered / standing_insufficient",
+            "外置洗漱 / screen_lowered / standing_insufficient",
+            "淋浴入口 / screen_lowered / standing_insufficient",
+            "家政取物 / screen_lowered / standing_insufficient"
+          ],
+          "records_retained": 136
+        }
+      },
       "workflow_passed": true,
       "site_conditions_passed": false,
       "site_status": "待核",
-      "blocked_by": []
+      "site_status_scope": "common + candidate-local; fuel undecided; see balcony_recheck for each composed fuel result",
+      "blocked_by": [],
+      "fuel_composed_statuses": {
+        "gas": "待核",
+        "electric": "待核"
+      }
     },
     "boundary_closed": true,
     "openings_nominal_and_frame_deducted_mm": [
@@ -3881,11 +5041,19 @@
       "冰箱电源": 0.0
     },
     "original_photo_sha256": "43c38e81694929f798d9dec6b4afa3bab09e7a078de0a577d3e4ff7f97bb5153",
-    "candidate_dimension_objects": 1100,
-    "drawings": 64,
-    "tables": 33,
-    "svg_footprints": 1048,
-    "local_links": 281,
+    "v3_search": {
+      "improved": true,
+      "accepted": true,
+      "evaluated": 348,
+      "legal_geometry_trials": 93,
+      "pruned": 28,
+      "cache_hits": 102
+    },
+    "candidate_dimension_objects": 1280,
+    "drawings": 70,
+    "tables": 47,
+    "svg_footprints": 1128,
+    "local_links": 830,
     "model_reopened": true,
     "rendered_3d": false,
     "repeatability_passed": true,

@@ -18,7 +18,8 @@ def main():
   passed=result.returncode==0 and not differences
   failure_path=target/'reports/delivery.json'
   failure_details=json.loads(failure_path.read_text(encoding='utf-8')) if result.returncode and failure_path.exists() else None
-  dump('reports/clean_rebuild.json',bound({'passed':passed,'subprocess_exit':result.returncode,'compared_files':count,'compared_fuels':['gas','electric'],'stable_reports_compared':True,'differences':differences,'failure_details':failure_details,'inputs':['scripts/','data/','requirements.txt',D['source_image']],'external_project_files_used':False,'environment_dependencies':'Python+Pillow+NumPy+Blender+system Chinese font'}))
+  blender_env=blender_environment();snapshots=fuel_projection_snapshot_hashes(target if result.returncode==0 else ROOT)
+  dump('reports/clean_rebuild.json',{'revision':REV,'layout_sha256':SHA,'source_fingerprints':source_fingerprints(),'environment':blender_env,'environment_sha256':environment_digest(blender_env),'passed':passed,'build_stage':'clean','subprocess_exit':result.returncode,'compared_files':count,'comparison_manifest_sha256':comparison_manifest_sha256(ROOT),'comparison_manifest_files':len(stable_artifact_hashes(ROOT)),'compared_fuels':['gas','electric'],'stable_reports_compared':True,'fuel_projection_snapshots':snapshots,'blender_environment_sha256':environment_digest(blender_env),'differences':differences,'failure_details':failure_details,'inputs':['scripts/','data/','requirements.txt',D['source_image']],'external_project_files_used':False,'environment_dependencies':'Python+Pillow+NumPy+Blender+system Chinese font'})
   print('CLEAN_REBUILD',passed,'compared',count,'differences',differences)
   if not passed:raise RuntimeError('Clean rebuild failed; see clean_rebuild.log')
   # Bind the newly obtained independent evidence before the read-only final check.

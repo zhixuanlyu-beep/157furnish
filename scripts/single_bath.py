@@ -56,18 +56,8 @@ def review(c,data,result):
  for a,b in itertools.combinations(moving,2):
   if overlap(moving[a],moving[b]):component_hits.append([a,b])
  # Compare cabinet motion to both occupied operator and equipment door envelopes.
- cabinet_hits={}
- for n,v in data['furniture'].items():
-  if v['room']!='utility' or v['kind']!='cabinet':continue
-  x,y,w,h=v['box'];u=0;hits=set()
-  for span in v['modules']:
-   for angle in range(91):
-    a=math.radians(angle);length=span-22
-    poly=[(x+u+11+math.cos(a)*k-math.sin(a)*t,y+h-9+math.sin(a)*k+math.cos(a)*t) for k,t in [(0,-9),(length,-9),(length,9),(0,9)]]
-    for part,b in moving.items():
-     if polyhit(poly,rect(b)):hits.add(part)
-   u+=span
-  cabinet_hits[n]=sorted(hits)
+ from cabinet_geometry import motion_hits
+ cabinet_hits={n:motion_hits(v,{part:{'box':box,'z':0,'height':1800} for part,box in moving.items()}) for n,v in data['furniture'].items() if v['room']=='utility' and v['kind']=='cabinet'}
  door_ops={}
  for n in ['utility_entry','wet_entry']:
   o=openings(data)[n];hits={}
@@ -79,7 +69,7 @@ def review(c,data,result):
   door_ops[n]={k:[min(a),max(a)] for k,a in hits.items()}
  wash=data['rooms']['wash']['boxes'][0];stand=data['operations']['wash_use']['box']
  inside_wash=all(wash[0]<=x<=wash[0]+wash[2] and wash[1]<=y<=wash[1]+wash[3] for x,y in rect(stand))
- cooking={f:{'status':site_gate_summary(v['site_gates'])['status'],'site_gates':site_gate_summary(v['site_gates']),'requirements':v['requirements'],'routes':[r for r in result['routes'] if r['name']=='阳台烹饪' and r['state'] in ['normal4','laundry_open','cooking','temporary_drying']]} for f,v in D['fuel_variants'].items()}
+ cooking={f:{'status':candidate_site_summary(c,fuel=f)['status'],'site_gates':candidate_site_summary(c,fuel=f),'fuel_only_site_gates':site_gate_summary(v['site_gates']),'scope':'common + candidate-local + this fuel; other fuel is evaluated separately','requirements':v['requirements'],'routes':[r for r in result['routes'] if r['name']=='阳台烹饪' and r['state'] in ['normal4','laundry_open','cooking','temporary_drying']]} for f,v in D['fuel_variants'].items()}
  shower=shower_interior_routes(data)
- gates=site_gate_summary(c['study']['site_gates'])
- return dict(local_search=local_search,workflow=workflow,workflow_passed=workflow['passed'],data_consistency_passed=not errors,errors=errors,site_conditions_passed=gates['passed'],site_status=gates['status'],site_gates=gates['items'],wash_standing_inside=inside_wash,laundry_component_hits=component_hits,cabinet_vs_laundry=cabinet_hits,door_vs_operations=door_ops,shower_interior_routes=shower,balcony_recheck=cooking,limitations=c['study']['usage_limits']+['家政门开启途中扫过装卸站位，进出与装卸需分时','新增淋浴名义侧入口'+str(entry_width)+'，五金后净宽及现场进入体验待核','柜门与人体按平面保守包络；上柜需另核高度及碰头','静态路线门全开；关门使用另有概念流程见证，真实把手触及及厂家轨迹待核'])
+ gates=candidate_site_summary(c,data)
+ return dict(local_search=local_search,workflow=workflow,workflow_passed=workflow['passed'],data_consistency_passed=not errors,errors=errors,site_conditions_passed=gates['passed'],site_status=gates['status'],site_status_scope='common + candidate-local; fuel undecided; see balcony_recheck for each composed fuel result',site_gates=gates['items'],site_scope_summaries=gates.get('scope_summaries',{}),site_excluded_items=gates.get('excluded_items',[]),wash_standing_inside=inside_wash,laundry_component_hits=component_hits,cabinet_vs_laundry=cabinet_hits,door_vs_operations=door_ops,shower_interior_routes=shower,balcony_recheck=cooking,limitations=c['study']['usage_limits']+['家政门开启途中扫过装卸站位，进出与装卸需分时','新增淋浴名义侧入口'+str(entry_width)+'，五金后净宽及现场进入体验待核','柜门与人体按平面保守包络；上柜需另核高度及碰头','静态路线门全开；关门使用另有概念流程见证，真实把手触及及厂家轨迹待核'])

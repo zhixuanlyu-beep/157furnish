@@ -59,7 +59,7 @@ def _base_geometry(c):
     }
 
 
-def project(c, offsets):
+def project(c, offsets, derive_wash=False):
     """Return (patched candidate, resolved data) for one offset set."""
     base = _base_geometry(c)
     patched = copy.deepcopy(c)
@@ -97,6 +97,18 @@ def project(c, offsets):
     wash_room[1] = wet_y + base["half_wall"]
     wash_room[3] = base["wash_top"] - wash_room[1]
 
+    if derive_wash:
+        # The target is the real floor between the wall face and basin, rather
+        # than a fixed depth that would discard a gain from moving the wall.
+        basin = changes['furniture']['wash_basin']['box']
+        left = max(wash_room[0], basin[0])
+        right = min(wash_room[0]+wash_room[2], basin[0]+basin[2])
+        stand = [left, wash_room[1], right-left, basin[1]-wash_room[1]]
+        source = '由候选新墙内侧、洗漱台实体及房间交集推导；非实测'
+        status = '概念派生可用地面，墙厚与设备尺寸待现场复核'
+        changes['operations']['wash_use'].update(box=stand, source=source, status=status)
+        changes['routes']['外置洗漱'].update(target_box=list(stand),
+            end=[left+(right-left)/2, stand[1]+stand[3]/2], source=source, status=status)
     resolved = candidate_data(patched, validate=False)
     errors = validate_data(resolved, base=D, candidate=patched)
     new_rooms = {"utility", "wash", "wet"}

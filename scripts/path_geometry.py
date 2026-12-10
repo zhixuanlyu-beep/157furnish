@@ -1,5 +1,6 @@
 """Exact rectilinear square-body routes; no pixel/grid snapping or 3D rendering."""
 import heapq,math
+from collections import deque
 import numpy as np
 
 EPS=1e-7
@@ -35,6 +36,7 @@ class RouteContext:
  def __init__(self,footprint,obstacles,width,points=(),targets=()):
   self.footprint=footprint;self.obstacles=obstacles;self.width=width;self.r=width/2
   self.signature=geometry_signature(footprint,obstacles,width)
+  self.target_domains={tuple(center_domain(end,target,width)) for end,target in targets}
   r=self.r;self.blockers=list(obstacles.values())+outside_rectangles(footprint)
   xmin=min(b[0] for b in footprint);xmax=max(b[0]+b[2] for b in footprint)
   ymin=min(b[1] for b in footprint);ymax=max(b[1]+b[3] for b in footprint)
@@ -70,6 +72,22 @@ class RouteContext:
    vc=np.minimum(vc,np.maximum(dx,dy))
   self.horizontal=hc-r;self.vertical=vc-r
   self._trees={}
+  self._target_components={}
+
+ def target_reachable(self,start,end,target=None):
+  """Exact graph connectivity to any legal target, cached across holding points."""
+  domain=tuple(center_domain(end,target,self.width));a,b,c,d=domain
+  if domain not in self._target_components:
+   xx,yy=np.meshgrid(self.xs,self.ys)
+   reached=self.free&(xx>=a-EPS)&(xx<=b+EPS)&(yy>=c-EPS)&(yy<=d+EPS)
+   queue=deque(zip(*reached.nonzero()));ny,nx=self.free.shape
+   while queue:
+    iy,ix=queue.popleft()
+    for jy,jx,edge in ((iy,ix+1,self.horizontal[iy,ix] if ix+1<nx else -1),(iy,ix-1,self.horizontal[iy,ix-1] if ix else -1),(iy+1,ix,self.vertical[iy,ix] if iy+1<ny else -1),(iy-1,ix,self.vertical[iy-1,ix] if iy else -1)):
+     if edge>=-EPS and not reached[jy,jx] and self.free[jy,jx]:reached[jy,jx]=True;queue.append((jy,jx))
+   self._target_components[domain]=reached
+  ix=self.xindex.get(start[0]);iy=self.yindex.get(start[1])
+  return ix is not None and iy is not None and bool(self._target_components[domain][iy,ix])
 
  def _tree(self,s):
   """Reuse one complete widest-path tree for routes with the same exact start."""
@@ -97,7 +115,7 @@ class RouteContext:
 
  def contains_query(self,start,end,target):
   a,b,c,d=center_domain(end,target,self.width)
-  return start[0] in self.xindex and start[1] in self.yindex and all(v in index for v,index in [(a,self.xindex),(b,self.xindex),(c,self.yindex),(d,self.yindex)])
+  return start[0] in self.xindex and start[1] in self.yindex and (tuple((a,b,c,d)) in self.target_domains or all(v in index for v,index in [(a,self.xindex),(b,self.xindex),(c,self.yindex),(d,self.yindex)]))
 
  def route(self,start,end,target=None):
   domain=center_domain(end,target,self.width);a,b,c,d=domain

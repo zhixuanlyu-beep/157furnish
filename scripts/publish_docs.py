@@ -18,7 +18,7 @@ def evidence(v):
  return "；".join((str(x) if isinstance(x,str) else str(x.get("id",x.get("topic",x.get("requirement","记录"))))+":"+str(x.get("status","待核"))) for x in items)
 
 def gate_lines(gates):
- return ["- "+g["requirement"]+"；状态 "+g.get("evaluated_status",g.get("status","待核"))+"；"+evidence(g) for g in gates]
+ return ["- "+g.get("requirement",g.get("required","条件文本未记录"))+"；状态 "+g.get("evaluated_status",g.get("status","待核"))+"；"+evidence(g) for g in gates]
 
 def readable_records(value):
  if isinstance(value,dict):return "；".join(str(k)+"："+readable_records(v) for k,v in value.items() if v) or "无"
@@ -81,10 +81,59 @@ def local_search_lines(value):
  lines += ['- '+s for s in value.get('search_limitations',[])]
  return lines
 
+def v3_research_lines(review,candidate):
+ value=review.get('v3_research')
+ if value is None:return ["### v3研究","","报告未记录；等待全量重建生成。"]
+ status=value.get('status','状态未记录')
+ accepted=value.get('accepted')
+ improved=value.get('improved')
+ lines=["### v3研究（本轮搜索）","","- 结论："+status+"。","- 改善："+("是" if improved else "否")+"；采用为独立v3候选："+("是" if accepted else "否")+"；结果候选："+str(value.get('candidate_id','未记录'))+"。",
+  "- 评估对象："+str(value.get('evaluated','未记录'))+"；合法几何试点 "+str(value.get('legal_geometry_trials','未记录'))+"，剪枝 "+str(value.get('pruned','未记录'))+"，缓存复用 "+str(value.get('cache_hits','未记录'))+"。",
+  "- 证据：["+value.get('evidence_path','reports/single_bath_v3_search.json')+"](../"+value.get('evidence_path','reports/single_bath_v3_search.json')+")。"]
+ if value.get('basket_summary'):
+  b=value['basket_summary'];lines.append("- 放篮流程：通过 "+str(b.get('passed_count',0))+"/"+str(b.get('total_count',0))+"；按宽度 "+readable_records(b.get('by_width',{}))+"。")
+ baseline=value.get('baseline') or {};best=value.get('best') or {}
+ if baseline and best:
+  bscore=baseline.get('score',{});sscore=best.get('score',{})
+  lines.append("- 500必要流程：基准 "+("通过" if bscore.get('mandatory_500_passed') else "未通过")+" → 最佳 "+("通过" if sscore.get('mandatory_500_passed') else "未通过")+"。")
+  lines.append("- 放篮通过档数："+str(bscore.get('basket_passed_count','未记录'))+" → "+str(sscore.get('basket_passed_count','未记录'))+"；620放篮："+("通过" if bscore.get('basket_620_passed') else "未通过")+" → "+("通过" if sscore.get('basket_620_passed') else "未通过")+"。")
+  lines.append("- 五条620局部静态路线："+str(bscore.get('passed_620_count','未记录'))+"/5 → "+str(sscore.get('passed_620_count','未记录'))+"/5；保守余量："+str(bscore.get('conservative_margin_mm','未记录'))+" → "+str(sscore.get('conservative_margin_mm','未记录'))+"毫米。")
+  if best.get('offsets') is not None:lines.append("- 最佳移动："+readable_records(best.get('offsets',{}))+"；柜门模式："+str(best.get('mode','未记录'))+"。")
+ lines += ["- 搜索边界与取舍："+readable_records(value.get('scoring',{}).get('priority',[]))]
+ lines += ["- "+s for s in value.get('search_limitations',[])]
+ return lines
+
+def basket_workflows_lines(review):
+ flows=review.get('basket_workflows')
+ if flows is None:return ["### 放篮操作流程","","报告未记录；等待全量重建生成。"]
+ if not flows:return ["### 放篮操作流程","","本候选未定义概念篮。"]
+ lines=["### 放篮操作流程","","- 600×400毫米概念篮：两个轴向摆放、600/620毫米分别核验；篮子落地后持续作为实体障碍，重新提取后才恢复携篮包络。"]
+ for f in flows:
+  identity=str(f.get('width_mm',''))+"mm / "+str(f.get('orientation',''))
+  if f.get('passed'):
+   box=f.get('basket_box');lines.append("- "+identity+"：通过；篮位 X"+str(box[0])+" Y"+str(box[1])+" "+str(box[2])+"×"+str(box[3])+"。")
+  else:
+   failures=f.get('failed_placement_attempts',[]);reasons=[]
+   for a in failures:
+    reason=a.get('failure') or a.get('reason') or '未记录'
+    if reason not in reasons:reasons.append(reason)
+   lines.append("- "+identity+"：未通过；有限放篮位置失败类型："+("、".join(reasons) or "未记录")+"。不证明连续位置或联动动作不可能。")
+ source=flows[0].get('source') if flows else None;status=flows[0].get('dimension_status') if flows else None
+ if source:lines.append("- 来源："+str(source)+"；状态："+str(status or '未记录')+"。")
+ return lines
+
+def candidate_site_summary_lines(c,data):
+ gates=candidate_site_summary(c,data)
+ lines=["状态："+gates["status"]+"；必要条件待核："+("、".join(gates["pending"]) if gates["pending"] else "无")+"；不成立："+("、".join(gates["blocked_by"]) if gates["blocked_by"] else "无")+"。任一必要条件不成立即方案受阻。共同条件、候选局部条件与燃料条件分别判断；燃气和电灶不要求同时成立。"]
+ lines.append("- 范围汇总："+readable_records(gates.get("scope_summaries",{})))
+ if gates.get("excluded_items"):lines.append("- 未纳入范围的条件："+readable_records(gates["excluded_items"]))
+ lines += gate_lines(gates["items"])
+ return lines
+
 def _single_bath_doc(c):
  candidate=c["id"];legacy=candidate=="single_bath_utility";data=candidate_data(c);u=read_report("reports/usage_"+candidate+".json");r=u["study_review"];wc=u["wc_clearances"]["single_wc"]
  from single_bath import layout_description
- gates=site_gate_summary(c["study"]["site_gates"])
+ gates=candidate_site_summary(c,data)
  required_hits={n:v for n,v in u["operation_fixed_hits"].items() if v and data["operations"][n].get("required",True)}
  optional_hits={n:v for n,v in u["operation_fixed_hits"].items() if v and not data["operations"][n].get("required",True)}
  route_states=["normal4","laundry_open","cooking","temporary_drying"];route_names=list(c["changes"]["routes"])+["阳台烹饪"]
@@ -106,19 +155,43 @@ def _single_bath_doc(c):
  lines += ["","洗烘开启件与操作者："+("无互撞" if not r["laundry_component_hits"] else "、".join("/".join(x) for x in r["laundry_component_hits"]))+"。家政柜门对装卸包络："+("无命中" if not any(r["cabinet_vs_laundry"].values()) else readable_records(r["cabinet_vs_laundry"]))+"。","必要操作实体命中："+readable_records(required_hits)+"。非必要操作实体命中（保留限制）："+readable_records(optional_hits)+"。","洗漱站位完全在洗漱区："+("是" if r["wash_standing_inside"] else "否"),""]
  lines += ["使用限制与错时："] + ["- "+x for x in r["limitations"]]
  flow=workflow_data(r);lines += ["","### 操作流程与让位","",workflow_summary(flow),"","逐步结果："]+workflow_step_lines(flow.get('workflows'))+["","完整步骤、失败原因、余量、来源与轨迹说明见[操作流程表](../tables/"+table_name("操作流程")+");失败表示未找到静态让位或路线见证，不证明所有联动动作不可能。"]
- lines += ["","### 局部几何搜索",""]+local_search_lines(local_search_data(r))
- lines += ["","## 专业与现场条件","","状态："+gates["status"]+"；必要条件待核："+("、".join(gates["pending"]) if gates["pending"] else "无")+"；不成立："+("、".join(gates["blocked_by"]) if gates["blocked_by"] else "无")+"。任一必要条件不成立即方案受阻。"] + gate_lines(gates["items"])
+ lines += [""] + basket_workflows_lines(r)+["","完整放篮流程、失败位置、来源与状态见[放篮流程表](../tables/"+("单卫放篮流程.csv" if legacy else "单卫放篮流程_"+candidate+".csv")+")。"]
+ lines += ["","### 局部几何搜索（历史v1→v2）",""]+local_search_lines(local_search_data(r))
+ lines += [""] + v3_research_lines(r,candidate)+["","完整搜索证据见[单卫v3研究表](../tables/"+("单卫v3研究.csv" if legacy else "单卫v3研究_"+candidate+".csv")+")及[核验JSON](../reports/single_bath_v3_search.json)。"]
+ lines += ["","## 专业与现场条件",""]+candidate_site_summary_lines(c,data)
  lines += ["","## 阳台迁灶复核","","洗烘和关联水电接口已迁入家政。迁出释放西端设备及装卸空间，东端烹饪与晾晒仍按各状态重新计算，结果见上表。端窗、合法排烟、燃气许可或电灶容量等既有条件仍未确认；不默认迁出洗烘即允许迁灶。"]
  for fuel,v in D["fuel_variants"].items():
-  summary=site_gate_summary(v["site_gates"]);lines.append("- "+v["label"]+"："+summary["status"]+"；待核 "+"、".join(summary["pending"])+"；不成立 "+"、".join(summary["blocked_by"])+"。")
+  composed=r["balcony_recheck"][fuel];summary=composed["site_gates"]
+  lines.append("- "+v["label"]+"（共同＋候选局部＋本燃料）："+summary["status"]+"；待核 "+"、".join(summary["pending"])+"；不成立 "+"、".join(summary["blocked_by"])+"。")
+  fuel_only=composed.get("fuel_only_site_gates",{});lines.append("  - 仅燃料自身条件："+fuel_only.get("status","未记录")+"；范围为 "+composed.get("scope","燃料条件")+"。另一燃料分别判断，不要求同时成立。")
  lines += ["","布局 SHA256："+SHA]
  (ROOT/('docs/single-bath.md' if legacy else 'docs/single-bath-'+candidate+'.md')).write_text('\n'.join(lines)+'\n',encoding='utf-8')
 
 def single_bath_docs():
  for c in D["candidates"]:
   if c.get("study"):_single_bath_doc(c)
+
+def single_bath_comparison_doc():
+ lines=["# 单卫候选集中比较（v1 / v2 / v3）","","三者均为独立研究候选，不覆盖R2推荐。数据一致性、使用检查与现场条件分别判断；错时顺序与完整证据见各候选页。","","| 候选 | 数据一致性 | 静态500 | 流程500 | 600放篮 | 620放篮 | 五条620局部 | 保守余量mm | 移动量mm | 现场条件 | 失败步骤/条件 |","| --- | --- | --- | --- | --- | --- | ---: | ---: | ---: | --- | --- |"]
+ for cid in ('single_bath_utility','single_bath_utility_v2','single_bath_utility_v3'):
+  c=next((x for x in D['candidates'] if x['id']==cid),None)
+  if c is None:continue
+  usage=read_report('reports/usage_'+cid+'.json');r=usage['study_review'];flow=workflow_data(r);metrics=r.get('candidate_metrics') or {};static=metrics.get('static') or {};score=metrics.get('score') or {}
+  static500='通过' if static.get('mandatory_500_static_passed') else '未通过/未记录'
+  flow500='通过' if flow.get('passed') else '存在失败'
+  baskets=r.get('basket_summary') or {};by_width=baskets.get('by_width',{})
+  site=candidate_site_summary(c);site_status=site['status']
+  failed='；'.join(s.get('step','') for w in flow.get('workflows',[]) for s in w.get('steps',[]) if not s.get('passed') and s.get('required',True)) or '无'
+  if site['blocked_by']:failed+='；现场不成立：'+'、'.join(site['blocked_by'])
+  elif site['pending']:failed+='；现场待核：'+'、'.join(site['pending'])
+  link='[详情](single-bath.md)' if cid=='single_bath_utility' else '[详情](single-bath-'+cid+'.md)'
+  lines.append('| '+' | '.join([c['label']+link,'通过' if r.get('data_consistency_passed') else '未通过',static500,flow500,'通过' if by_width.get('600') else '未通过/未记录','通过' if by_width.get('620') else '未通过/未记录',str(score.get('passed_620_count','未记录'))+'/5',str(score.get('conservative_margin_mm','未记录')),str(static.get('move_abs_mm','未记录')),site_status,failed])+' |')
+ lines += ['','移动量：v1、v2相对v1，v3相对v2；不是全案累计移动量。','[v3搜索与放篮完整证据](../reports/single_bath_v3_search.json)；[核验清单](../reports/manifest.json)。']
+ lines += ['','移动量口径：v1为自身基准；v2相对v1；v3相对v2（见candidate_metrics.offset_basis）。']
+ write('docs/single-bath-comparison.md','\n'.join(lines))
 def main():
  single_bath_docs()
+ single_bath_comparison_doc()
  U=read_report('reports/usage.json');I=read_index();C=read_report('reports/comparison.json')['candidates']
  models={f:json.loads((ROOT/('reports/model_verification_'+f+'.json')).read_text(encoding='utf-8')) for f in D['fuel_variants']}
  conditions=[
@@ -138,14 +211,18 @@ def main():
  ('14','日照与投影','北京气候假设、图示北向、外遮挡、窗帘、投射比及眼点','二维点射线非日照合规、照度或投影选型承诺'),
  ('15','家庭与预算','儿童防夹防坠、锚固圆角及桌椅试坐；165cm主厨为继承参数','其他身高、预算及产品型号未核，不补造'),
  ('16','独立单卫候选','三空间整体重分；拟拆两卫中隔墙与储物西墙、新家政入口、套卫及储物侧门封闭；排污立管、洗烘接口排风噪声检修待核','原储物纳入湿区须确认防水、楼板和楼下条件；任一必要条件不成立则方案受阻；R2推荐保持不变，详见single-bath.md')]
- recommended_gates=[g for g in D['site_conditions'] if g['id'] not in ('09','16')]
- onsite=site_gate_summary(recommended_gates)
- dump('reports/onsite_conditions.json',bound({'passed':onsite['passed'],'status':onsite['status'],'reason':onsite_reason(onsite),'items':onsite['items'],'blocked_by':onsite['blocked_by'],'pending':onsite['pending']}))
- table('现场待核.csv',['编号','专题','所需确认','条件不成立时','状态','证据','来源','适用范围'],[[v['id'],v['topic'],v['required'],v['decision'],v.get('evaluated_status',v['status']),evidence(v),v.get('source','未记录来源'),'R2推荐必要条件' if v['id'] not in ('09','16') else ('09：干岛可选；16：单卫候选专属')] for v in onsite['items']])
+ recommended=next(c for c in D['candidates'] if c['id']=='recommended')
+ # Modern common-only summary; fuels are composed separately and never required
+ # together. Legacy raw lists remain visible for compatibility.
+ onsite=candidate_site_summary(recommended)
+ fuel_results={f:candidate_site_summary(recommended,fuel=f) for f in D['fuel_variants']}
+ legacy_recommended=site_gate_summary([g for g in D['site_conditions'] if g['id'] not in ('03','04','09','16')])
+ dump('reports/onsite_conditions.json',bound({'passed':onsite['passed'],'status':onsite['status'],'reason':onsite_reason(onsite),'items':onsite['items'],'blocked_by':onsite['blocked_by'],'pending':onsite['pending'],'scope':'common only; fuel results are separate','fuel_results':{f:{'status':v['status'],'passed':v['passed'],'blocked_by':v['blocked_by'],'pending':v['pending']} for f,v in fuel_results.items()},'legacy_raw_summary':legacy_recommended}))
+ table('现场待核.csv',['编号','专题','所需确认','条件不成立时','状态','证据','来源','适用范围'],[[v['id'],v.get('original_topic',v['topic']),v.get('requirement',v['required']),v['decision'],v.get('evaluated_status',v['status']),evidence(v),v.get('source','未记录来源'),v.get('scope_reason','R2推荐共同必要条件')] for v in onsite['items']])
  write('docs/constraints.md','# R2 现场条件与使用边界\n\n用于设计深化，不作施工、拆墙或柜体下单依据。\n\n'+'\n\n'.join('## '+v['id']+' '+v['topic']+'\n\n'+v['required']+'。'+v['decision']+'。状态：'+v.get('evaluated_status',v['status'])+'；'+evidence(v)+'。' for v in D['site_conditions']))
  improvements=[('客餐厨','独立厨房、共享桌挤岛前','拟拆两隔墙；干岛＋常规餐桌兼学习'),('阳台','标签框与实际墙内侧不同、设备中置','墙内侧净深'+str(D['balcony']['net_box'][3])+'毫米；两端设备、两入口、可关闭分隔'),('坐便','原南向前距不足','朝西；前方目标、侧向和擦洗分别核验'),('主卧','原床尾空间不足','调整床位，含头板床架，实测及使用另核'),('客房','固定行李架挤床侧','撤架；床下收起与床尾展开分状态'),('储物间','深架容量误导','入口浅储物；深处不计容量'),('儿童成长','换床后旧终点失效','床、桌椅、活动及目标区一起变更'),('检查','单点路线、推拉只核停放','目标区域、坐便前距、推拉全过程、设备与人员分开')]
  table('R1到R2改进.csv',['专题','R1','R2'],improvements)
- table('燃料条件.csv',['变体','状态','条件'],[[v['label'],site_gate_summary(v['site_gates'])['status'],'；'.join(v['requirements'])] for v in D['fuel_variants'].values()])
+ table('燃料条件.csv',['变体','状态','条件','范围'],[[v['label'],fuel_results[f]['status'],'；'.join(v['requirements']),'共同＋候选局部＋本燃料；另一燃料分别判断'] for f,v in D['fuel_variants'].items()])
  table('功能站位.csv',['操作','必要','400站位可达','状态','目标区'],[[n,v['required'],v['reachable'],v['status'],str(v['box'])] for n,v in U['function_access'].items()])
  table('坐便前距.csv',['坐便','前距mm','最低mm','目标mm','限制实体','达到最低'],[[n,v['front_mm'],600,750,v['limiter'],v['passed']] for n,v in U['wc_clearances'].items()])
  table('推拉全过程.csv',['门','实体命中','越界样本','停放框'],[[n,str(v['hits']),str(v['outside_samples']),str(v['parked_box'])] for n,v in U['sliding_sweep'].items()])
@@ -179,18 +256,27 @@ def main():
  for c in C:
   usage=read_report('reports/usage.json' if c['id']=='recommended' else 'reports/usage_'+c['id']+'.json')
   consistency=usage.get('study_review',{}).get('data_consistency_passed',True)
-  site=site_gate_summary(c.get('study',{}).get('site_gates',recommended_gates))
+  site=candidate_site_summary(c)
   design.append('| '+' | '.join([c['label'],'通过' if consistency else '未通过','通过概念检查' if usage['routine_baseline_passed'] else '存在失败','通过' if usage['usage_passed'] else '存在失败',site['status']])+' |')
- if any(c['id']=='single_bath_utility_v2' for c in C):
-  v2=next(c for c in D['candidates'] if c['id']=='single_bath_utility_v2');shift=v2['study']['local_adjustment']['offsets']['wet_entry_x']
-  design += ['','单卫v2将湿区入口'+('西移' if shift<0 else '东移')+str(abs(shift))+'毫米，另存[独立候选](single-bath-single_bath_utility_v2.md)。原候选和R2推荐保留；620毫米洗漱及部分柜门使用仍有失败。']
+ design += ['','## 单卫候选集中比较（v1 / v2 / v3）','','| 候选 | 数据一致性 | 500必要流程 | 600/620放篮 | 五条620局部 | 保守余量mm | 移动量mm | 失败步骤/条件 |','| --- | --- | --- | --- | ---: | ---: | ---: | --- |']
+ for c in C:
+  if c['id'] not in ('single_bath_utility','single_bath_utility_v2','single_bath_utility_v3'):continue
+  usage=read_report('reports/usage_'+c['id']+'.json');r=usage['study_review'];flow=workflow_data(r);metrics=r.get('candidate_metrics') or {};static=metrics.get('static') or {};score=metrics.get('score') or {}
+  failed_steps='；'.join(s.get('step','') for w in flow.get('workflows',[]) for s in w.get('steps',[]) if not s.get('passed') and s.get('required',True)) or '无'
+  baskets=r.get('basket_summary') or {}
+  basket_text=(str(baskets.get('by_width',{}).get('600',0))+'/'+str(baskets.get('by_width',{}).get('620',0))+'档') if baskets else '未记录'
+  site=candidate_site_summary(next(x for x in D['candidates'] if x['id']==c['id']))
+  if site['blocked_by']:failed_steps+='；现场不成立：'+'、'.join(site['blocked_by'])
+  elif site['pending']:failed_steps+='；现场待核：'+'、'.join(site['pending'])
+  design.append('| '+' | '.join([c['label'],'通过' if r.get('data_consistency_passed') else '未通过','通过' if flow.get('passed') else '存在失败',basket_text,str(score.get('passed_620_count','未记录'))+'/5',str(score.get('conservative_margin_mm','未记录')),str(static.get('move_abs_mm','未记录')),failed_steps])+' |')
+ design += ['','v1为原始整体重分，v2为湿区入口微调，v3为采用搜索结果后的独立候选；三者均不覆盖R2推荐。移动量：v1、v2相对v1，v3相对v2。错时顺序、完整步骤与证据见各候选页及[核验清单](../reports/manifest.json)。']
  growth=candidate_data(next(c for c in D['candidates'] if c['id']=='A_growth'))
  design += ['', '## 逐室使用', '', 'B床架'+furniture_dimensions(D,'bedB')+'，床垫'+str(D['furniture']['bedB']['mattress'])+'毫米。衣柜'+furniture_dimensions(D,'wardB')+'；日常挂衣、床品及季节性收纳分别计容量，床头抽屉单列。实际床尾与侧边使用余量见图表并须实测。', '', 'A床架'+furniture_dimensions(D,'bedA')+'。成长候选床架'+furniture_dimensions(growth,'bedA')+'、学习桌'+furniture_dimensions(growth,'deskA')+'；照护、拉椅、活动及窗路一起核，西床侧不作为必要照护边。', '', 'C床架'+furniture_dimensions(D,'bedC')+'。行李床下收起与床尾展开分状态，与取衣及床尾操作错时；站位和连续包络路线分别报告。', '', '两卫淋浴：'+furniture_dimensions(D,'showerA')+' / '+furniture_dimensions(D,'showerB')+'。坐便朝西，前方、两侧和擦洗分别核验；坑距、排污迁移、地漏、防水与隔断五金仍待核。', '', '入口储物'+furniture_dimensions(D,'storage')+'，深处不可达空间不计容量。鞋柜'+furniture_dimensions(D,'shoe')+'按鞋层板与正面挂钩计，普通横挂容量不计。', '', '卷幕、窗路、咖啡柜学习用品与电源位置见尺寸来源及操作图表；眼点、投射比和使用姿势须试验。', '', '## 阳台及回退', '', '长边连续设备深度'+str(D['furniture']['laundry']['box'][2])+'毫米时，概念通道为'+str(D['balcony']['net_box'][3]-D['furniture']['laundry']['box'][2])+'毫米，不采用连续排满。端窗不燃内衬、支承、防水保温、排烟接管与检修均待专业确认。燃气和电灶分别核条件，不默认外立面直排。', '', '回退保留原厨房附近灶与关闭隔墙，撤岛、冰箱及高柜回原区；其错时和专业条件另列，不替代主方向。', '', '暖白、木色、少量绿色。模型保留材质、灯光、相机和概念动画，不执行三维渲染，不供施工或下单。']
  write('docs/design.md','\n'.join(design))
  ml=' · '.join(f'[{v["label"]} Blender](model/157furnish_R2_{f}.blend) / [GLB](model/157furnish_R2_{f}.glb)' for f,v in D['fuel_variants'].items())
  write('README.md',f'''# 157furnish · R2
 
-三房两卫、客餐厨一体化及阳台迁灶条件研究。[原单卫候选](docs/single-bath.md)与[入口微调v2候选](docs/single-bath-single_bath_utility_v2.md)独立保留，R2继续推荐。先打开[离线方案册](docs/方案册.html)、[设计取舍](docs/design.md)、[核验摘要](docs/verification.md)及[现场条件](docs/constraints.md)。
+三房两卫、客餐厨一体化及阳台迁灶条件研究。[原单卫候选](docs/single-bath.md)、[入口微调v2候选](docs/single-bath-single_bath_utility_v2.md)与[采用搜索结果的v3候选](docs/single-bath-single_bath_utility_v3.md)独立保留，集中比较见[单卫候选比较](docs/single-bath-comparison.md)。R2继续推荐。先打开[离线方案册](docs/方案册.html)、[设计取舍](docs/design.md)、[核验摘要](docs/verification.md)及[现场条件](docs/constraints.md)。
 
 - {len(I)}张可编辑SVG及同源PNG：[图纸](drawings/svg)，按实际内容编索引。
 - {ml}。
@@ -211,9 +297,9 @@ python scripts/validate_delivery.py
 python scripts/validate_delivery.py --check
 ```
 
-依赖Python、requirements.txt内Pillow/NumPy、Blender及中文msyh.ttc。无网络与兄弟参考项目依赖。顺序：回归、使用检查、两燃料模型及独立重开Blender/GLB、二维图表、文档、交付核验。clean_rebuild仅复制scripts、data、requirements及原照片至本项目reports隔离目录，检查绝对路径后清理。
+依赖Python、requirements.txt内Pillow/NumPy、Blender及中文msyh.ttc。无网络与兄弟参考项目依赖。顺序：回归、使用检查（含single_bath_v3_search.py搜索与single_bath_basket.py放篮流程）、两燃料模型及独立重开Blender/GLB、二维图表、文档、交付核验。clean_rebuild仅复制scripts、data、requirements及原照片至本项目reports隔离目录，检查绝对路径后清理。
 
-重复构建比较SVG/PNG/CSV/文档及实际模型投影快照，不承诺二进制逐字节相同。投影校验包含build_model.py、verify_model.py及common.py依赖，并绑定全源指纹，过期拒绝。所有修改后须全量rebuild；不手改生成产物。保留使用失败与现场条件，不能用一致性通过覆盖使用失败。
+重复构建比较SVG/PNG/CSV/文档及实际模型投影快照，不承诺二进制逐字节相同。投影校验包含build_model.py、verify_model.py、common.py及cabinet_geometry.py依赖，绑定全源指纹与分阶段环境指纹（宿主与Blender分别记录，python -O不算环境变化），过期拒绝。所有修改后须全量rebuild；不手改生成产物。保留使用失败与现场条件，不能用一致性通过覆盖使用失败。仍禁止三维渲染。
 
 FURNISH_FUEL选择燃料，正常重建自动生成两套。Blender保留材质、灯光、7相机、动画及隐藏Inspection_Envelopes/Ceilings/Dining_6_extra。帧1关闭、90开启，柜门转动、推拉分轨、抽屉450、设备面板600为概念服务空间，非厂家轨迹。GLB四人静态实体不含六人加椅、检查层和顶棚。模型验证临时启用隐藏层，不另存；读取实际网格世界包围盒，不复制JSON冒充验证。
 
@@ -235,7 +321,7 @@ R2使用中文微软雅黑，SVG/PNG共用二维原语与裁剪范围。总图�
 ''')
  page=(ROOT/'docs/方案册.html').read_text(encoding='utf-8');links=''.join(f'<li><a href="../tables/{html.escape(p.name)}">{html.escape(p.name)}</a></li>' for p in sorted((ROOT/'tables').glob('*.csv')))
  page=re.sub(r'<h2>表格</h2><ul>.*?</ul>','<h2>表格</h2><ul>'+links+'</ul>',page,flags=re.S).replace('三房两卫 · 可关闭厨房 · 无水岛台 · 两处淋浴','三房两卫 · 客餐厨一体 · 阳台两燃料并列条件案').replace('固定实体及500单人基线通过不等于全部使用通过','数据一致性通过不等于使用通过')
- intro='<section><p><a href="single-bath.md">新增单卫＋家政整体重分候选：二维图、使用核验及现场条件</a>；R2推荐与模型保持独立。</p><h2>R1 → R2 改进</h2><table><tr><th>专题</th><th>R1</th><th>R2</th></tr>'+''.join('<tr>'+''.join('<td>'+html.escape(x)+'</td>' for x in row)+'</tr>' for row in improvements)+'</table><p>固定实体冲突 '+str(len(U['fixed_hits']))+' 项；日常500基线'+('通过概念检查' if U['routine_baseline_passed'] else '存在未通过项')+'；全状态使用'+('通过' if U['usage_passed'] else '未全部通过')+'；现场条件见状态表。</p>'
+ intro='<section><p><a href="single-bath.md">新增单卫＋家政整体重分候选：二维图、使用核验及现场条件</a>；<a href="single-bath-comparison.md">v1/v2/v3集中比较</a>；R2推荐与模型保持独立。</p><h2>R1 → R2 改进</h2><table><tr><th>专题</th><th>R1</th><th>R2</th></tr>'+''.join('<tr>'+''.join('<td>'+html.escape(x)+'</td>' for x in row)+'</tr>' for row in improvements)+'</table><p>固定实体冲突 '+str(len(U['fixed_hits']))+' 项；日常500基线'+('通过概念检查' if U['routine_baseline_passed'] else '存在未通过项')+'；全状态使用'+('通过' if U['usage_passed'] else '未全部通过')+'；现场条件见状态表。</p>'
  intro+='<p>现场条件：'+onsite['status']+'；必要待核 '+('、'.join(onsite['pending']) if onsite['pending'] else '无')+'；不成立 '+('、'.join(onsite['blocked_by']) if onsite['blocked_by'] else '无')+'。</p>'
  intro+=''.join(f'<p>{v["label"]}：<a href="../model/157furnish_R2_{f}.blend">Blender</a> · <a href="../model/157furnish_R2_{f}.glb">GLB</a>；'+html.escape('、'.join(v['requirements']))+'</p>' for f,v in D['fuel_variants'].items())+'</section>'
  page=page.replace('<details>',intro+'<details>',1).replace('li{margin:5px}','li{margin:5px}td,th{border:1px solid #bbc7b8;padding:10px;text-align:left}table{border-collapse:collapse;width:100%}figure#06-single-demolition{break-before:page}')

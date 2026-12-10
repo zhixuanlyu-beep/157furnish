@@ -179,35 +179,20 @@ def verify(data=D,full=True):
   solved=exact_route(data,400,approach_start,[b[0]+b[2]/2,b[1]+b[3]/2],b,'normal4',obstacles=approach_obstacles,context=approach_context)
   out['function_access'][n]=dict(reachable=solved['reachable'],required=required,status=solved['status'],failure_kind=solved.get('failure_kind'),standing_feasible=solved.get('standing_feasible'),margins=solved.get('margins'),method=solved.get('method','exact_orthogonal'),box=b,path=solved['path'],standing_envelope_mm=400,note='400为原地站位概念，不代替500单人、600携篮、620目标或900拓展路线')
  out['wc_clearances']=wc_clearances(data)
- # Cabinet leaves sampled at 1 degree; drawer swept rectangles include 450mm extension.
+ # Static and workflow checks share the same adjacent cabinet sweep geometry.
+ from cabinet_geometry import motion_hits
  out['cabinet_motion_hits']={}
+ cabinet_solids={**walls(data),**{k:f for k,f in data['furniture'].items() if f['kind'] not in ('shower','screen')}}
  for n,v in data['furniture'].items():
   if v['kind']!='cabinet':continue
-  x,y,w,h=v['box'];front=v['front'];span=w if front in ['north','south'] else h;u=0;hits=set()
-  for ww,use in zip(v.get('modules',[]),v.get('contents',[])):
-   if v.get('door_type')=='sliding':
-    shift=ww*.5*(1 if u+ww*1.5<=span else -1)
-    for fraction in range(101):
-     off=u+2+shift*fraction/100
-     b=[x+off,y,ww-4,18] if front=='south' else [x+off,y+h-18,ww-4,18] if front=='north' else [x,y+off,18,ww-4] if front=='west' else [x+w-18,y+off,18,ww-4]
-     if off<0 or off+ww-4>span:hits.add('outside_cabinet_track')
-     for k,f in obs.items():
-      if k!=n and overlap(b,f['box']):hits.add(k+'_sliding')
-   else:
-    leaves=2 if ww>650 else 1
-    for j in range(leaves):
-     start=u+j*ww/leaves+11;length=ww/leaves-22
-     if front in ['south','north']:px,py=x+start,y+9 if front=='south' else y+h-9;a0=0;sgn=-1 if front=='south' else 1
-     else:px,py=x+9 if front=='west' else x+w-9,y+start;a0=math.pi/2;sgn=1 if front=='west' else -1
-     for angle in range(91):
-      a=a0+math.radians(sgn*angle);ux,uy=math.cos(a),math.sin(a);vx,vy=-uy,ux;poly=[(px+ux*k+vx*t,py+uy*k+vy*t) for k,t in [(0,-9),(length,-9),(length,9),(0,9)]]
-      for k,f in obs.items():
-       if k!=n and f['z']<v['z']+v['height'] and f['z']+f['height']>v['z']+82 and polyhit(poly,rect(f['box'])):hits.add(k+'_door')
+  hits=set(motion_hits(v,{k:f for k,f in cabinet_solids.items() if k!=n}))
+  x,y,w,h=v['box'];u=0
+  for span,use in zip(v.get('modules',[]),v.get('contents',[])):
    if '三抽' in use or '抽屉' in use:
-    b={'south':[x+u,y-450,ww,450],'north':[x+u,y+h,ww,450],'west':[x-450,y+u,450,ww],'east':[x+w,y+u,450,ww]}[front]
+    box={'south':[x+u,y-450,span,450],'north':[x+u,y+h,span,450],'west':[x-450,y+u,450,span],'east':[x+w,y+u,450,span]}[v['front']]
     for k,f in obs.items():
-     if k!=n and f['z']<v['z']+650 and f['z']+f['height']>v['z']+120 and overlap(b,f['box']):hits.add(k+'_drawer')
-   u+=ww
+     if k!=n and f['z']<v['z']+650 and f['z']+f['height']>v['z']+120 and overlap(box,f['box']):hits.add(k+'_drawer')
+   u+=span
   out['cabinet_motion_hits'][n]=sorted(hits)
  applicable_required_routes=[r for r in out['routes'] if r['width_mm']==500 and r['state']=='normal4' and r['state'] in r['applicable_states']]
  out['required_summary']=dict(mandatory_500_routes=applicable_required_routes,mandatory_wc_front_and_side=all(v['passed'] and v['side_passed'] for v in out['wc_clearances'].values()) if out['wc_clearances'] else False,mandatory_operations=all(not hits for n,hits in out['operation_fixed_hits'].items() if data['operations'][n].get('required',True)),mandatory_function_access=all(v['reachable'] for v in out['function_access'].values() if v['required']))
@@ -232,6 +217,41 @@ def main():
  # Workers only return values; the parent writes each artifact once in source order.
  with ProcessPoolExecutor(max_workers=3) as pool:
   results=list(pool.map(candidate_review,D['candidates']))
+ from single_bath_v3_search import search_v3
+ v2=next(c for c in D['candidates'] if c['id']=='single_bath_utility_v2')
+ research,winner=search_v3(v2)
+ adopted=next((c for c in D['candidates'] if c['id']=='single_bath_utility_v3'),None)
+ if winner is not None:
+  if not adopted or adopted['changes']!=winner['changes']:raise RuntimeError('v3搜索改善与layout.json候选不一致；拒绝未审阅或过期候选')
+ elif adopted:raise RuntimeError('当前完整核验不支持已保存v3；拒绝过期候选')
+ research['accepted']=bool(winner is not None and adopted)
+ research['candidate_id']=adopted['id'] if research['accepted'] else v2['id']
+ # Attach the full basket evidence once, reusing the search baseline/winner so
+ # v2 and an adopted v3 do not duplicate the expensive evaluation. v1 has a
+ # different geometry and is evaluated separately in this process.
+ from single_bath_basket import basket_workflows
+ dump('reports/single_bath_v3_search.json',bound(research))
+ for c,result in zip(D['candidates'],results):
+  if c.get('study'):
+   result['study_review']['v3_research']={k:v for k,v in research.items() if k not in ('trials','baseline','best','pruned_reasons')}
+   result['study_review']['v3_research']['baseline']={k:research['baseline'].get(k) for k in ('score','static')}
+   result['study_review']['v3_research']['best']={k:research['best'].get(k) for k in ('score','static','offsets','mode')}
+   result['study_review']['v3_research']['evidence_path']='reports/single_bath_v3_search.json'
+   if c['id']=='single_bath_utility_v2':baskets=research['baseline']['basket_workflows']
+   elif c['id']=='single_bath_utility_v3' and research['accepted']:baskets=research['best']['basket_workflows']
+   elif 'basket' in c['study']:baskets=basket_workflows(c,candidate_data(c))
+   else:baskets=[]
+   result['study_review']['basket_workflows']=baskets
+   result['study_review']['basket_summary']={'passed_count':sum(1 for f in baskets if f['passed']),'total_count':len(baskets),'by_width':{str(w):sum(1 for f in baskets if f['width_mm']==w and f['passed']) for w in sorted({f['width_mm'] for f in baskets})},'failed_ids':[' / '.join([str(f.get('width_mm')),str(f.get('orientation')),str(f.get('failure',''))]) for f in baskets if not f['passed']]}
+   # A comparison row must describe this candidate, not the shared v3 search
+   # winner which is attached to every study for historical context.
+   from single_bath_search import _evaluate_local,_score,SEARCH_LIMITS
+   from single_bath_v3_search import admitted_score,MODES
+   adjustment=c['study'].get('local_adjustment',{})
+   offsets=adjustment.get('offsets',{key:0 for key in SEARCH_LIMITS})
+   static=_score(_evaluate_local(candidate_data(c),c['study']['envelope']),offsets)
+   mode=adjustment.get('door_mode');complexity=MODES.index(mode)+1 if mode in MODES else 0
+   result['study_review']['candidate_metrics']={'static':static,'score':admitted_score(static,result['study_review']['workflow'],baskets,complexity),'offset_basis':'v2' if c['id']=='single_bath_utility_v3' else 'v1','scope':'This candidate only; movement is relative to the stated basis, not cumulative'}
  out=next(r for c,r in zip(D['candidates'],results) if c['id']=='recommended')
  dump('reports/usage.json',out)
  comparison=[]

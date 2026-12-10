@@ -1,6 +1,6 @@
 # R2 核验摘要
 
-版本 `R2`；布局 SHA256 `975d21e1f516787e2fe811cd9b71eaa2711e2d1aa6bd7f114c9cd83fb0e13cf7`。
+版本 `R2`；布局 SHA256 `b77684bfe77f06ba00d49bc48229ccb6c6cf49fae42fe9ae328b68c129256ef4`。
 
 **数据一致性、使用检查、现场条件分别报告。** 见[交付核验](../reports/delivery.json)及[校验清单](../reports/manifest.json)。
 

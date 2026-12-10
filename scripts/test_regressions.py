@@ -64,9 +64,7 @@ class Regressions(unittest.TestCase):
   self.assertEqual(D['balcony']['net_box'][3]-600,543)
 
 if __name__=='__main__':
- suite=unittest.TestSuite([unittest.defaultTestLoader.loadTestsFromTestCase(Regressions)])
- for module in ['test_common','test_path_geometry','test_routes','test_single_bath']:
-  suite.addTests(unittest.defaultTestLoader.loadTestsFromName(module))
+ suite=unittest.defaultTestLoader.discover(str(ROOT/'scripts'),pattern='test_*.py')
  result=unittest.TextTestRunner(verbosity=2).run(suite)
  dump('reports/regressions.json',bound({'passed':result.wasSuccessful(),'tests':result.testsRun,'failures':[str(x) for x in result.failures+result.errors]}))
  raise SystemExit(0 if result.wasSuccessful() else 1)

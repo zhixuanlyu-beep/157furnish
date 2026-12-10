@@ -63,6 +63,62 @@ class CommonChecks(unittest.TestCase):
   self.assertEqual(site_gate_summary(fuels['electric']['site_gates'])['status'],'待核')
   self.assertEqual(D['fuel_variants']['gas']['site_gates'][0]['status'],'待核')
 
+ def test_candidate_scope_replacements_do_not_double_count(self):
+  c=copy.deepcopy(next(c for c in D['candidates'] if c['id']=='single_bath_utility_v2'))
+  summary=candidate_site_summary(c)
+  replaced={item['id'] for item in summary['excluded_items'] if item.get('superseded_by')}
+  self.assertTrue({'06','07','12','16'}<=replaced)
+  self.assertNotIn('06',[g['id'] for g in summary['items'] if g['scope']=='common'])
+  self.assertEqual(summary['scope_summaries']['common']['item_count'],len(c['study']['site_composition']['common_site_ids']))
+  # Confirming all active local and common conditions must pass the composition,
+  # even though superseded originals remain visible and pending.
+  active=copy.deepcopy(c)
+  for gate in active['study']['site_gates']:gate.update(status='已确认',evidence=[{'reference':'regression fixture'}])
+  base=copy.deepcopy(D);base['site_conditions']=[{**g,'status':'已确认','evidence':[{'reference':'regression fixture'}]} if g['id'] in c['study']['site_composition']['common_site_ids'] else g for g in D['site_conditions']]
+  confirmed=candidate_site_summary(active,base)
+  self.assertEqual(confirmed['status'],'已确认');self.assertTrue(confirmed['passed'])
+  self.assertTrue(any(item['id']=='06' and item.get('superseded_by') for item in confirmed['excluded_items']))
+
+ def test_selected_fuel_detail_replaces_topic_stand_in(self):
+  c=copy.deepcopy(next(c for c in D['candidates'] if c['id']=='single_bath_utility_v2'))
+  summary=candidate_site_summary(c,fuel='gas')
+  self.assertNotIn('03',[g['id'] for g in summary['items'] if g['scope']=='common'])
+  self.assertTrue(any(item['id']=='03' and item.get('superseded_by') for item in summary['excluded_items']))
+  self.assertNotIn('04',[g['id'] for g in summary['items']])
+  self.assertTrue(all(g['id'].startswith('gas_') for g in summary['items'] if g['scope']=='fuel'))
+  # Detailed gas confirmation passes even when the old topic stand-in and the
+  # other fuel remain pending/blocked; the other fuel never gates this result.
+  active=copy.deepcopy(c)
+  for gate in active['study']['site_gates']:gate.update(status='已确认',evidence=[{'reference':'regression fixture'}])
+  base=copy.deepcopy(D)
+  base['site_conditions']=[{**g,'status':'已确认','evidence':[{'reference':'regression fixture'}]} if g['id'] in c['study']['site_composition']['common_site_ids'] else g for g in D['site_conditions']]
+  base['fuel_variants']['gas']['site_gates']=[{**g,'status':'已确认','evidence':[{'reference':'regression fixture'}]} for g in base['fuel_variants']['gas']['site_gates']]
+  base['fuel_variants']['electric']['site_gates']=[{**g,'status':'不成立'} for g in base['fuel_variants']['electric']['site_gates']]
+  confirmed=candidate_site_summary(active,base,fuel='gas')
+  self.assertEqual(confirmed['status'],'已确认');self.assertTrue(confirmed['passed'])
+
+ def test_common_nine_uses_retained_main_sink_requirement(self):
+  c=next(c for c in D['candidates'] if c['id']=='single_bath_utility_v2')
+  gate=next(g for g in candidate_site_summary(c)['items'] if g['id']=='09')
+  self.assertIn('主槽',gate['requirement']);self.assertNotIn('岛槽',gate['requirement'])
+  self.assertEqual(gate.get('original_topic'),'岛槽与主槽')
+
+ def test_wet_island_keeps_additional_island_requirement(self):
+  c=next(c for c in D['candidates'] if c['id']=='wet_island')
+  gate=next(g for g in candidate_site_summary(c)['items'] if g['id']=='09')
+  self.assertIn('主槽',gate['requirement']);self.assertIn('岛槽',gate['requirement'])
+
+ def test_recommended_common_excludes_fuel_and_legacy_study_item(self):
+  c=next(c for c in D['candidates'] if c['id']=='recommended')
+  summary=candidate_site_summary(c)
+  ids={g['id'] for g in summary['items']}
+  self.assertNotIn('03',ids);self.assertNotIn('04',ids);self.assertNotIn('16',ids)
+  self.assertEqual(summary['scope_summaries'].keys(),{'common'})
+  for fuel in D['fuel_variants']:
+   composed=candidate_site_summary(c,fuel=fuel)
+   self.assertIn('fuel',composed['scope_summaries'])
+   self.assertTrue(all(g['id'].startswith(fuel+'_') for g in composed['items'] if g['scope']=='fuel'))
+
  def test_optimized_python_still_rejects_stale_projection(self):
   code="from common import *\ns=bound({'dependencies':model_dependencies()});s['layout_sha256']='obsolete'\ntry: assert_projection_current(s)\nexcept StaleArtifactError: pass\nelse: raise RuntimeError('stale accepted under optimization')"
   result=subprocess.run([sys.executable,'-B','-O','-c',code],cwd=ROOT/'scripts',capture_output=True,text=True)
@@ -73,6 +129,11 @@ class CommonChecks(unittest.TestCase):
   gate={'id':'fixture','required':True,'status':'不成立','evidence':[{'reference':'memory-only regression'}]}
   reason=onsite_reason(site_gate_summary([gate]))
   self.assertIn('不成立',reason);self.assertIn('受阻',reason)
+
+ def test_gate_lines_renders_common_required_field(self):
+  from publish_docs import gate_lines
+  common={'id':'01','required':'共同条件文本','status':'待核','evidence':[]}
+  self.assertIn('共同条件文本',gate_lines([common])[0])
 
  def test_search_projection_preserves_equipment_and_person_envelopes(self):
   from single_bath_search import project

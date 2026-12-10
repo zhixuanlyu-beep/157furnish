@@ -1,8 +1,23 @@
 """Continuous body and segment geometry regressions, independent of house layout."""
 import unittest
+from unittest.mock import patch
 from path_geometry import RouteContext,solve
 
 class GeometryRoutes(unittest.TestCase):
+ def test_registered_target_partly_outside_floor_reuses_context(self):
+  fp=[[0,0,2000,1200]];start=[400,600];target=[1400,200,1000,800];end=[1900,600]
+  context=RouteContext(fp,{},500,points=[start],targets=[(end,target)])
+  with patch('path_geometry.RouteContext',side_effect=AssertionError('registered target rebuilt')):
+   result=solve(fp,{},500,start,end,target,context=context)
+  self.assertTrue(result['reachable']);self.assertLessEqual(result['path'][-1][0],1750)
+
+ def test_target_connectivity_respects_continuous_barriers(self):
+  fp=[[0,0,2000,1200]];obs={'thin':[995,0,10,1200]};start=[400,600];end=[1600,600]
+  context=RouteContext(fp,obs,400,points=[start,end])
+  self.assertFalse(context.target_reachable(start,end))
+  self.assertTrue(context.target_reachable(end,end))
+  self.assertEqual(context.target_reachable(start,end),solve(fp,obs,400,start,end,context=context)['reachable'])
+
  def test_equal_and_narrow_target_center_domains(self):
   for target in ([1733,911,600,600],[1733,911,605,613]):
    result=solve([[0,0,3000,3000]],{},600,[700,700],[0,0],target)
